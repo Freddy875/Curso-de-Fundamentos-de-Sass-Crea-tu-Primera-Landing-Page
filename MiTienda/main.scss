@@ -1,0 +1,53 @@
+// Variables
+$color: blue;
+$background: #f4f4f4;
+$white: #fff;
+$spacing: 16px;
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: $background;
+}
+
+.header {
+  padding: $spacing;
+  text-align: center;
+  color: $white;
+  background-color: $color;
+}
+
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: $spacing;
+  padding: $spacing;
+}
+
+// Anidamiento: estos estilos solo aplican dentro de .card
+.card {
+  width: 240px;
+  padding: $spacing;
+  border-radius: 8px;
+  background-color: $white;
+
+  h2 {
+    margin-top: 0;
+    color: $color;
+  }
+
+  button {
+    padding: 8px $spacing;
+    border: none;
+    border-radius: 4px;
+    color: $white;
+    background-color: $color;
+    cursor: pointer;
+
+    // & representa al selector padre: .card button:hover
+    &:hover {
+      opacity: 0.8;
+    }
+  }
+}
