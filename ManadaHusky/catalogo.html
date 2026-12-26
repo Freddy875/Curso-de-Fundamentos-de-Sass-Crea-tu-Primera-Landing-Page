@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PRÁCTICA: MANADA HUSKY CON SASS
+     Página: Catálogo - Manada Husky
+     Objetivo: mostrar los 20 productos en una cuadrícula responsiva.
+     ========================================================================== -->
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <!-- Sin esta línea las media queries no funcionan bien en celulares -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Catálogo - Manada Husky</title>
+        <!-- Favicon: el icono que aparece en la pestaña del navegador -->
+        <link rel="icon" type="image/png" href="assets/img/favicon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+        <!-- El navegador lee el CSS compilado, no el archivo .scss -->
+        <link rel="stylesheet" href="css/main.css">
+    </head>
+    <body>
+            <!-- ------------------------------------------------------------------
+                 NAVBAR
+                 Logo, menú con las 3 páginas y botones de perfil, wishlist y carrito.
+                 El checkbox y su label abren y cierran el menú en celular.
+                 ------------------------------------------------------------------ -->
+            <header class="navbar">
+                <div class="contenedor">
+                    <a class="logo" href="index.html">
+                        <!-- Logo: una huella -->
+                        <svg viewBox="0 0 40 40" aria-hidden="true">
+                            <ellipse cx="7" cy="18" rx="4" ry="6"/>
+                            <ellipse cx="15" cy="9" rx="4.3" ry="6.5"/>
+                            <ellipse cx="25" cy="9" rx="4.3" ry="6.5"/>
+                            <ellipse cx="33" cy="18" rx="4" ry="6"/>
+                            <path d="M20 19c6 0 12 8 12 13 0 4-3 5-6 5-2 0-4-1-6-1s-4 1-6 1c-3 0-6-1-6-5 0-5 6-13 12-13z"/>
+                        </svg>
+                        <span>Manada Husky</span>
+                    </a>
+                    <input class="abrir-menu" type="checkbox" id="abrir-menu" aria-label="Abrir o cerrar el menú">
+                    <label class="hamburguesa" for="abrir-menu"><span></span></label>
+                    <nav class="menu" aria-label="Navegación principal">
+                        <ul>
+                            <li><a href="index.html">Inicio</a></li>
+                            <li><a href="catalogo.html" aria-current="page">Catálogo</a></li>
+                            <li><a href="contacto.html">Contacto</a></li>
+                        </ul>
+                    </nav>
+                    <!-- Botones de símbolo: solo diseño, todavía sin JavaScript.
+                         aria-label dice su nombre a los lectores de pantalla -->
+                    <div class="acciones">
+                        <button class="profile" type="button" aria-label="Perfil">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+                            </svg>
+                        </button>
+                        <button class="wishlist" type="button" aria-label="Lista de deseos">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/>
+                            </svg>
+                        </button>
+                        <button class="cart" type="button" aria-label="Carrito de compras">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 3h3l2.5 12h11l2.5-9H6"/>
+                                <circle cx="9" cy="20" r="1.5"/>
+                                <circle cx="17" cy="20" r="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+            <!-- ------------------------------------------------------------------
+                 CATÁLOGO (GRID)
+                 2 columnas en celular, 3 en tablet y 4 en escritorio.
+                 La clase "ancho" hace que un producto ocupe 2 columnas en escritorio.
+                 ------------------------------------------------------------------ -->
+                <section class="seccion contenedor">
+                    <h1>Catálogo</h1>
+                    <p class="nota">20 productos de muestra. El sitio todavía no realiza ventas.</p>
+                    <ul class="productos">
+                        <li class="producto ancho">
+                            <span class="cuadro aguamarina">
+                                <img src="assets/img/mochila.webp" alt="Mochila negra con el retrato de un husky de ojos azules">
+                            </span>
+                            <div>
+                                <h3>Mochila Husky</h3>
+                                <p>Retrato grande al frente y bolsas laterales de malla</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro menta-suave">
+                                <img src="assets/img/sudadera.webp" alt="Sudadera negra con capucha, cierre y un husky bordado">
+                            </span>
+                            <div>
+                                <h3>Sudadera con cierre</h3>
+                                <p>Capucha y husky bordado en el pecho</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro jade">
+                                <img src="assets/img/playera-retrato.webp" alt="Playera negra con el retrato grande de un husky">
+                            </span>
+                            <div>
+                                <h3>Playera Retrato</h3>
+                                <p>Manga corta con estampado grande</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro perla">
+                                <img src="assets/img/playera-mirada.webp" alt="Playera negra con la cara de un husky al centro">
+                            </span>
+                            <div>
+                                <h3>Playera Mirada</h3>
+                                <p>Manga corta con estampado al centro</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro menta">
+                                <img src="assets/img/joggers.webp" alt="Joggers negros con un husky estampado en la pierna">
+                            </span>
+                            <div>
+                                <h3>Joggers</h3>
+                                <p>Cintura con cordón y estampado en la pierna</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro turquesa">
+                                <img src="assets/img/jeans.webp" alt="Jeans negros con un parche bordado de husky">
+                            </span>
+                            <div>
+                                <h3>Jeans con parche</h3>
+                                <p>Mezclilla negra con husky bordado</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro aguamarina">
+                                <img src="assets/img/tenis-altos.webp" alt="Par de tenis altos negros con un husky en la lengüeta">
+                            </span>
+                            <div>
+                                <h3>Tenis altos</h3>
+                                <p>Retrato en la lengüeta y suela blanca</p>
+                            </div>
+                        </li>
+                        <li class="producto ancho">
+                            <span class="cuadro menta-suave">
+                                <img src="assets/img/peluche.webp" alt="Peluche de husky gris y blanco sentado">
+                            </span>
+                            <div>
+                                <h3>Peluche Husky</h3>
+                                <p>Ojos azules, nariz rosa y cola esponjada</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro jade">
+                                <img src="assets/img/tenis-running.webp" alt="Tenis deportivo negro con una huella en el talón">
+                            </span>
+                            <div>
+                                <h3>Tenis deportivos</h3>
+                                <p>Todo negro, con huella en el talón</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro perla">
+                                <img src="assets/img/short-retrato.webp" alt="Short negro con un husky grande en la pierna">
+                            </span>
+                            <div>
+                                <h3>Short Retrato</h3>
+                                <p>Cordón y un husky grande</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro menta">
+                                <img src="assets/img/short-estampado.webp" alt="Short negro con cinco huskies estampados">
+                            </span>
+                            <div>
+                                <h3>Short Manada</h3>
+                                <p>Cordón y cinco huskies</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro turquesa">
+                                <img src="assets/img/traje-bano.webp" alt="Traje de baño negro de una pieza con el retrato de un husky">
+                            </span>
+                            <div>
+                                <h3>Traje de baño</h3>
+                                <p>Una pieza con retrato al frente</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro aguamarina">
+                                <img src="assets/img/tankini.webp" alt="Traje de baño negro con falda y estampado de huskies">
+                            </span>
+                            <div>
+                                <h3>Traje de baño con falda</h3>
+                                <p>Estampado de huskies, huellas y corazones</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro menta-suave">
+                                <img src="assets/img/cinturon.webp" alt="Cinturón negro con hebilla en forma de husky">
+                            </span>
+                            <div>
+                                <h3>Cinturón</h3>
+                                <p>Hebilla metálica con cabeza de husky</p>
+                            </div>
+                        </li>
+                        <li class="producto ancho">
+                            <span class="cuadro jade">
+                                <img src="assets/img/taza.webp" alt="Taza negra con la foto de un husky">
+                            </span>
+                            <div>
+                                <h3>Taza Husky</h3>
+                                <p>Negra, con la frase «ojos azules, nariz rosa»</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro perla">
+                                <img src="assets/img/corbata.webp" alt="Corbata negra con huellas plateadas">
+                            </span>
+                            <div>
+                                <h3>Corbata Huellas</h3>
+                                <p>Negra con huellas plateadas</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro menta">
+                                <img src="assets/img/cartera.webp" alt="Cartera negra con el retrato de un husky">
+                            </span>
+                            <div>
+                                <h3>Cartera</h3>
+                                <p>Doble, con retrato al frente</p>
+                            </div>
+                        </li>
+                        <li class="producto ancho">
+                            <span class="cuadro turquesa">
+                                <img src="assets/img/kit-dental.webp" alt="Cepillo de dientes negro con un husky, junto a un tubo de pasta de carbón activo">
+                            </span>
+                            <div>
+                                <h3>Kit dental</h3>
+                                <p>Cepillo con husky y pasta de carbón activo sabor menta, 100 g</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro aguamarina">
+                                <img src="assets/img/libreta.webp" alt="Libreta negra de pasta dura con un husky">
+                            </span>
+                            <div>
+                                <h3>Libreta</h3>
+                                <p>Pasta dura con banda elástica</p>
+                            </div>
+                        </li>
+                        <li class="producto">
+                            <span class="cuadro menta-suave">
+                                <img src="assets/img/cuaderno-espiral.webp" alt="Cuaderno negro de espiral con un husky">
+                            </span>
+                            <div>
+                                <h3>Cuaderno</h3>
+                                <p>Encuadernado con espiral</p>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+            </main>
+
+            <footer class="pie">
+                <div class="contenedor">
+                    <p>Fernando Sánchez Mejía</p>
+                    <p>Práctica de Sass · Platzi</p>
+                </div>
+            </footer>
+    </body>
+</html>

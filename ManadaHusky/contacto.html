@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PRÁCTICA: MANADA HUSKY CON SASS
+     Página: Contacto - Manada Husky
+     Objetivo: mostrar los datos de contacto en cuadros.
+     ========================================================================== -->
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <!-- Sin esta línea las media queries no funcionan bien en celulares -->
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contacto - Manada Husky</title>
+        <!-- Favicon: el icono que aparece en la pestaña del navegador -->
+        <link rel="icon" type="image/png" href="assets/img/favicon.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+        <!-- El navegador lee el CSS compilado, no el archivo .scss -->
+        <link rel="stylesheet" href="css/main.css">
+    </head>
+    <body>
+            <!-- ------------------------------------------------------------------
+                 NAVBAR
+                 Logo, menú con las 3 páginas y botones de perfil, wishlist y carrito.
+                 El checkbox y su label abren y cierran el menú en celular.
+                 ------------------------------------------------------------------ -->
+            <header class="navbar">
+                <div class="contenedor">
+                    <a class="logo" href="index.html">
+                        <!-- Logo: una huella -->
+                        <svg viewBox="0 0 40 40" aria-hidden="true">
+                            <ellipse cx="7" cy="18" rx="4" ry="6"/>
+                            <ellipse cx="15" cy="9" rx="4.3" ry="6.5"/>
+                            <ellipse cx="25" cy="9" rx="4.3" ry="6.5"/>
+                            <ellipse cx="33" cy="18" rx="4" ry="6"/>
+                            <path d="M20 19c6 0 12 8 12 13 0 4-3 5-6 5-2 0-4-1-6-1s-4 1-6 1c-3 0-6-1-6-5 0-5 6-13 12-13z"/>
+                        </svg>
+                        <span>Manada Husky</span>
+                    </a>
+                    <input class="abrir-menu" type="checkbox" id="abrir-menu" aria-label="Abrir o cerrar el menú">
+                    <label class="hamburguesa" for="abrir-menu"><span></span></label>
+                    <nav class="menu" aria-label="Navegación principal">
+                        <ul>
+                            <li><a href="index.html">Inicio</a></li>
+                            <li><a href="catalogo.html">Catálogo</a></li>
+                            <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+                        </ul>
+                    </nav>
+                    <!-- Botones de símbolo: solo diseño, todavía sin JavaScript.
+                         aria-label dice su nombre a los lectores de pantalla -->
+                    <div class="acciones">
+                        <button class="profile" type="button" aria-label="Perfil">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M4 21c0-4.5 3.5-7 8-7s8 2.5 8 7"/>
+                            </svg>
+                        </button>
+                        <button class="wishlist" type="button" aria-label="Lista de deseos">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/>
+                            </svg>
+                        </button>
+                        <button class="cart" type="button" aria-label="Carrito de compras">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M2 3h3l2.5 12h11l2.5-9H6"/>
+                                <circle cx="9" cy="20" r="1.5"/>
+                                <circle cx="17" cy="20" r="1.5"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+            <!-- ------------------------------------------------------------------
+                 CONTACTO (GRID)
+                 1 columna en celular y 3 desde tablet.
+                 ------------------------------------------------------------------ -->
+                <section class="seccion contenedor">
+                    <h1>Contacto</h1>
+                    <address class="contacto">
+                        <div>
+                            <h2>Correo</h2>
+                            <a href="mailto:fer875nandosm@gmail.com">fer875nandosm@gmail.com</a>
+                        </div>
+                        <div>
+                            <h2>LinkedIn</h2>
+                            <a href="https://www.linkedin.com/in/fernando-sanchez-mejia/" target="_blank" rel="noopener">fernando-sanchez-mejia</a>
+                        </div>
+                        <div>
+                            <h2>GitHub</h2>
+                            <a href="https://github.com/Freddy875" target="_blank" rel="noopener">Freddy875</a>
+                        </div>
+                    </address>
+                </section>
+            </main>
+
+            <footer class="pie">
+                <div class="contenedor">
+                    <p>Fernando Sánchez Mejía</p>
+                    <p>Práctica de Sass · Platzi</p>
+                </div>
+            </footer>
+    </body>
+</html>

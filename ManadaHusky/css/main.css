@@ -1,0 +1,508 @@
+@charset "UTF-8";
+/* ==========================================================================
+   PRÁCTICA: MANADA HUSKY CON SASS
+   Objetivo: escribir los estilos de la tienda usando:
+   - Variables globales: colores, tipografías, espacios y tamaños de pantalla
+   - Variables locales: solo existen dentro de su bloque
+   - Banderas (flags): !default y !global
+   - Anidamiento: cada bloque guarda dentro los estilos de sus elementos
+   - & (selector padre) para :hover, :checked, ::before y atributos
+   - @media anidadas: cada bloque dice cómo cambia en otra pantalla
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   VARIABLES GLOBALES
+   Son globales porque están fuera de cualquier bloque: se pueden usar en
+   toda la hoja. Al compilar, Sass las reemplaza por su valor.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   BANDERA !default
+   Da un valor "de respaldo": solo se asigna si la variable no existe o es
+   null. Si ya tiene un valor, Sass ignora esta línea.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   REINICIO Y ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Figtree", Arial, sans-serif;
+  line-height: 1.55;
+  color: #0B2B24;
+  background-color: #ffffff;
+}
+@media (prefers-color-scheme: dark) {
+  body {
+    color: #DBDDDD;
+    background-color: #000000;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+
+h3 {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+}
+
+a {
+  color: inherit;
+}
+a:focus-visible {
+  outline: 3px solid #6AC6B1;
+  outline-offset: 3px;
+}
+
+.contenedor {
+  width: 90%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   NAVBAR
+   Barra fija arriba con el logo, el menú de las 3 páginas y los botones de
+   símbolo: perfil, wishlist y carrito (todavía sin función).
+   En celular el menú se esconde y se abre con el botón de hamburguesa. No
+   usa JavaScript: el botón es la etiqueta (label) de un checkbox, y el menú
+   se muestra cuando el checkbox está marcado (:checked).
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  color: #DBDDDD;
+  background-color: #000000;
+  border-bottom: 2px solid #1D514B;
+}
+.navbar .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 64px;
+}
+.navbar .logo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-right: auto;
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-size: clamp(0.95rem, 4.5vw, 1.5rem);
+  font-weight: 700;
+  text-decoration: none;
+}
+.navbar .logo svg {
+  width: 30px;
+  height: 30px;
+  fill: #52F1E8;
+}
+.navbar .abrir-menu {
+  position: absolute;
+  opacity: 0;
+}
+.navbar .abrir-menu:checked ~ .menu {
+  display: block;
+}
+.navbar .abrir-menu:focus-visible ~ .hamburguesa {
+  outline: 3px solid #6AC6B1;
+}
+.navbar .hamburguesa {
+  order: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 10.8vw, 42px);
+  height: clamp(34px, 10.8vw, 42px);
+  cursor: pointer;
+}
+.navbar .hamburguesa span {
+  position: relative;
+}
+.navbar .hamburguesa span, .navbar .hamburguesa span::before, .navbar .hamburguesa span::after {
+  display: block;
+  width: 26px;
+  height: 3px;
+  background-color: #52F1E8;
+  border-radius: 2px;
+}
+.navbar .hamburguesa span::before, .navbar .hamburguesa span::after {
+  content: "";
+  position: absolute;
+  left: 0;
+}
+.navbar .hamburguesa span::before {
+  top: -8px;
+}
+.navbar .hamburguesa span::after {
+  top: 8px;
+}
+.navbar .acciones {
+  display: flex;
+}
+.navbar .acciones button {
+  display: grid;
+  place-items: center;
+  width: clamp(34px, 10.8vw, 42px);
+  height: clamp(34px, 10.8vw, 42px);
+  color: #DBDDDD;
+  background-color: transparent;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.navbar .acciones button:focus-visible {
+  outline: 3px solid #6AC6B1;
+}
+.navbar .acciones button:active {
+  transform: scale(0.92);
+}
+@media (hover: hover) and (pointer: fine) {
+  .navbar .acciones button:hover {
+    color: #52F1E8;
+    background-color: #0B2B24;
+  }
+}
+.navbar .acciones svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.navbar .menu {
+  display: none;
+  order: 2;
+  width: 100%;
+  padding-bottom: 16px;
+}
+.navbar .menu ul {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  list-style: none;
+}
+.navbar .menu a {
+  display: block;
+  padding: 10px 16px;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 10px;
+}
+.navbar .menu a[aria-current=page] {
+  color: #000000;
+  background-color: #52F1E8;
+}
+@media (hover: hover) and (pointer: fine) {
+  .navbar .menu a:not([aria-current=page]):hover {
+    color: #52F1E8;
+    background-color: #0B2B24;
+  }
+}
+@media (min-width: 760px) {
+  .navbar .abrir-menu,
+  .navbar .hamburguesa {
+    display: none;
+  }
+  .navbar .menu {
+    display: block;
+    order: 0;
+    width: auto;
+    margin-right: 16px;
+    padding-bottom: 0;
+  }
+  .navbar .menu ul {
+    flex-direction: row;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PORTADA (GRID)
+   Celular: texto arriba y mosaico abajo. Escritorio: 2 columnas.
+   -------------------------------------------------------------------------- */
+.portada {
+  overflow: hidden;
+  background-color: #BFF7EB;
+}
+.portada .contenedor {
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 3rem 0;
+}
+.portada .intro {
+  max-width: 55ch;
+  margin-top: 16px;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+@media (prefers-color-scheme: dark) {
+  .portada {
+    background-color: #0B2B24;
+  }
+}
+@media (min-width: 1000px) {
+  .portada .contenedor {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    min-height: 616px;
+    padding: 4.5rem 0;
+  }
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 14px 26px;
+  font-weight: 700;
+  color: #ffffff;
+  text-decoration: none;
+  background-color: #1D514B;
+  border-radius: 10px;
+  transition: transform 0.25s ease;
+}
+.boton:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover {
+    transform: translateY(-3px);
+  }
+}
+@media (prefers-color-scheme: dark) {
+  .boton {
+    color: #000000;
+    background-color: #52F1E8;
+  }
+}
+
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 2vw, 18px);
+}
+.mosaico .cuadro:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* --------------------------------------------------------------------------
+   CUADRO DE COLOR
+   Fondo flotante de cada producto. La foto va dentro, sin fondo.
+   -------------------------------------------------------------------------- */
+.cuadro {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.45), transparent 55%);
+  border-radius: 14px;
+  box-shadow: 0 14px 22px rgba(0, 0, 0, 0.3);
+  animation: flotar 5s ease-in-out infinite;
+}
+.cuadro img {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.3));
+}
+.cuadro.aguamarina {
+  background-color: #52F1E8;
+}
+.cuadro.menta-suave {
+  background-color: #BFF7EB;
+  animation-delay: -1.2s;
+}
+.cuadro.jade {
+  background-color: #6BDCA6;
+  animation-delay: -3.6s;
+}
+.cuadro.perla {
+  background-color: #DBDDDD;
+  animation-delay: -3.6s;
+}
+.cuadro.menta {
+  background-color: #6CF5C4;
+  animation-delay: -1.2s;
+}
+.cuadro.turquesa {
+  background-color: #6AC6B1;
+  animation-delay: -2.4s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cuadro {
+    animation: none;
+  }
+}
+
+@keyframes flotar {
+  0%, 100% {
+    transform: translateY(5px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+/* --------------------------------------------------------------------------
+   PRODUCTOS (GRID)
+   2 columnas en celular, 3 en tablet y 4 en escritorio.
+   -------------------------------------------------------------------------- */
+.seccion {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.nota {
+  margin-top: 0.6rem;
+  color: #1D514B;
+}
+@media (prefers-color-scheme: dark) {
+  .nota {
+    color: #6AC6B1;
+  }
+}
+
+.productos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-top: 2rem;
+  list-style: none;
+}
+@media (min-width: 600px) {
+  .productos {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .productos.destacados {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .productos {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px;
+  }
+}
+
+.producto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 16px;
+  background-color: #eefaf6;
+  border-radius: 18px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.producto h3 {
+  margin-top: 18px;
+}
+.producto p {
+  margin-top: 4px;
+  font-size: 0.95rem;
+  color: #1D514B;
+}
+@media (prefers-color-scheme: dark) {
+  .producto {
+    background-color: #0B2B24;
+  }
+  .producto p {
+    color: #6AC6B1;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .producto:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 26px rgba(0, 0, 0, 0.3);
+  }
+}
+@media (min-width: 1000px) {
+  .producto {
+    padding: 24px 22px;
+  }
+  .producto.ancho {
+    grid-column: span 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 26px;
+  }
+  .producto.ancho .cuadro {
+    flex: 0 0 48%;
+  }
+  .producto.ancho h3 {
+    margin-top: 0;
+    font-size: 1.7rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CONTACTO (GRID)
+   1 columna en celular y 3 desde tablet.
+   -------------------------------------------------------------------------- */
+.contacto {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 2rem;
+  font-style: normal;
+}
+.contacto div {
+  padding: 22px 20px;
+  background-color: #eefaf6;
+  border-radius: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  .contacto div {
+    background-color: #0B2B24;
+  }
+}
+.contacto a {
+  display: inline-block;
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+@media (min-width: 600px) {
+  .contacto {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER (FLEXBOX)
+   -------------------------------------------------------------------------- */
+.pie {
+  color: #DBDDDD;
+  background-color: #0B2B24;
+  border-top: 2px solid #1D514B;
+}
+.pie .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 24px 0;
+}
+@media (prefers-color-scheme: dark) {
+  .pie {
+    background-color: #373838;
+  }
+}
+
+/*# sourceMappingURL=main.css.map */

@@ -1,0 +1,632 @@
+/* ==========================================================================
+   PRÁCTICA: MANADA HUSKY CON SASS
+   Objetivo: escribir los estilos de la tienda usando:
+   - Variables globales: colores, tipografías, espacios y tamaños de pantalla
+   - Variables locales: solo existen dentro de su bloque
+   - Banderas (flags): !default y !global
+   - Anidamiento: cada bloque guarda dentro los estilos de sus elementos
+   - & (selector padre) para :hover, :checked, ::before y atributos
+   - @media anidadas: cada bloque dice cómo cambia en otra pantalla
+   ========================================================================== */
+
+// Los comentarios con // solo existen aquí: Sass no los copia a main.css
+
+
+/* --------------------------------------------------------------------------
+   VARIABLES GLOBALES
+   Son globales porque están fuera de cualquier bloque: se pueden usar en
+   toda la hoja. Al compilar, Sass las reemplaza por su valor.
+   -------------------------------------------------------------------------- */
+
+// Paleta
+$negro: #000000;
+$aguamarina: #52F1E8;
+$menta: #6CF5C4;
+$jade: #6BDCA6;
+$perla: #DBDDDD;
+$petroleo: #1D514B;
+$menta-suave: #BFF7EB;
+$bosque: #0B2B24;
+$turquesa: #6AC6B1;
+$antracita: #373838;
+$blanco: #ffffff;
+$menta-clara: #eefaf6;
+
+// Color de acento elegido: logo, hamburguesa, página actual y botón oscuro
+$acento: $aguamarina;
+
+// Altura de la navbar. Empieza en 0 y .navbar la cambia con !global
+$alto-navbar: 0;
+
+
+/* --------------------------------------------------------------------------
+   BANDERA !default
+   Da un valor "de respaldo": solo se asigna si la variable no existe o es
+   null. Si ya tiene un valor, Sass ignora esta línea.
+   -------------------------------------------------------------------------- */
+
+// $acento ya vale aguamarina (arriba), así que esta línea se ignora.
+// Prueba: borra "$acento: $aguamarina;" y el acento será menta.
+$acento: $menta !default;
+
+// Estas no existían, así que sí toman su valor
+$fuente-titulos: "Chakra Petch", Arial, sans-serif !default;
+$fuente-texto: "Figtree", Arial, sans-serif !default;
+$espacio: 16px !default;
+$radio: 18px !default;
+$sombra: rgba(0, 0, 0, 0.3) !default;
+$tablet: 600px !default;
+$menu-completo: 760px !default;    // desde aquí el menú cabe en una fila
+$escritorio: 1000px !default;
+
+
+/* --------------------------------------------------------------------------
+   REINICIO Y ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $fuente-texto;
+  line-height: 1.55;
+  color: $bosque;
+  background-color: $blanco;
+
+  // @media anidada: modo oscuro según la preferencia del usuario
+  @media (prefers-color-scheme: dark) {
+    color: $perla;
+    background-color: $negro;
+  }
+}
+
+h1,
+h2,
+h3 {
+  font-family: $fuente-titulos;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+
+h3 {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+}
+
+a {
+  color: inherit;
+
+  // Contorno visible al navegar con el teclado
+  &:focus-visible {
+    outline: 3px solid $turquesa;
+    outline-offset: 3px;
+  }
+}
+
+.contenedor {
+  width: 90%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+
+/* --------------------------------------------------------------------------
+   NAVBAR
+   Barra fija arriba con el logo, el menú de las 3 páginas y los botones de
+   símbolo: perfil, wishlist y carrito (todavía sin función).
+   En celular el menú se esconde y se abre con el botón de hamburguesa. No
+   usa JavaScript: el botón es la etiqueta (label) de un checkbox, y el menú
+   se muestra cuando el checkbox está marcado (:checked).
+   -------------------------------------------------------------------------- */
+.navbar {
+  // Variables locales: solo existen dentro de .navbar y de lo que anida
+  $icono: 30px;
+  $boton: clamp(34px, 10.8vw, 42px);
+  $linea: 3px;
+
+  // !global: cambia la variable global desde adentro del bloque. Sin la
+  // bandera se crearía una local y .portada seguiría leyendo 0.
+  $alto-navbar: 64px !global;
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  color: $perla;
+  background-color: $negro;
+  border-bottom: 2px solid $petroleo;
+
+  .contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    min-height: $alto-navbar;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-right: auto;            // empuja lo demás a la derecha
+    font-family: $fuente-titulos;
+    font-size: clamp(0.95rem, 4.5vw, 1.5rem);
+    font-weight: 700;
+    text-decoration: none;
+
+    svg {
+      width: $icono;
+      height: $icono;
+      fill: $acento;
+    }
+  }
+
+  // El checkbox no se ve, pero se puede usar con el teclado
+  .abrir-menu {
+    position: absolute;
+    opacity: 0;
+
+    // ~ selecciona a los hermanos que vienen después
+    &:checked ~ .menu {
+      display: block;
+    }
+
+    &:focus-visible ~ .hamburguesa {
+      outline: 3px solid $turquesa;
+    }
+  }
+
+  // Tres líneas: la de en medio es el span; las otras, ::before y ::after
+  .hamburguesa {
+    order: 1;                      // en celular queda al final de la barra
+    display: grid;
+    place-items: center;
+    width: $boton;
+    height: $boton;
+    cursor: pointer;
+
+    span {
+      position: relative;
+
+      &,
+      &::before,
+      &::after {
+        display: block;
+        width: 26px;
+        height: $linea;
+        background-color: $acento;
+        border-radius: 2px;
+      }
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        left: 0;
+      }
+
+      &::before {
+        top: -8px;
+      }
+
+      &::after {
+        top: 8px;
+      }
+    }
+  }
+
+  // Botones de símbolo. El dibujo es un SVG que toma el color del botón
+  .acciones {
+    display: flex;
+
+    button {
+      display: grid;
+      place-items: center;
+      width: $boton;
+      height: $boton;
+      color: $perla;
+      background-color: transparent;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+
+      &:focus-visible {
+        outline: 3px solid $turquesa;
+      }
+
+      &:active {
+        transform: scale(0.92);
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        &:hover {
+          color: $acento;
+          background-color: $bosque;
+        }
+      }
+    }
+
+    svg {
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;        // currentColor: el color de texto del botón
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+  }
+
+  .menu {
+    display: none;
+    order: 2;                      // en celular se abre debajo de los botones
+    width: 100%;
+    padding-bottom: $espacio;
+
+    ul {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      list-style: none;
+    }
+
+    a {
+      display: block;
+      padding: 10px $espacio;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 10px;
+
+      // & + atributo: la página en la que estás
+      &[aria-current="page"] {
+        color: $negro;
+        background-color: $acento;
+      }
+
+      // Hover solo en dispositivos con mouse
+      @media (hover: hover) and (pointer: fine) {
+        &:not([aria-current="page"]):hover {
+          color: $acento;
+          background-color: $bosque;
+        }
+      }
+    }
+  }
+
+  // Pantalla ancha: sin hamburguesa y con el menú en una fila
+  @media (min-width: $menu-completo) {
+    .abrir-menu,
+    .hamburguesa {
+      display: none;
+    }
+
+    .menu {
+      display: block;
+      order: 0;                    // vuelve a su lugar, antes de los botones
+      width: auto;
+      margin-right: $espacio;
+      padding-bottom: 0;
+
+      ul {
+        flex-direction: row;
+      }
+    }
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   PORTADA (GRID)
+   Celular: texto arriba y mosaico abajo. Escritorio: 2 columnas.
+   -------------------------------------------------------------------------- */
+.portada {
+  overflow: hidden;
+  background-color: $menta-suave;
+
+  .contenedor {
+    display: grid;
+    grid-template-columns: 1fr;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 3rem 0;
+  }
+
+  .intro {
+    max-width: 55ch;
+    margin-top: $espacio;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background-color: $bosque;
+  }
+
+  @media (min-width: $escritorio) {
+    .contenedor {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      // Usa el valor que .navbar cambió con !global: 680px - 64px
+      min-height: 680px - $alto-navbar;
+      padding: 4.5rem 0;
+    }
+  }
+}
+
+.boton {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 14px 26px;
+  font-weight: 700;
+  color: $blanco;
+  text-decoration: none;
+  background-color: $petroleo;
+  border-radius: 10px;
+  transition: transform 0.25s ease;
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-3px);
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+    color: $negro;
+    background-color: $acento;
+  }
+}
+
+// Cuadrícula de 4 columnas: el primer cuadro ocupa 2 columnas y 2 filas
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 2vw, 18px);
+
+  .cuadro:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   CUADRO DE COLOR
+   Fondo flotante de cada producto. La foto va dentro, sin fondo.
+   -------------------------------------------------------------------------- */
+.cuadro {
+  // Variables locales
+  $orilla: 8%;
+  $foto: 84%;
+  $retraso: -1.2s;
+
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.45), transparent 55%);
+  border-radius: 14px;
+  box-shadow: 0 14px 22px $sombra;
+  animation: flotar 5s ease-in-out infinite;
+
+  img {
+    position: absolute;
+    top: $orilla;
+    left: $orilla;
+    width: $foto;
+    height: $foto;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 6px $sombra);
+  }
+
+  // &.clase: el mismo elemento tiene las dos clases (.cuadro.menta)
+  // El retraso negativo evita que todos floten al mismo tiempo
+  &.aguamarina {
+    background-color: $aguamarina;
+  }
+
+  &.menta-suave {
+    background-color: $menta-suave;
+    animation-delay: $retraso;
+  }
+
+  &.jade {
+    background-color: $jade;
+    animation-delay: $retraso * 3;
+  }
+
+  &.perla {
+    background-color: $perla;
+    animation-delay: $retraso * 3;
+  }
+
+  &.menta {
+    background-color: $menta;
+    animation-delay: $retraso;
+  }
+
+  &.turquesa {
+    background-color: $turquesa;
+    animation-delay: $retraso * 2;
+  }
+
+  // Sin movimiento para quien lo desactivó en su equipo
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translateY(5px);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   PRODUCTOS (GRID)
+   2 columnas en celular, 3 en tablet y 4 en escritorio.
+   -------------------------------------------------------------------------- */
+.seccion {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.nota {
+  margin-top: 0.6rem;
+  color: $petroleo;
+
+  @media (prefers-color-scheme: dark) {
+    color: $turquesa;
+  }
+}
+
+.productos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: $espacio;
+  margin-top: 2rem;
+  list-style: none;
+
+  @media (min-width: $tablet) {
+    grid-template-columns: repeat(3, 1fr);
+
+    // Los destacados son 4: van en una sola fila
+    &.destacados {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  @media (min-width: $escritorio) {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 26px;
+  }
+}
+
+.producto {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: $radio $espacio;
+  background-color: $menta-clara;
+  border-radius: $radio;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  h3 {
+    margin-top: $radio;
+  }
+
+  p {
+    margin-top: 4px;
+    font-size: 0.95rem;
+    color: $petroleo;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background-color: $bosque;
+
+    p {
+      color: $turquesa;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 26px $sombra;
+    }
+  }
+
+  @media (min-width: $escritorio) {
+    padding: 24px 22px;
+
+    // Producto ancho: 2 columnas, con la foto a la izquierda
+    &.ancho {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: center;
+      gap: 26px;
+
+      .cuadro {
+        flex: 0 0 48%;
+      }
+
+      h3 {
+        margin-top: 0;
+        font-size: 1.7rem;
+      }
+    }
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   CONTACTO (GRID)
+   1 columna en celular y 3 desde tablet.
+   -------------------------------------------------------------------------- */
+.contacto {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $espacio;
+  margin-top: 2rem;
+  font-style: normal;
+
+  div {
+    padding: 22px 20px;
+    background-color: $menta-clara;
+    border-radius: $radio;
+
+    @media (prefers-color-scheme: dark) {
+      background-color: $bosque;
+    }
+  }
+
+  a {
+    display: inline-block;
+    padding: 10px 0;
+    overflow-wrap: anywhere;
+  }
+
+  @media (min-width: $tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+
+/* --------------------------------------------------------------------------
+   FOOTER (FLEXBOX)
+   -------------------------------------------------------------------------- */
+.pie {
+  // Shadowing: esta $espacio local se llama igual que la global, pero no la
+  // cambia. Aquí vale 24px; en el resto de la hoja sigue valiendo 16px.
+  $espacio: 24px;
+
+  color: $perla;
+  background-color: $bosque;
+  border-top: 2px solid $petroleo;
+
+  .contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px $espacio;
+    padding: $espacio 0;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    background-color: $antracita;
+  }
+}
