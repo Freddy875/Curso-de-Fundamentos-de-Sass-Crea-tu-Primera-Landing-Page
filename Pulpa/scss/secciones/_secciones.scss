@@ -1,0 +1,181 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   HERO (FLEXBOX)
+   column-reverse pone la foto arriba en celular; en escritorio, el texto
+   va a la izquierda y la foto a la derecha.
+   -------------------------------------------------------------------------- */
+.hero {
+  @include flex($alinear: flex-start, $separacion: espacio(4));
+  flex-direction: column-reverse;
+  padding: espacio(4) 0;
+
+  &__texto {
+    p {
+      max-width: 48ch;
+      margin: espacio(3) 0 espacio(4);
+      font-size: 1.1rem;
+    }
+  }
+
+  &__foto {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1.1;
+  }
+
+  @include pantalla(escritorio) {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: espacio(8) 0;
+
+    &__foto {
+      width: 42%;
+      aspect-ratio: 4 / 5;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TÍTULO DE SECCIÓN
+   -------------------------------------------------------------------------- */
+.seccion {
+  padding: espacio(5) 0;
+
+  h2 {
+    margin-bottom: espacio(4);
+    font-size: clamp(1.6rem, 4vw, 2.3rem);
+    font-weight: 500;
+    line-height: 1.15;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ¿POR QUÉ NOSOTROS? (FLEXBOX)
+   -------------------------------------------------------------------------- */
+.razones {
+  display: grid;
+  gap: espacio(4);
+
+  &__item {
+    @include flex($separacion: espacio(3));
+
+    p {
+      max-width: 26ch;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: color(rojo);
+    }
+  }
+
+  @include pantalla(menu) {
+    grid-template-columns: repeat(2, 1fr);
+
+    .razones__item {
+      justify-content: center;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SIN AZÚCARES AÑADIDOS, CONSERVADORES NI GLUTEN (GRID)
+   Tres cuadros con un 0 grande. En celular van en una columna, con el 0 a la
+   izquierda; desde tablet, en tres columnas y con el 0 arriba.
+   -------------------------------------------------------------------------- */
+.ceros {
+  display: grid;
+  gap: espacio(2);
+  margin-top: espacio(6);
+
+  &__item {
+    @include flex($separacion: espacio(2.5));
+    padding: espacio(2.5) espacio(3);
+    background-color: color(amarillo-claro);
+    border-radius: 12px;
+
+    strong {
+      font-size: clamp(3.5rem, 8vw, 5.5rem);
+      line-height: 1;
+      color: color(rojo);
+    }
+
+    span {
+      font-size: 1.2rem;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+  }
+
+  &__nota {
+    margin-top: espacio(2);
+    font-size: 0.95rem;
+  }
+
+  @include pantalla(tablet) {
+    grid-template-columns: repeat(3, 1fr);
+
+    .ceros__item {
+      flex-direction: column;
+      gap: espacio(1);
+      text-align: center;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   GALERÍA (GRID)
+   -------------------------------------------------------------------------- */
+.galeria {
+  display: grid;
+  gap: espacio(3);
+
+  img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+
+  @include pantalla(tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MAPA
+   Calles dibujadas con degradados. Es un lugar reservado para el mapa real.
+   -------------------------------------------------------------------------- */
+.mapa {
+  // Variables locales
+  $calle: color(blanco);
+  $manzana: color(amarillo-claro);
+
+  display: grid;
+  place-items: center;
+  height: clamp(220px, 40vw, 460px);
+  color: color(rojo);
+  background-color: $manzana;
+  background-image:
+    linear-gradient(12deg, transparent 47%, color(naranja) 47% 50%, transparent 50%),
+    linear-gradient($calle 8px, transparent 8px),
+    linear-gradient(90deg, $calle 8px, transparent 8px);
+  background-size: 100% 100%, 100% 90px, 130px 100%;
+  border-radius: 12px;
+
+  .icono {
+    fill: color(blanco);
+  }
+}
+
+.direccion {
+  margin-top: espacio(3);
+  font-size: 1.3rem;
+  color: color(rojo);
+}

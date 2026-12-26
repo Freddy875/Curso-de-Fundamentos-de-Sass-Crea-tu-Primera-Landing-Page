@@ -1,0 +1,40 @@
+/* ==========================================================================
+   PRÁCTICA: PULPA, NESTING Y AT-RULES EN SASS
+   Objetivo: dar estilo al mockup de la tienda usando nesting (anidamiento)
+   y las at-rules de Sass y de CSS.
+   Este es el archivo de entrada: solo une los archivos parciales.
+   ========================================================================== */
+
+// Los parciales empiezan con _ y Sass no los compila por separado.
+//
+// DÓNDE ESTÁ CADA AT-RULE
+//   @use, @forward ............. main, abstracts/_index y cada parcial
+//   @mixin, @include, @content . abstracts/_mixins
+//   @function, @return ......... abstracts/_funciones
+//   @if, @else if, @else ....... abstracts/_funciones y _mixins
+//   @error, @warn, @debug ...... abstracts/_funciones y _mixins, y al final
+//   @each ...................... componentes/_navbar y _tarjeta
+//   @for ....................... componentes/_tarjeta
+//   @while ..................... base/_base
+//   @extend, @at-root .......... componentes/_navbar
+//   @media, @supports .......... componentes/_navbar y abstracts/_mixins
+//   @container ................. componentes/_tarjeta
+//   @font-face, @layer, @page .. base/_base
+//   @keyframes ................. componentes/_navbar
+//
+// @import queda fuera a propósito: Sass lo dejó obsoleto y su reemplazo es @use.
+
+/* --------------------------------------------------------------------------
+   UNIÓN DE PARCIALES
+   @use carga cada archivo una sola vez. Debe ir antes que cualquier regla.
+   -------------------------------------------------------------------------- */
+@use "abstracts" as *;
+@use "base/base";
+@use "componentes/navbar";
+@use "componentes/boton";
+@use "componentes/tarjeta";
+@use "secciones/secciones";
+@use "secciones/pie";
+
+// @debug escribe en la terminal al compilar; no llega a main.css
+@debug "Pulpa compilado. Menú completo desde #{$menu-completo}";

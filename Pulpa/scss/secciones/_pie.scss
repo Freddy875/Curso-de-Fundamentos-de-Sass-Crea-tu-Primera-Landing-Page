@@ -1,0 +1,49 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   FOOTER
+   Nombre y enlaces a la izquierda; redes sociales al centro.
+   -------------------------------------------------------------------------- */
+.pie {
+  margin-top: espacio(6);
+  padding: espacio(4) 0 espacio(3);
+  color: color(tinta);
+  background-color: color(naranja);
+
+  &__nombre {
+    font-size: 1.4rem;
+    font-weight: 700;
+  }
+
+  &__enlaces {
+    margin-top: espacio(1);
+
+    a {
+      display: inline-block;
+      padding: espacio(1) 0;
+      text-decoration: none;
+
+      @include con-mouse {
+        &:hover {
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  &__redes {
+    @include flex($justificar: center, $separacion: espacio(1));
+    margin-top: espacio(2);
+
+    a {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+    }
+  }
+
+  a:focus-visible {
+    outline: 3px solid color(tinta);
+  }
+}

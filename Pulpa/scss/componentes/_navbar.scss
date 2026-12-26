@@ -1,0 +1,212 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   %boton-icono (PLACEHOLDER)
+   No genera CSS por sí solo. Los botones lo heredan con @extend y así
+   comparten una sola regla en main.css.
+   -------------------------------------------------------------------------- */
+%boton-icono {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   NAVBAR
+   Todo lo de la barra está anidado dentro de .navbar.
+   &__logo se compila como .navbar__logo: & es el selector padre.
+   En celular, la hamburguesa es el label de un checkbox: el menú se abre
+   cuando está marcado (:checked), sin JavaScript.
+   -------------------------------------------------------------------------- */
+.navbar {
+  // Variables locales
+  $alto: espacio(9);
+  $linea: 3px;
+
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: color(crema);
+  border-bottom: 1px solid color(amarillo-claro);
+
+  // @supports: solo si el navegador puede desenfocar lo que queda detrás
+  @supports (backdrop-filter: blur(8px)) {
+    background-color: rgba(color(crema), 0.9);
+    backdrop-filter: blur(8px);
+  }
+
+  &__contenido {
+    @include flex($justificar: space-between);
+    flex-wrap: wrap;
+    width: 90%;
+    max-width: $ancho;
+    min-height: $alto;
+    margin: 0 auto;
+  }
+
+  &__logo {
+    margin-right: auto;            // empuja lo demás a la derecha
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-decoration: none;
+
+    @include foco;
+  }
+
+  // El checkbox no se ve, pero se puede usar con el teclado
+  &__abrir {
+    position: absolute;
+    opacity: 0;
+
+    // ~ selecciona a los hermanos que vienen después
+    &:checked ~ .navbar__menu {
+      display: block;
+    }
+
+    // + selecciona solo al hermano que está justo después
+    &:focus-visible + .navbar__hamburguesa {
+      outline: 3px solid color(rojo);
+    }
+
+    // Marcado, el dibujo pasa de tres líneas a una X
+    &:checked + .navbar__hamburguesa span {
+      background-color: transparent;
+
+      &::before { transform: translateY(8px) rotate(45deg); }
+      &::after  { transform: translateY(-8px) rotate(-45deg); }
+    }
+  }
+
+  &__hamburguesa {
+    @extend %boton-icono;
+    order: 1;                      // en celular queda al final de la barra
+    cursor: pointer;
+
+    span {
+      position: relative;
+
+      // Las tres líneas: el span y sus dos pseudoelementos
+      &,
+      &::before,
+      &::after {
+        display: block;
+        width: 24px;
+        height: $linea;
+        background-color: color(verde-oscuro);
+        border-radius: 2px;
+      }
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        transition: transform 0.25s ease;
+      }
+
+      &::before { top: -8px; }
+      &::after  { top: 8px; }
+    }
+  }
+
+  &__menu {
+    display: none;
+    order: 2;                      // en celular se abre debajo de la barra
+    width: 100%;
+    padding-bottom: espacio(2);
+    animation: bajar 0.25s ease;
+
+    // > selecciona solo a los hijos directos
+    > ul {
+      display: grid;
+      gap: espacio(0.5);
+    }
+
+    a {
+      display: block;
+      padding: espacio(1.25) espacio(2);
+      font-weight: 500;
+      text-decoration: none;
+      border-radius: $radio;
+
+      @include foco;
+
+      @include con-mouse {
+        &:hover {
+          background-color: color(amarillo-claro);
+        }
+      }
+    }
+  }
+
+  &__acciones {
+    display: flex;
+
+    button {
+      @extend %boton-icono;
+      @include foco;
+
+      &:active {
+        transform: scale(0.92);
+      }
+    }
+
+    // @each recorre una lista de pares: la clase del botón y su color
+    @each $boton, $fondo in (profile: amarillo, wishlist: naranja-claro, cart: amarillo-claro) {
+      .#{$boton} {
+        @include con-mouse {
+          &:hover {
+            background-color: color($fondo);
+          }
+        }
+      }
+    }
+  }
+
+  // Pantalla ancha: menú en una fila y sin hamburguesa
+  @include pantalla(menu) {
+    &__abrir,
+    &__hamburguesa {
+      display: none;
+    }
+
+    &__menu {
+      display: block;
+      order: 0;
+      width: auto;
+      margin-right: espacio(3);
+      padding-bottom: 0;
+      animation: none;
+
+      > ul {
+        display: flex;
+      }
+    }
+  }
+
+  // @at-root saca la regla del anidamiento: se compila sin .navbar delante
+  @at-root {
+    @keyframes bajar {
+      from {
+        opacity: 0;
+        transform: translateY(-8px);
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &__menu {
+      animation: none;
+    }
+  }
+
+  @media print {
+    position: static;
+
+    &__acciones,
+    &__hamburguesa {
+      display: none;
+    }
+  }
+}

@@ -1,0 +1,698 @@
+@charset "UTF-8";
+/* ==========================================================================
+   PRÁCTICA: PULPA, NESTING Y AT-RULES EN SASS
+   Objetivo: dar estilo al mockup de la tienda usando nesting (anidamiento)
+   y las at-rules de Sass y de CSS.
+   Este es el archivo de entrada: solo une los archivos parciales.
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   UNIÓN DE PARCIALES
+   @use carga cada archivo una sola vez. Debe ir antes que cualquier regla.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   ÍNDICE DE ABSTRACTS
+   @forward reenvía lo que hay en otros archivos: con un solo
+   @use "abstracts" se obtienen las variables, funciones y mixins.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   VARIABLES GLOBALES
+   Los colores están en un mapa: una lista de pares "nombre: valor".
+   Se piden con la función color(), por ejemplo color(naranja).
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN color()
+   Parámetro: $nombre, el nombre de un color de la paleta.
+   @return devuelve su valor. Si el nombre no existe, @error detiene la
+   compilación y dice cuál falló.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN espacio()
+   Parámetro: $veces, cuántas veces se multiplica la medida base de 8px.
+   Ejemplo: espacio(3) devuelve 24px.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN pantalla()
+   Parámetro: $tamano (tablet, menu o escritorio).
+   @if, @else if y @else eligen el ancho. @content es el lugar donde caen
+   los estilos que se escriben entre llaves al llamar al mixin.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN con-mouse
+   Aplica estilos solo en dispositivos que pueden pasar el cursor por encima.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN flex()
+   Parámetros: $justificar, $alinear y $separacion, con valores por defecto.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN foco
+   Contorno visible al navegar con el teclado.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   @font-face: FUENTE DE RESPALDO
+   Usa la Arial del equipo con el nombre "Pulpa Respaldo". Se ve mientras
+   carga IBM Plex Sans; size-adjust la acerca a su tamaño.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Pulpa Respaldo";
+  src: local("Arial");
+  size-adjust: 101%;
+}
+/* --------------------------------------------------------------------------
+   @layer: REINICIO
+   Los estilos dentro de una capa tienen menos prioridad que los que están
+   fuera, así que cualquier clase puede cambiarlos sin problema.
+   -------------------------------------------------------------------------- */
+@layer reinicio {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  ul {
+    list-style: none;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+  a {
+    color: inherit;
+  }
+}
+/* --------------------------------------------------------------------------
+   ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+html {
+  scroll-padding-top: 88px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: "IBM Plex Sans", "Pulpa Respaldo", Arial, sans-serif;
+  line-height: 1.45;
+  color: #2F5D1E;
+  background-color: #FFF6DC;
+}
+
+.contenedor {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   @while: TAMAÑOS DE ICONO
+   Repite mientras la condición se cumpla. Empieza en 96 y baja de 24 en 24:
+   crea .icono-96, .icono-72, .icono-48 y .icono-24.
+   -------------------------------------------------------------------------- */
+.icono {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icono-96 {
+  width: 96px;
+  height: 96px;
+}
+
+.icono-72 {
+  width: 72px;
+  height: 72px;
+}
+
+.icono-48 {
+  width: 48px;
+  height: 48px;
+}
+
+.icono-24 {
+  width: 24px;
+  height: 24px;
+}
+
+/* --------------------------------------------------------------------------
+   @page Y @media print: IMPRESIÓN
+   @page define el margen de la hoja; @media print, lo que se imprime.
+   -------------------------------------------------------------------------- */
+@page {
+  margin: 2cm;
+}
+@media print {
+  body {
+    background-color: #FFFFFF;
+  }
+  .mapa,
+  .pie__redes {
+    display: none;
+  }
+}
+/* --------------------------------------------------------------------------
+   %boton-icono (PLACEHOLDER)
+   No genera CSS por sí solo. Los botones lo heredan con @extend y así
+   comparten una sola regla en main.css.
+   -------------------------------------------------------------------------- */
+.navbar__acciones button, .navbar__hamburguesa {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+/* --------------------------------------------------------------------------
+   NAVBAR
+   Todo lo de la barra está anidado dentro de .navbar.
+   &__logo se compila como .navbar__logo: & es el selector padre.
+   En celular, la hamburguesa es el label de un checkbox: el menú se abre
+   cuando está marcado (:checked), sin JavaScript.
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #FFF6DC;
+  border-bottom: 1px solid #FFE08A;
+}
+@supports (backdrop-filter: blur(8px)) {
+  .navbar {
+    background-color: rgba(255, 246, 220, 0.9);
+    backdrop-filter: blur(8px);
+  }
+}
+.navbar__contenido {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  width: 90%;
+  max-width: 1200px;
+  min-height: 72px;
+  margin: 0 auto;
+}
+.navbar__logo {
+  margin-right: auto;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.navbar__logo:focus-visible {
+  outline: 3px solid #B92D1B;
+  outline-offset: 2px;
+}
+.navbar__abrir {
+  position: absolute;
+  opacity: 0;
+}
+.navbar__abrir:checked ~ .navbar__menu {
+  display: block;
+}
+.navbar__abrir:focus-visible + .navbar__hamburguesa {
+  outline: 3px solid #B92D1B;
+}
+.navbar__abrir:checked + .navbar__hamburguesa span {
+  background-color: transparent;
+}
+.navbar__abrir:checked + .navbar__hamburguesa span::before {
+  transform: translateY(8px) rotate(45deg);
+}
+.navbar__abrir:checked + .navbar__hamburguesa span::after {
+  transform: translateY(-8px) rotate(-45deg);
+}
+.navbar__hamburguesa {
+  order: 1;
+  cursor: pointer;
+}
+.navbar__hamburguesa span {
+  position: relative;
+}
+.navbar__hamburguesa span, .navbar__hamburguesa span::before, .navbar__hamburguesa span::after {
+  display: block;
+  width: 24px;
+  height: 3px;
+  background-color: #2F5D1E;
+  border-radius: 2px;
+}
+.navbar__hamburguesa span::before, .navbar__hamburguesa span::after {
+  content: "";
+  position: absolute;
+  transition: transform 0.25s ease;
+}
+.navbar__hamburguesa span::before {
+  top: -8px;
+}
+.navbar__hamburguesa span::after {
+  top: 8px;
+}
+.navbar__menu {
+  display: none;
+  order: 2;
+  width: 100%;
+  padding-bottom: 16px;
+  animation: bajar 0.25s ease;
+}
+.navbar__menu > ul {
+  display: grid;
+  gap: 4px;
+}
+.navbar__menu a {
+  display: block;
+  padding: 10px 16px;
+  font-weight: 500;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.navbar__menu a:focus-visible {
+  outline: 3px solid #B92D1B;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .navbar__menu a:hover {
+    background-color: #FFE08A;
+  }
+}
+.navbar__acciones {
+  display: flex;
+}
+.navbar__acciones button:focus-visible {
+  outline: 3px solid #B92D1B;
+  outline-offset: 2px;
+}
+.navbar__acciones button:active {
+  transform: scale(0.92);
+}
+@media (hover: hover) and (pointer: fine) {
+  .navbar__acciones .profile:hover {
+    background-color: #FFC21A;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .navbar__acciones .wishlist:hover {
+    background-color: #FFCB94;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .navbar__acciones .cart:hover {
+    background-color: #FFE08A;
+  }
+}
+@media (min-width: 820px) {
+  .navbar__abrir, .navbar__hamburguesa {
+    display: none;
+  }
+  .navbar__menu {
+    display: block;
+    order: 0;
+    width: auto;
+    margin-right: 24px;
+    padding-bottom: 0;
+    animation: none;
+  }
+  .navbar__menu > ul {
+    display: flex;
+  }
+}
+@keyframes bajar {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .navbar__menu {
+    animation: none;
+  }
+}
+@media print {
+  .navbar {
+    position: static;
+  }
+  .navbar__acciones, .navbar__hamburguesa {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BOTÓN
+   Forma de píldora, como en el mockup. El texto es oscuro porque el blanco
+   sobre naranja no se lee bien.
+   -------------------------------------------------------------------------- */
+.boton {
+  display: inline-block;
+  padding: 14px 40px;
+  font-weight: 700;
+  color: #23420F;
+  text-decoration: none;
+  background-color: #F58A07;
+  border-radius: 40px;
+  transition: background-color 0.2s ease;
+}
+.boton:focus-visible {
+  outline: 3px solid #B92D1B;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover {
+    background-color: #FFC21A;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   @for: COLUMNAS DE PRODUCTOS
+   Repite del 3 al 4 y crea .productos--3 y .productos--4.
+   Celular: 2 columnas. Escritorio: el número que dice la clase.
+   -------------------------------------------------------------------------- */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+@media (min-width: 1000px) {
+  .productos--3 {
+    grid-template-columns: repeat(3, 25%);
+    justify-content: space-between;
+    gap: 56px 0;
+  }
+}
+@media (min-width: 1000px) {
+  .productos--4 {
+    grid-template-columns: repeat(4, 22.5%);
+    justify-content: space-between;
+    gap: 56px 0;
+  }
+}
+@media (min-width: 600px) and (max-width: 999px) {
+  .productos--3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TARJETA DE PRODUCTO
+   Corazón arriba a la derecha, foto, nombre y descripción.
+   container-type permite medir la tarjeta con @container.
+   -------------------------------------------------------------------------- */
+.tarjeta {
+  container-type: inline-size;
+  position: relative;
+  padding: 48px 12px 24px;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(35, 66, 15, 0.22);
+}
+.tarjeta__favorito {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.tarjeta__favorito .icono {
+  transition: fill 0.2s ease;
+}
+.tarjeta__favorito:focus-visible {
+  outline: 3px solid #B92D1B;
+  outline-offset: 2px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta__favorito:hover .icono {
+    fill: currentColor;
+  }
+}
+.tarjeta img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.tarjeta h3 {
+  margin-top: 12px;
+  font-size: 1rem;
+  line-height: 1.2;
+}
+.tarjeta p {
+  margin-top: 4px;
+  font-size: 0.85rem;
+}
+@container (min-width: 200px) {
+  .tarjeta h3 {
+    font-size: 1.2rem;
+  }
+  .tarjeta p {
+    font-size: 0.95rem;
+  }
+}
+.tarjeta--amarilla {
+  color: #2F5D1E;
+  background-color: #FFE08A;
+}
+.tarjeta--verde {
+  color: #FFFFFF;
+  background-color: #4F7A28;
+}
+.tarjeta--naranja {
+  color: #23420F;
+  background-color: #FFCB94;
+}
+@media (min-width: 1000px) {
+  .tarjeta {
+    padding: 48px 32px 32px;
+  }
+}
+@media print {
+  .tarjeta {
+    break-inside: avoid;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HERO (FLEXBOX)
+   column-reverse pone la foto arriba en celular; en escritorio, el texto
+   va a la izquierda y la foto a la derecha.
+   -------------------------------------------------------------------------- */
+.hero {
+  display: flex;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 32px;
+  flex-direction: column-reverse;
+  padding: 32px 0;
+}
+.hero__texto p {
+  max-width: 48ch;
+  margin: 24px 0 32px;
+  font-size: 1.1rem;
+}
+.hero__foto {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  line-height: 1.1;
+}
+@media (min-width: 1000px) {
+  .hero {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 64px 0;
+  }
+  .hero__foto {
+    width: 42%;
+    aspect-ratio: 4 / 5;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TÍTULO DE SECCIÓN
+   -------------------------------------------------------------------------- */
+.seccion {
+  padding: 40px 0;
+}
+.seccion h2 {
+  margin-bottom: 32px;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+/* --------------------------------------------------------------------------
+   ¿POR QUÉ NOSOTROS? (FLEXBOX)
+   -------------------------------------------------------------------------- */
+.razones {
+  display: grid;
+  gap: 32px;
+}
+.razones__item {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 24px;
+}
+.razones__item p {
+  max-width: 26ch;
+  font-size: 1.2rem;
+  font-weight: 500;
+  color: #B92D1B;
+}
+@media (min-width: 820px) {
+  .razones {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .razones .razones__item {
+    justify-content: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   SIN AZÚCARES AÑADIDOS, CONSERVADORES NI GLUTEN (GRID)
+   Tres cuadros con un 0 grande. En celular van en una columna, con el 0 a la
+   izquierda; desde tablet, en tres columnas y con el 0 arriba.
+   -------------------------------------------------------------------------- */
+.ceros {
+  display: grid;
+  gap: 16px;
+  margin-top: 48px;
+}
+.ceros__item {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 24px;
+  background-color: #FFE08A;
+  border-radius: 12px;
+}
+.ceros__item strong {
+  font-size: clamp(3.5rem, 8vw, 5.5rem);
+  line-height: 1;
+  color: #B92D1B;
+}
+.ceros__item span {
+  font-size: 1.2rem;
+  font-weight: 500;
+  line-height: 1.25;
+}
+.ceros__nota {
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
+@media (min-width: 600px) {
+  .ceros {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .ceros .ceros__item {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   GALERÍA (GRID)
+   -------------------------------------------------------------------------- */
+.galeria {
+  display: grid;
+  gap: 24px;
+}
+.galeria img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 12px;
+}
+@media (min-width: 600px) {
+  .galeria {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MAPA
+   Calles dibujadas con degradados. Es un lugar reservado para el mapa real.
+   -------------------------------------------------------------------------- */
+.mapa {
+  display: grid;
+  place-items: center;
+  height: clamp(220px, 40vw, 460px);
+  color: #B92D1B;
+  background-color: #FFE08A;
+  background-image: linear-gradient(12deg, transparent 47%, #F58A07 47% 50%, transparent 50%), linear-gradient(#FFFFFF 8px, transparent 8px), linear-gradient(90deg, #FFFFFF 8px, transparent 8px);
+  background-size: 100% 100%, 100% 90px, 130px 100%;
+  border-radius: 12px;
+}
+.mapa .icono {
+  fill: #FFFFFF;
+}
+
+.direccion {
+  margin-top: 24px;
+  font-size: 1.3rem;
+  color: #B92D1B;
+}
+
+/* --------------------------------------------------------------------------
+   FOOTER
+   Nombre y enlaces a la izquierda; redes sociales al centro.
+   -------------------------------------------------------------------------- */
+.pie {
+  margin-top: 48px;
+  padding: 32px 0 24px;
+  color: #23420F;
+  background-color: #F58A07;
+}
+.pie__nombre {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+.pie__enlaces {
+  margin-top: 8px;
+}
+.pie__enlaces a {
+  display: inline-block;
+  padding: 8px 0;
+  text-decoration: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pie__enlaces a:hover {
+    text-decoration: underline;
+  }
+}
+.pie__redes {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+}
+.pie__redes a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.pie a:focus-visible {
+  outline: 3px solid #23420F;
+}
+
+/*# sourceMappingURL=main.css.map */

@@ -1,0 +1,32 @@
+/* --------------------------------------------------------------------------
+   VARIABLES GLOBALES
+   Los colores están en un mapa: una lista de pares "nombre: valor".
+   Se piden con la función color(), por ejemplo color(naranja).
+   -------------------------------------------------------------------------- */
+
+// Paleta mango: cáscara verde, pulpa amarilla, naranja y chapa roja
+$colores: (
+  crema: #FFF6DC,
+  amarillo-claro: #FFE08A,
+  amarillo: #FFC21A,
+  naranja-claro: #FFCB94,
+  naranja: #F58A07,
+  rojo: #B92D1B,
+  verde: #4F7A28,
+  verde-oscuro: #2F5D1E,
+  tinta: #23420F,
+  blanco: #FFFFFF
+) !default;
+
+// Tipografía
+$fuente: "IBM Plex Sans", "Pulpa Respaldo", Arial, sans-serif !default;
+
+// Medidas
+$ancho: 1200px !default;
+$radio: 6px !default;
+$sombra: 0 2px 5px rgba(35, 66, 15, 0.22) !default;
+
+// Tamaños de pantalla
+$tablet: 600px !default;
+$menu-completo: 820px !default;
+$escritorio: 1000px !default;

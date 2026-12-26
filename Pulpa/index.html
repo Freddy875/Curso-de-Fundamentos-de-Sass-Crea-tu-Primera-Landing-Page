@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PRÁCTICA: PULPA, NESTING Y AT-RULES EN SASS
+     Objetivo: pasar a HTML el mockup de la tienda Pulpa. Los estilos se
+     escriben en scss/ y Sass los compila en css/main.css.
+     ========================================================================== -->
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Pulpa</title>
+        <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+        <!-- El navegador lee el CSS compilado, no los archivos .scss -->
+        <link rel="stylesheet" href="css/main.css">
+    </head>
+    <body id="inicio">
+            <!-- ------------------------------------------------------------------
+                 NAVBAR
+                 Logo, menú y botones de perfil, wishlist y carrito. El checkbox abre
+                 y cierra el menú en celular, sin JavaScript.
+                 ------------------------------------------------------------------ -->
+            <header class="navbar">
+                <div class="navbar__contenido">
+                    <a class="navbar__logo" href="#inicio">Pulpa</a>
+                    <input class="navbar__abrir" type="checkbox" id="abrir-menu" aria-label="Abrir o cerrar el menú">
+                    <label class="navbar__hamburguesa" for="abrir-menu"><span></span></label>
+                    <nav class="navbar__menu" aria-label="Navegación principal">
+                        <ul>
+                            <li><a href="#dulces">Dulces</a></li>
+                            <li><a href="#botanas">Botanas</a></li>
+                            <li><a href="#bebidas">Bebidas</a></li>
+                            <li><a href="#nosotros">Nosotros</a></li>
+                        </ul>
+                    </nav>
+                    <div class="navbar__acciones">
+                        <button class="profile" type="button" aria-label="Perfil"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3.5"/><path d="M5.5 19.5c1.2-2.8 3.6-4 6.5-4s5.3 1.2 6.5 4"/></svg></button>
+                        <button class="wishlist" type="button" aria-label="Lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                        <button class="cart" type="button" aria-label="Carrito de compras"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l2.5 12h11l2.5-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg></button>
+                    </div>
+                </div>
+            </header>
+
+            <main>
+                <!-- ------------------------------------------------------------------
+                     HERO (FLEXBOX)
+                     Texto a la izquierda y foto a la derecha. En celular, la foto va arriba.
+                     ------------------------------------------------------------------ -->
+                <section class="hero contenedor">
+                    <div class="hero__texto">
+                        <h1>Antojo de temporada</h1>
+                        <p>Pulpa reúne botanas, dulces y bebidas de mango, tejocote, piña, coco y maracuyá, en empaques pensados para cuidar el medio ambiente.</p>
+                        <a class="boton" href="#dulces">Conoce más</a>
+                    </div>
+                    <img class="hero__foto" src="assets/img/mango-natural.jpg" alt="Mango fresco, mango en cubos y barras de bocadillo de mango">
+                </section>
+
+                <!-- ------------------------------------------------------------------
+                     DULCES DE TEJOCOTE (GRID)
+                     6 productos en 3 columnas en escritorio.
+                     ------------------------------------------------------------------ -->
+                <section class="seccion contenedor" id="dulces">
+                    <h2>Dulces de tejocote</h2>
+                    <ul class="productos productos--3">
+                        <li class="tarjeta tarjeta--amarilla">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Bocadillo de tejocote a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/tejocote-natural.jpg" alt="Bolsa de bocadillo de tejocote junto a cubitos de dulce" loading="lazy">
+                            <h3>Bocadillo de tejocote</h3>
+                            <p>Dulce en cubitos, 120 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--amarilla">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Tejocote línea de fuego a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/tejocote-fuego.jpg" alt="Bolsa negra de bocadillo de tejocote muy picante" loading="lazy">
+                            <h3>Tejocote línea de fuego</h3>
+                            <p>Cubitos muy picantes, 120 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--amarilla">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Paleta de tejocote a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/paleta-natural.jpg" alt="Paleta redonda de tejocote junto a su envoltura" loading="lazy">
+                            <h3>Paleta de tejocote</h3>
+                            <p>Endulzada con miel de agave, 20 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--amarilla">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Paleta picante a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/paleta-picante.jpg" alt="Paleta redonda de tejocote con chile" loading="lazy">
+                            <h3>Paleta picante</h3>
+                            <p>Tejocote con chile de árbol, 20 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--amarilla">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Chamoy con tejocote a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/chamoy-tejocote.jpg" alt="Botella de chamoy con tapa amarilla junto a fruta picada" loading="lazy">
+                            <h3>Chamoy con tejocote</h3>
+                            <p>Dulce, picante y agridulce, 355 ml.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--amarilla">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Chamoy el más picante a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/chamoy-extra.jpg" alt="Botella de chamoy muy picante con tapa negra" loading="lazy">
+                            <h3>Chamoy el más picante</h3>
+                            <p>Muy picante e intenso, 355 ml.</p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- ------------------------------------------------------------------
+                     BOTANAS DE MANGO (GRID)
+                     9 productos en 3 columnas en escritorio.
+                     ------------------------------------------------------------------ -->
+                <section class="seccion contenedor" id="botanas">
+                    <h2>Botanas de mango</h2>
+                    <ul class="productos productos--3">
+                        <li class="tarjeta tarjeta--verde">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Chips dulces con sal a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/chips-sal.jpg" alt="Bolsa de chips de mango con sal junto a un tazón" loading="lazy">
+                            <h3>Chips dulces con sal</h3>
+                            <p>Crujientes, tipo papas, 80 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--verde">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Chips picantes a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/chips-picante.jpg" alt="Bolsa de chips de mango picantes junto a un tazón" loading="lazy">
+                            <h3>Chips picantes</h3>
+                            <p>Crujientes con chile, 80 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--verde">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Chips con chocolate a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/chips-chocolate.jpg" alt="Bolsa de chips de mango con chocolate junto a un tazón" loading="lazy">
+                            <h3>Chips con chocolate</h3>
+                            <p>Crujientes y cubiertas, 80 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--verde">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Bocadillo de mango a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/mango-natural.jpg" alt="Barras de bocadillo de mango junto a mangos frescos" loading="lazy">
+                            <h3>Bocadillo de mango</h3>
+                            <p>Con avena, arroz inflado y chía, 35 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--verde">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Bocadillo picante a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/mango-picante.jpg" alt="Barras de bocadillo de mango picante junto a chiles" loading="lazy">
+                            <h3>Bocadillo picante</h3>
+                            <p>Con avena, chía y chile, 35 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--verde">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Bocadillo con chocolate a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/mango-chocolate.jpg" alt="Barra de bocadillo de mango cubierta de chocolate" loading="lazy">
+                            <h3>Bocadillo con chocolate</h3>
+                            <p>Mango, avena, arroz inflado y chía, 35 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--verde">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Chocolate café a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/cubierta-cafe.jpg" alt="Bolsa de botana cubierta de chocolate café" loading="lazy">
+                            <h3>Chocolate café</h3>
+                            <p>Botana cubierta, dulce y crujiente, 80 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--verde">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Chocolate blanco a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/cubierta-blanca.jpg" alt="Bolsa de botana cubierta de chocolate blanco" loading="lazy">
+                            <h3>Chocolate blanco</h3>
+                            <p>Botana cubierta, dulce y crujiente, 80 g.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--verde">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Chocolate rosa a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/cubierta-rosa.jpg" alt="Bolsa de botana cubierta de chocolate rosa" loading="lazy">
+                            <h3>Chocolate rosa</h3>
+                            <p>Botana cubierta, dulce y crujiente, 80 g.</p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- ------------------------------------------------------------------
+                     BEBIDAS (GRID)
+                     4 productos en 4 columnas en escritorio.
+                     ------------------------------------------------------------------ -->
+                <section class="seccion contenedor" id="bebidas">
+                    <h2>Bebidas</h2>
+                    <ul class="productos productos--4">
+                        <li class="tarjeta tarjeta--naranja">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Tuba con coco a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/tuba-coco.jpg" alt="Botella de tuba con coco junto a un vaso con hielo" loading="lazy">
+                            <h3>Tuba con coco</h3>
+                            <p>Coco fresco, 500 ml.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--naranja">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Tuba de tepache a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/tuba-tepache.jpg" alt="Botella de tuba de tepache junto a rebanadas de piña" loading="lazy">
+                            <h3>Tuba de tepache</h3>
+                            <p>Piña fresca, 500 ml.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--naranja">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Tuba kombucha a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/kombucha-maracuya.jpg" alt="Botella de kombucha de maracuyá junto a la fruta" loading="lazy">
+                            <h3>Tuba kombucha</h3>
+                            <p>Con maracuyá, 500 ml.</p>
+                        </li>
+                        <li class="tarjeta tarjeta--naranja">
+                            <button class="tarjeta__favorito" type="button" aria-label="Agregar Clorofila y eucalipto a la lista de deseos"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5 15.5 2.5 12 2.5 8.5A5 5 0 0 1 12 6.3a5 5 0 0 1 9.5 2.2c0 3.5-2.5 7-9.5 12z"/></svg></button>
+                            <img src="assets/img/clorofila-eucalipto.jpg" alt="Botella de clorofila y eucalipto junto a un vaso con limón" loading="lazy">
+                            <h3>Clorofila y eucalipto</h3>
+                            <p>Hojas frescas, 500 ml.</p>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- ------------------------------------------------------------------
+                     ¿POR QUÉ NOSOTROS? (FLEXBOX)
+                     Dos razones con su icono y tres cuadros de lo que no llevan.
+                     ------------------------------------------------------------------ -->
+                <section class="seccion contenedor" id="nosotros">
+                    <h2>¿Por qué nosotros?</h2>
+                    <div class="razones">
+                        <div class="razones__item">
+                            <svg class="icono icono-96" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5c4.5 1 7 5 5.5 9.5S13 21.5 8.5 20 2.5 14 4.5 10.5 9 4 14 5z"/><path d="M14 5c0-1.5.8-2.5 2-3M14 5c2-2.5 5-2.5 7-1.5-1.5 2-4 3-7 1.5z"/><path d="M7.5 13c.2 2 1.3 3.3 3 4"/></svg>
+                            <p>Sabores de fruta: mango, tejocote, piña, coco y maracuyá.</p>
+                        </div>
+                        <div class="razones__item">
+                            <svg class="icono icono-96" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20C3 11 8 4 20 4c0 12-7 17-16 16z"/><path d="M4 20c3-5 6-8 10-10"/></svg>
+                            <p>Empaques ecoamigables, compostables o reciclables.</p>
+                        </div>
+                    </div>
+
+                    <!-- Lo que no llevan los productos -->
+                    <ul class="ceros">
+                        <li class="ceros__item"><strong>0</strong> <span>azúcares añadidos</span></li>
+                        <li class="ceros__item"><strong>0</strong> <span>conservadores</span></li>
+                        <li class="ceros__item"><strong>0</strong> <span>gluten</span></li>
+                    </ul>
+                    <p class="ceros__nota">Varía según el producto. Revisa la etiqueta de cada uno.</p>
+                </section>
+
+                <!-- ------------------------------------------------------------------
+                     GALERÍA (GRID)
+                     3 fotos cuadradas.
+                     ------------------------------------------------------------------ -->
+                <section class="seccion contenedor">
+                    <h2>Galería de sabores</h2>
+                    <div class="galeria">
+                        <img src="assets/img/galeria-mango.jpg" alt="Mango entero y mango cortado en cubos" loading="lazy">
+                        <img src="assets/img/galeria-fruta.jpg" alt="Tazón de fruta picada con chamoy" loading="lazy">
+                        <img src="assets/img/galeria-tepache.jpg" alt="Vaso de tepache con piña y hielo" loading="lazy">
+                    </div>
+                </section>
+
+                <!-- ------------------------------------------------------------------
+                     UBICACIÓN
+                     El mapa es un dibujo: cámbialo por el iframe de Google Maps cuando
+                     tengas la dirección.
+                     ------------------------------------------------------------------ -->
+                <section class="seccion contenedor">
+                    <h2>Encuéntranos en</h2>
+                    <div class="mapa">
+                        <svg class="icono icono-48" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21.5c-4.5-5-7-8.5-7-12a7 7 0 0 1 14 0c0 3.5-2.5 7-7 12z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                    </div>
+                    <p class="direccion">Dirección por confirmar</p>
+                </section>
+            </main>
+
+            <!-- ------------------------------------------------------------------
+                 FOOTER (FLEXBOX)
+                 Nombre, enlaces y redes sociales.
+                 ------------------------------------------------------------------ -->
+            <footer class="pie">
+                <div class="contenedor">
+                    <p class="pie__nombre">Pulpa</p>
+                    <ul class="pie__enlaces">
+                        <li><a href="#dulces">Dulces</a></li>
+                        <li><a href="#botanas">Botanas</a></li>
+                        <li><a href="#bebidas">Bebidas</a></li>
+                        <li><a href="#nosotros">Nosotros</a></li>
+                    </ul>
+                    <!-- Cambia cada # por el enlace de tu red social -->
+                    <div class="pie__redes">
+                        <a href="#" aria-label="Instagram"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></a>
+                        <a href="#" aria-label="Facebook"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 21v-8h3l.5-3.5H14V7.5c0-1 .5-1.7 1.8-1.7H17.5V3h-2.6C12 3 10.5 4.8 10.5 7.3v2.2H8V13h2.5v8z"/></svg></a>
+                        <a href="#" aria-label="X"><svg class="icono icono-24" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20"/></svg></a>
+                    </div>
+                </div>
+            </footer>
+    </body>
+</html>

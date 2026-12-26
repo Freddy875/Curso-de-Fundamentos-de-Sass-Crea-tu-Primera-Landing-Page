@@ -1,0 +1,34 @@
+// Módulo de Sass para trabajar con mapas
+@use "sass:map";
+@use "variables" as *;
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN color()
+   Parámetro: $nombre, el nombre de un color de la paleta.
+   @return devuelve su valor. Si el nombre no existe, @error detiene la
+   compilación y dice cuál falló.
+   -------------------------------------------------------------------------- */
+@function color($nombre) {
+  @if not map.has-key($colores, $nombre) {
+    @error "El color '#{$nombre}' no está en la paleta.";
+  }
+
+  @return map.get($colores, $nombre);
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN espacio()
+   Parámetro: $veces, cuántas veces se multiplica la medida base de 8px.
+   Ejemplo: espacio(3) devuelve 24px.
+   -------------------------------------------------------------------------- */
+@function espacio($veces) {
+  // Variable local: solo existe dentro de la función
+  $base: 8px;
+
+  // @warn avisa en la terminal, pero la compilación continúa
+  @if $veces > 15 {
+    @warn "espacio(#{$veces}) es una separación muy grande.";
+  }
+
+  @return $base * $veces;
+}

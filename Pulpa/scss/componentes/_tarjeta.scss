@@ -1,0 +1,117 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   @for: COLUMNAS DE PRODUCTOS
+   Repite del 3 al 4 y crea .productos--3 y .productos--4.
+   Celular: 2 columnas. Escritorio: el número que dice la clase.
+   -------------------------------------------------------------------------- */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: espacio(2);
+
+  @for $columnas from 3 through 4 {
+    &--#{$columnas} {
+      @include pantalla(escritorio) {
+        // Variable local: ancho de la tarjeta. Se reparten a lo ancho,
+        // con espacio entre ellas, como en el mockup
+        $tarjeta: 25%;
+
+        @if $columnas == 4 {
+          $tarjeta: 22.5%;
+        }
+
+        grid-template-columns: repeat($columnas, $tarjeta);
+        justify-content: space-between;
+        gap: espacio(7) 0;
+      }
+    }
+  }
+
+  // Tablet: las secciones de 3 columnas ya caben
+  &--3 {
+    @media (min-width: $tablet) and (max-width: $escritorio - 1px) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TARJETA DE PRODUCTO
+   Corazón arriba a la derecha, foto, nombre y descripción.
+   container-type permite medir la tarjeta con @container.
+   -------------------------------------------------------------------------- */
+.tarjeta {
+  container-type: inline-size;
+  position: relative;
+  padding: espacio(6) espacio(1.5) espacio(3);
+  border-radius: $radio;
+  box-shadow: $sombra;
+
+  &__favorito {
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+
+    // Hereda el color de texto de la tarjeta
+    .icono {
+      transition: fill 0.2s ease;
+    }
+
+    @include foco;
+
+    @include con-mouse {
+      &:hover .icono {
+        fill: currentColor;
+      }
+    }
+  }
+
+  img {
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    object-fit: cover;
+    border-radius: 4px;
+  }
+
+  h3 {
+    margin-top: espacio(1.5);
+    font-size: 1rem;
+    line-height: 1.2;
+  }
+
+  p {
+    margin-top: espacio(0.5);
+    font-size: 0.85rem;
+  }
+
+  // @container: cambia según el ancho de la tarjeta, no de la pantalla
+  @container (min-width: 200px) {
+    h3 { font-size: 1.2rem; }
+    p  { font-size: 0.95rem; }
+  }
+
+  // Cada par es: nombre de la variante y (color de fondo, color de texto)
+  @each $variante, $fondo, $texto in
+    (amarilla, amarillo-claro, verde-oscuro),
+    (verde, verde, blanco),
+    (naranja, naranja-claro, tinta)
+  {
+    &--#{$variante} {
+      color: color($texto);
+      background-color: color($fondo);
+    }
+  }
+
+  @include pantalla(escritorio) {
+    padding: espacio(6) espacio(4) espacio(4);
+  }
+
+  @media print {
+    break-inside: avoid;
+  }
+}

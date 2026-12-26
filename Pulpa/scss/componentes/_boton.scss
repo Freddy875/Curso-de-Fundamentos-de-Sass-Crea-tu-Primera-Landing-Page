@@ -1,0 +1,25 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   BOTÓN
+   Forma de píldora, como en el mockup. El texto es oscuro porque el blanco
+   sobre naranja no se lee bien.
+   -------------------------------------------------------------------------- */
+.boton {
+  display: inline-block;
+  padding: espacio(1.75) espacio(5);
+  font-weight: 700;
+  color: color(tinta);
+  text-decoration: none;
+  background-color: color(naranja);
+  border-radius: 40px;
+  transition: background-color 0.2s ease;
+
+  @include foco;
+
+  @include con-mouse {
+    &:hover {
+      background-color: color(amarillo);
+    }
+  }
+}

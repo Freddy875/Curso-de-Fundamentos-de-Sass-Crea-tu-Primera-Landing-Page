@@ -1,0 +1,116 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   @font-face: FUENTE DE RESPALDO
+   Usa la Arial del equipo con el nombre "Pulpa Respaldo". Se ve mientras
+   carga IBM Plex Sans; size-adjust la acerca a su tamaño.
+   -------------------------------------------------------------------------- */
+@font-face {
+  font-family: "Pulpa Respaldo";
+  src: local("Arial");
+  size-adjust: 101%;
+}
+
+/* --------------------------------------------------------------------------
+   @layer: REINICIO
+   Los estilos dentro de una capa tienen menos prioridad que los que están
+   fuera, así que cualquier clase puede cambiarlos sin problema.
+   -------------------------------------------------------------------------- */
+@layer reinicio {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  button {
+    font: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+  }
+
+  a {
+    color: inherit;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+html {
+  // Al llegar a una sección, deja libre el alto de la navbar
+  scroll-padding-top: espacio(11);
+
+  // @media anidada: desplazamiento suave si el usuario no pidió menos movimiento
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: $fuente;
+  line-height: 1.45;
+  color: color(verde-oscuro);
+  background-color: color(crema);
+}
+
+.contenedor {
+  width: 90%;
+  max-width: $ancho;
+  margin: 0 auto;
+}
+
+/* --------------------------------------------------------------------------
+   @while: TAMAÑOS DE ICONO
+   Repite mientras la condición se cumpla. Empieza en 96 y baja de 24 en 24:
+   crea .icono-96, .icono-72, .icono-48 y .icono-24.
+   -------------------------------------------------------------------------- */
+.icono {
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+$tamano: 96;
+
+@while $tamano > 0 {
+  .icono-#{$tamano} {
+    width: #{$tamano}px;
+    height: #{$tamano}px;
+  }
+
+  $tamano: $tamano - 24;
+}
+
+/* --------------------------------------------------------------------------
+   @page Y @media print: IMPRESIÓN
+   @page define el margen de la hoja; @media print, lo que se imprime.
+   -------------------------------------------------------------------------- */
+@page {
+  margin: 2cm;
+}
+
+@media print {
+  body {
+    background-color: color(blanco);
+  }
+
+  .mapa,
+  .pie__redes {
+    display: none;
+  }
+}

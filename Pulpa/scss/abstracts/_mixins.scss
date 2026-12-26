@@ -1,0 +1,52 @@
+@use "variables" as *;
+@use "funciones" as *;
+
+/* --------------------------------------------------------------------------
+   MIXIN pantalla()
+   Parámetro: $tamano (tablet, menu o escritorio).
+   @if, @else if y @else eligen el ancho. @content es el lugar donde caen
+   los estilos que se escriben entre llaves al llamar al mixin.
+   -------------------------------------------------------------------------- */
+@mixin pantalla($tamano) {
+  @if $tamano == tablet {
+    @media (min-width: $tablet) { @content; }
+  } @else if $tamano == menu {
+    @media (min-width: $menu-completo) { @content; }
+  } @else if $tamano == escritorio {
+    @media (min-width: $escritorio) { @content; }
+  } @else {
+    @error "Tamaño desconocido: #{$tamano}. Usa tablet, menu o escritorio.";
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN con-mouse
+   Aplica estilos solo en dispositivos que pueden pasar el cursor por encima.
+   -------------------------------------------------------------------------- */
+@mixin con-mouse {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN flex()
+   Parámetros: $justificar, $alinear y $separacion, con valores por defecto.
+   -------------------------------------------------------------------------- */
+@mixin flex($justificar: flex-start, $alinear: center, $separacion: 0) {
+  display: flex;
+  justify-content: $justificar;
+  align-items: $alinear;
+  gap: $separacion;
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN foco
+   Contorno visible al navegar con el teclado.
+   -------------------------------------------------------------------------- */
+@mixin foco {
+  &:focus-visible {
+    outline: 3px solid color(rojo);
+    outline-offset: 2px;
+  }
+}
