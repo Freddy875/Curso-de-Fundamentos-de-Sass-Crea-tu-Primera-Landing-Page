@@ -1,0 +1,124 @@
+@use "variables" as *;
+@use "funciones" as *;
+@use "mixins" as *;
+
+/* --------------------------------------------------------------------------
+   PLACEHOLDERS: LOS PADRES DE LA HERENCIA
+   Un placeholder empieza con % y no aparece en main.css. Solo sirve para que
+   otros hereden de él con @extend. Sass junta a todos los que heredan en una
+   sola regla, sin repetir el código:
+
+     .ficha { @extend %caja; }        En main.css queda:
+     .paso  { @extend %caja; }        .paso, .ficha { padding: ... }
+
+   ¿@extend o mixin? @extend cuando son "de la misma familia" y no necesitas
+   parámetros. Mixin cuando cada uno recibe valores distintos.
+   Cuidado: @extend no funciona dentro de un @media si el padre está afuera.
+   -------------------------------------------------------------------------- */
+
+// Lista sin puntos
+%sin-lista {
+  list-style: none;
+}
+
+// Contorno visible al navegar con el teclado
+%foco {
+  &:focus-visible {
+    outline: 3px solid color(aguamarina);
+    outline-offset: 3px;
+  }
+}
+
+// Caja verde oscuro con esquinas redondas
+%caja {
+  padding: 22px;
+  background-color: color(bosque);
+  border-radius: $radio;
+}
+
+// Texto secundario
+%texto-suave {
+  color: color(turquesa);
+}
+
+// Cifra grande
+%cifra {
+  font-family: $fuente-titulos;
+  font-weight: 700;
+  line-height: 1.1;
+  color: color(aguamarina);
+}
+
+// Etiqueta redonda
+%etiqueta {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+// Se levanta al pasar el cursor
+%elevar {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+
+  @include con-mouse {
+    &:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 26px $sombra;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HERENCIA EN CADENA
+   %exploracion hereda de %caja y agrega lo suyo. Quien herede de
+   %exploracion recibe las dos cosas: es hijo de una y nieto de la otra.
+   -------------------------------------------------------------------------- */
+%exploracion {
+  @extend %caja;
+
+  display: grid;
+  gap: $espacio;
+  align-content: start;
+
+  h3 {
+    font-size: 1.5rem;
+  }
+}
+
+// Ventana que recorta la foto para poder acercarla
+%ventana {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+
+  img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+}
+
+// Botón pequeño para explorar una foto
+%control {
+  @extend %etiqueta;
+  @extend %foco;
+
+  padding: 10px 14px;
+  border: 1px solid color(turquesa);
+  font: 600 0.95rem $fuente-texto;
+  color: color(perla);
+  background-color: transparent;
+  cursor: pointer;
+}

@@ -1,0 +1,98 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   CUADRO DE COLOR
+   Fondo de cada producto. La foto va dentro, sin fondo.
+   -------------------------------------------------------------------------- */
+.cuadro {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.45), transparent 55%);
+  border-radius: 14px;
+  box-shadow: 0 14px 22px $sombra;
+
+  img {
+    position: absolute;
+    top: 8%;
+    left: 8%;
+    width: 84%;
+    height: 84%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 6px $sombra);
+    transition: transform 0.4s ease;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PRODUCTOS (GRID)
+   2 columnas en celular, 3 en tablet y 5 en escritorio.
+   -------------------------------------------------------------------------- */
+.productos {
+  @extend %sin-lista;
+
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: $espacio;
+  margin-top: 2rem;
+
+  @include desde($tablet) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  @include desde($escritorio) {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.producto {
+  @extend %caja;
+  @extend %elevar;
+
+  padding: 14px;
+
+  h3 {
+    margin-top: 18px;
+  }
+
+  p {
+    @extend %texto-suave;
+
+    margin-top: 4px;
+    font-size: 0.95rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HERENCIA DENTRO DE UN @each
+   Cada color tiene su propio movimiento. La clase .producto--menta hereda de
+   .producto, y así recibe también lo que .producto heredó de %caja.
+   -------------------------------------------------------------------------- */
+$variantes: (
+  aguamarina: scale(1.15),
+  menta-suave: rotate(-8deg),
+  jade: translateY(-8%),
+  perla: scale(1.1) rotate(6deg),
+  menta: rotate(8deg),
+  turquesa: scale(0.92)
+);
+
+@each $nombre, $movimiento in $variantes {
+  .cuadro--#{$nombre} {
+    @extend .cuadro;
+
+    background-color: color($nombre);
+  }
+
+  .producto--#{$nombre} {
+    @extend .producto;
+
+    @include con-mouse {
+      @media (prefers-reduced-motion: no-preference) {
+        &:hover img {
+          transform: $movimiento;
+        }
+      }
+    }
+  }
+}

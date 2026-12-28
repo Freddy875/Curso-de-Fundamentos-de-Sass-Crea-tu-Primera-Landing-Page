@@ -1,0 +1,25 @@
+/* ==========================================================================
+   PRÁCTICA: MANADA HUSKY PARA INVERSIONISTAS, HERENCIA EN SASS
+   Objetivo: presentar el proyecto a quien quiera invertir en su producción,
+   reutilizando estilos con herencia: @extend y placeholders (%nombre).
+   Este es el archivo de entrada: solo une los archivos parciales.
+   ========================================================================== */
+
+// DÓNDE ESTÁ LA HERENCIA
+//   %placeholders ....................... abstracts/_placeholders
+//   Un placeholder que hereda de otro ... %exploracion hereda de %caja
+//   Una clase que hereda de otra ........ .boton--linea hereda de .boton
+//   Cuatro tarjetas con la misma base ... secciones/_exploracion
+//   Herencia dentro de un @each ......... secciones/_catalogo
+//   Heredar de varios a la vez .......... secciones/_mercado (.ficha)
+
+/* --------------------------------------------------------------------------
+   UNIÓN DE PARCIALES
+   @use carga cada archivo una sola vez. Debe ir antes que cualquier regla.
+   -------------------------------------------------------------------------- */
+@use "base/base";
+@use "secciones/portada";
+@use "secciones/mercado";
+@use "secciones/exploracion";
+@use "secciones/catalogo";
+@use "secciones/produccion";

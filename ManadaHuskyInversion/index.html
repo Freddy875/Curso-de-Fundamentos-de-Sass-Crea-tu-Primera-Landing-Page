@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<!-- ==========================================================================
+     PRÁCTICA: MANADA HUSKY PARA INVERSIONISTAS, HERENCIA EN SASS
+     Objetivo: mostrar el tamaño del mercado y los productos a quien quiera
+     invertir en su producción.
+     ========================================================================== -->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manada Husky para inversionistas</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- El navegador lee el CSS compilado, no los archivos .scss -->
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+  <p class="aviso">Proyecto educativo que busca inversión real. El producto aún no existe ni tiene ventas: los datos son especulativos y las imágenes se generaron con IA.</p>
+
+    <!-- ----------------------------------------------------------------------
+         NAVBAR
+         Logo y enlaces a cada sección.
+         ---------------------------------------------------------------------- -->
+  <header class="navbar">
+    <div class="contenedor">
+      <a class="logo" href="#inicio">
+        <svg viewBox="0 0 40 40" aria-hidden="true">
+          <ellipse cx="7" cy="18" rx="4" ry="6"/>
+          <ellipse cx="15" cy="9" rx="4.3" ry="6.5"/>
+          <ellipse cx="25" cy="9" rx="4.3" ry="6.5"/>
+          <ellipse cx="33" cy="18" rx="4" ry="6"/>
+          <path d="M20 19c6 0 12 8 12 13 0 4-3 5-6 5-2 0-4-1-6-1s-4 1-6 1c-3 0-6-1-6-5 0-5 6-13 12-13z"/>
+        </svg>
+        <span>Manada Husky</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="#mercado">Mercado</a></li>
+          <li><a href="#nuevos">Nuevos</a></li>
+          <li><a href="#coleccion">Colección</a></li>
+          <li><a href="#tela">Tela</a></li>
+          <li><a href="#plan">Plan</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="inicio">
+    <!-- ----------------------------------------------------------------------
+         PORTADA
+         La propuesta para el inversionista y un mosaico de productos.
+         ---------------------------------------------------------------------- -->
+    <section class="portada">
+      <div class="contenedor">
+        <div>
+          <h1>Invierte para llevar Manada Husky a producción</h1>
+          <p>Hay 24 diseños de ropa y accesorios para fans del husky, todavía sin fabricar. La inversión es para producirlos, con tela hecha de botellas de plástico recicladas.</p>
+          <div class="portada__botones">
+            <a class="boton" href="#mercado">Ver el mercado</a>
+            <a class="boton--linea" href="#nuevos">Explorar productos</a>
+          </div>
+        </div>
+        <!-- aria-hidden: es decorativo, los productos se describen más abajo -->
+        <div class="mosaico" aria-hidden="true">
+          <span class="cuadro cuadro--aguamarina"><img src="img/mochila.webp" alt=""></span>
+          <span class="cuadro cuadro--menta-suave"><img src="img/playera-retrato.webp" alt=""></span>
+          <span class="cuadro cuadro--jade"><img src="img/taza.webp" alt=""></span>
+          <span class="cuadro cuadro--perla"><img src="img/tenis-altos.webp" alt=""></span>
+          <span class="cuadro cuadro--menta"><img src="img/sudadera.webp" alt=""></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         MERCADO
+         El color y las barras salen del mapa $compradores. Contornos: Natural Earth.
+         ---------------------------------------------------------------------- -->
+    <section class="seccion contenedor" id="mercado">
+      <h2>8.3 millones de posibles compradores</h2>
+      <p class="nota">Es la gente a la que le gusta el husky y compra artículos con la imagen de un animal, tenga o no un husky en casa. Entre más brillante el color, más compradores.</p>
+      <div class="mercado">
+        <svg class="mapa" viewBox="0 0 1000 944" role="img" aria-label="Mapa con los posibles compradores por mercado: Estados Unidos 3.5 millones, Latinoamérica 3.2, México 1.2 y España 0.5">
+            <path class="mapa__resto" d="M1005 406L1004 405L986 409L982 406L981 401L977 396L971 393L961 393L953 394L950 395L926 405L918 403L911 402L900 403L885 408L873 403L865 395L856 389L848 386L843 380L842 373L839 367L834 364L829 359L827 357L826 351L824 353L817 348L817 343L818 339L814 331L818 322L822 309L822 301L818 294L821 288L816 281L814 283L815 278L820 269L823 259L829 253L834 239L840 235L845 225L856 221L863 215L869 207L868 195L872 185L877 180L890 173L897 156L901 157L905 161L924 163L927 163L938 156L941 155L950 150L960 149L969 146L981 148L989 144L999 147L1004 146L1005 145L1005 406ZM1005 73L996 79L995 80L986 86L971 81L963 88L965 93L953 92L951 91L930 86L927 83L930 81L933 59L932 53L928 50L923 40L906 34L906 28L917 25L921 28L931 27L927 15L940 20L942 15L953 9L952 3L959 -1L966 -4L972 -5L971 -5L1005 -5ZM536 423L533 421L525 424L522 426L518 426L502 430L498 427L496 421L500 411L495 407L496 403L491 402L489 407L472 412L461 409L465 414L466 422L471 423L466 429L455 435L450 435L445 432L443 423L438 419L442 415L438 407L440 394L426 395L422 389L408 389L404 385L404 378L401 373L397 372L401 362L408 354L412 352L408 355L410 361L407 368L410 373L414 368L411 359L423 355L420 352L422 350L425 355L434 357L436 362L450 361L453 364L460 365L468 362L475 362L479 368L485 367L490 371L487 378L496 377L502 381L517 395L517 399L519 396L526 398L535 396L540 398L540 401L542 398L549 400L557 407L558 410L550 423L548 424ZM545 706L542 712L534 717L525 717L517 713L512 713L508 708L510 695L510 690L514 675L520 675L526 683L529 681L543 692L547 697L544 701ZM451 302L452 305L443 305L443 301ZM666 919L672 921L676 927L663 920ZM505 884L511 886L512 890L502 893ZM494 887L502 886L497 893ZM946 -5L951 -2L942 3L930 1L926 5L916 4L902 11L901 9L910 -2L918 -2L919 -5L946 -5ZM489 365L484 361L489 360ZM876 98L892 98L895 102L889 107L889 120L885 120L889 126L886 132L889 135L885 140L886 144L874 145L875 132L871 129L877 107ZM477 610L475 608L467 608L464 614L462 610L454 609L450 606L443 614L438 614L436 602L432 595L434 587L430 584L429 577L426 572L423 578L419 579L411 571L404 566L394 562L384 556L378 550L375 544L376 542L369 528L366 525L355 502L347 490L340 486L342 483L339 473L346 466L350 460L346 461L342 456L341 449L347 441L347 435L356 432L357 430L374 439L375 437L383 441L387 442L391 448L395 450L399 457L404 459L409 457L415 457L422 461L417 469L422 472L416 472L409 474L401 479L399 489L394 492L393 497L400 507L398 511L405 511L406 515L413 515L418 511L417 523L425 522L434 523L446 515L456 513L456 524L464 533L474 535L483 542L493 544L495 563L507 563L508 570L512 572L514 578L510 593L512 600L511 609L527 610L530 623L539 624L536 637L535 646L527 652L523 653L506 650L514 636L512 633L497 625L489 622ZM273 338L266 336L258 332L258 326L261 320L271 320L271 317L264 311L267 306L280 306L287 301L288 304L287 316L282 321L287 323L292 321L301 322L305 320L317 322L320 327L325 328L322 346L320 347L321 359L329 369L332 373L338 375L351 369L362 372L368 376L369 381L364 387L360 381L362 378L352 374L345 381L348 385L342 387L340 382L328 379L327 381L325 377L320 377L321 373L314 369L306 367L306 358L291 344L294 344L290 340L282 341ZM368 301L375 304L369 307L365 306L361 302ZM1005 126L1003 124L1004 118L1002 108L1005 106L1005 126ZM409 305L407 303L397 303L393 305L391 300L402 302L405 300L402 294L397 292L401 290L409 292L415 290L421 292L425 296L435 300L432 303L424 302L415 303L412 308ZM335 264L343 265L354 270L358 271L373 279L381 281L391 287L384 290L377 289L365 290L369 284L363 284L358 277L354 277L344 273L335 272L334 268L328 268L315 275L316 270L324 266ZM-5 4L-1 4L11 8L17 18L22 21L25 31L14 26L-2 10L-5 10L-5 4ZM344 -5L345 -4L350 -1L353 -5L516 -5L508 -4L496 9L476 8L448 9L442 19L430 25L423 36L413 47L400 54L393 63L387 66L384 68L374 76L372 81L358 81L354 82L356 88L346 94L339 95L330 100L325 97L329 91L332 81L329 63L314 51L312 46L286 31L279 34L268 32L263 34L252 27L240 26L238 20L236 23L185 16L134 14L82 16L31 23L27 18L23 17L16 11L14 6L4 5L4 -1L0 2L-5 -2L-5 -5ZM488 57L494 53L498 56L487 60L485 57L490 47L493 45L492 54ZM444 65L439 59L438 44L428 40L422 48L420 57L416 64L411 66L387 66L396 62L399 56L408 49L418 45L430 31L440 25L451 21L460 21L465 24L464 30L457 34L449 33L456 38L461 37L457 44L463 53L478 60L482 57L489 63L468 72L467 70L460 78L454 81L451 73L454 69L464 63L460 63L464 58L453 64ZM529 -5L521 11L529 12L525 18L537 17L544 21L540 25L540 30L548 27L542 36L551 39L547 49L539 36L531 46L527 47L534 39L527 39L527 36L519 39L503 39L502 34L509 28L506 28L516 4L520 -3L526 -5L529 -5ZM483 22L470 19L463 14L475 15ZM468 51L480 51L475 56ZM365 252L363 255L360 252L363 249Z"/>
+            <path class="pais--estados-unidos" d="M387 66L411 66L416 64L420 57L422 48L428 40L438 44L439 59L444 65L443 70L422 78L414 94L423 100L411 103L401 104L391 111L393 114L387 126L381 122L385 131L378 143L380 136L376 125L374 134L375 146L378 146L379 153L372 155L379 155L376 160L365 170L363 173L357 175L354 180L340 191L337 200L339 209L348 236L345 247L340 248L327 226L329 217L318 207L309 210L300 204L290 205L282 204L276 206L279 209L269 215L260 209L257 211L245 209L239 211L231 219L222 224L218 230L221 241L220 242L207 237L204 228L198 222L195 215L188 209L183 209L176 216L167 210L163 202L152 192L139 192L139 196L118 196L90 186L91 184L73 186L71 179L63 172L55 169L48 168L47 163L38 151L38 146L34 143L33 138L24 127L23 118L19 112L22 103L18 89L21 80L23 54L17 30L31 33L33 42L35 34L31 23L82 16L134 14L185 16L236 23L238 20L240 26L252 27L263 34L268 32L279 34L286 31L312 46L314 51L329 63L332 81L329 91L325 97L330 100L339 95L346 94L356 88L354 82L358 81L372 81L374 76L384 68ZM404 107L399 110L396 108Z"/>
+            <path class="pais--mexico" d="M73 186L91 184L90 186L118 196L139 196L139 192L152 192L163 202L167 210L176 216L183 209L188 209L195 215L198 222L204 228L207 237L220 242L221 241L217 254L216 268L217 277L221 284L226 290L231 299L236 300L240 304L259 299L269 294L271 281L275 279L288 277L298 278L297 282L291 292L293 293L290 303L287 301L280 306L267 306L264 311L271 317L271 320L261 320L258 326L258 332L245 320L238 317L234 321L226 323L217 321L209 316L194 311L186 306L175 302L171 299L163 295L158 286L161 278L157 268L148 257L141 252L140 249L132 244L132 239L122 230L122 226L118 225L110 216L103 201L103 197L89 191L92 207L105 221L106 226L114 235L116 243L121 251L130 262L127 266L123 261L111 251L108 239L103 233L99 235L89 226L95 224L95 219L84 210L81 201Z"/>
+            <path class="pais--latinoamerica" d="M445 432L450 435L455 435L466 429L471 423L466 422L465 414L461 409L472 412L489 407L491 402L496 403L495 407L500 411L496 421L498 427L502 430L518 426L522 426L525 424L533 421L536 423L548 424L550 423L558 410L561 410L563 416L567 427L571 428L571 432L561 441L556 452L564 448L567 456L576 455L584 446L590 445L607 451L612 457L609 464L619 458L635 462L645 462L656 468L665 477L677 479L680 482L683 495L680 507L671 519L667 521L657 537L654 535L651 542L653 560L651 574L646 581L647 586L642 596L639 599L636 608L632 610L629 615L616 615L610 616L604 622L594 626L586 632L581 639L581 650L579 662L572 668L568 677L562 676L560 683L556 686L555 692L551 701L545 706L544 701L547 697L543 692L529 681L526 683L520 675L514 675L528 659L535 653L542 649L543 642L542 637L536 637L539 624L530 623L527 610L511 609L512 600L510 593L514 578L512 572L508 570L507 563L495 563L493 544L483 542L474 535L464 533L456 524L456 513L446 515L434 523L425 522L417 523L418 511L413 515L406 515L405 511L398 511L400 507L393 497L394 492L399 489L401 479L409 474L416 472L422 472L427 449L422 442L422 436L428 436L423 433L423 428L436 428L441 425ZM573 442L582 443L578 452L567 454L565 448L566 443ZM557 451L559 445L561 448Z"/>
+            <path class="pais--latinoamerica" d="M514 675L510 690L510 695L507 706L509 715L516 719L517 728L521 735L514 746L510 749L498 753L484 755L479 753L481 758L479 773L468 776L458 773L459 784L466 788L468 785L469 792L462 789L464 794L457 800L455 815L445 817L440 829L446 836L452 837L453 846L444 854L439 861L439 868L430 874L428 881L434 897L423 893L408 893L404 888L404 877L399 878L396 871L397 862L399 862L405 851L404 846L409 833L409 821L412 817L408 812L413 812L409 808L410 804L406 794L406 787L409 785L408 771L412 755L415 752L414 743L414 732L419 727L419 721L423 711L424 702L418 687L423 677L422 668L425 660L431 650L434 649L433 631L435 627L442 624L444 616L443 614L450 606L454 609L462 610L464 614L467 608L475 608L477 610L489 622L497 625L512 633L514 636L506 650L523 653L527 652L535 646L536 637L542 637L543 642L542 649L535 653L528 659ZM432 929L432 901L433 908L442 918L450 924L458 926L448 931Z"/>
+            <path class="pais--latinoamerica" d="M412 352L408 354L401 362L397 372L401 373L404 378L404 385L408 389L422 389L426 395L440 394L438 407L442 415L438 419L443 423L445 432L441 425L436 428L423 428L423 433L428 436L422 436L422 442L427 449L422 472L417 469L422 461L415 457L409 457L404 459L399 457L395 450L391 448L387 442L383 441L375 437L374 439L357 430L358 424L365 419L370 412L368 411L368 392L364 387L369 381L368 376L372 381L371 377L380 370L382 362L386 358L390 360L392 356L398 356L410 348Z"/>
+            <path class="pais--latinoamerica" d="M419 579L423 578L426 572L429 577L430 584L434 587L432 595L436 602L438 614L443 614L444 616L442 624L435 627L433 631L434 649L431 650L425 660L422 668L423 677L418 687L424 702L423 711L419 721L419 727L414 732L414 743L415 752L412 755L408 771L409 785L406 787L406 794L410 804L409 808L413 812L408 812L412 817L409 821L409 833L404 846L405 851L399 862L397 862L396 871L399 878L404 877L404 888L408 893L423 893L434 897L428 896L416 902L415 915L406 913L412 902L404 908L400 908L402 902L411 900L403 899L399 906L392 901L390 895L399 895L391 889L393 885L387 882L384 877L390 869L390 854L388 847L395 847L388 844L391 838L384 832L385 824L391 823L392 827L399 818L397 814L402 809L398 806L400 800L402 787L404 788L402 781L395 781L393 775L398 757L395 742L398 738L403 723L406 719L410 706L412 694L410 680L412 671L411 665L413 660L419 633L418 616L420 615L422 604L421 590ZM432 901L432 929L419 928L410 924L417 922L416 916L421 923L429 923L422 919L421 915L427 911L419 908L426 899ZM444 932L437 933L435 930ZM394 798L390 796L392 782L396 783L397 793ZM389 860L388 869L385 864L381 867L387 855ZM381 855L382 847L384 854ZM388 854L386 854L384 847L386 845ZM401 911L406 915L398 917L394 912ZM424 929L435 934L437 939ZM412 918L414 922L408 922L407 916ZM395 808L395 816L392 818L388 811L393 806Z"/>
+            <path class="pais--espana" d="M964 119L964 124L958 121ZM927 83L930 86L951 91L953 92L965 93L965 98L956 104L948 106L938 121L942 129L936 134L935 140L931 140L925 148L908 148L899 154L896 153L893 146L886 144L885 140L889 135L886 132L889 126L885 120L889 120L889 107L895 102L892 98L876 98L876 94L872 87L875 84L884 79L887 81L899 81L907 83L914 82Z"/>
+            <text x="475" y="185" text-anchor="start">Estados Unidos<tspan x="475" dy="1.15em">3.5 M</tspan></text>
+            <text x="30" y="345" text-anchor="start">México<tspan x="30" dy="1.15em">1.2 M</tspan></text>
+            <text x="30" y="560" text-anchor="start">Latinoamérica<tspan x="30" dy="1.15em">3.2 M</tspan></text>
+            <text x="868" y="90" text-anchor="end">España<tspan x="868" dy="1.15em">0.5 M</tspan></text>
+        </svg>
+        <ul class="fichas">
+            <li class="ficha ficha--estados-unidos">
+              <h3>Estados Unidos</h3>
+              <span class="ficha__compradores">3.5 M</span>
+              <span class="ficha__detalle">274.4 M de adultos</span>
+              <span class="ficha__fans">de 8.2 M de fans</span>
+              <span class="ficha__carril"></span>
+            </li>
+            <li class="ficha ficha--latinoamerica">
+              <h3>Latinoamérica</h3>
+              <span class="ficha__compradores">3.2 M</span>
+              <span class="ficha__detalle">253.1 M de adultos en Brasil, Argentina, Chile y Colombia</span>
+              <span class="ficha__fans">de 7.6 M de fans</span>
+              <span class="ficha__carril"></span>
+            </li>
+            <li class="ficha ficha--mexico">
+              <h3>México</h3>
+              <span class="ficha__compradores">1.2 M</span>
+              <span class="ficha__detalle">93.5 M de adultos</span>
+              <span class="ficha__fans">de 2.8 M de fans</span>
+              <span class="ficha__carril"></span>
+            </li>
+            <li class="ficha ficha--espana">
+              <h3>España</h3>
+              <span class="ficha__compradores">0.5 M</span>
+              <span class="ficha__detalle">40.6 M de adultos</span>
+              <span class="ficha__fans">de 1.2 M de fans</span>
+              <span class="ficha__carril"></span>
+            </li>
+        </ul>
+      </div>
+
+      <ol class="embudo">
+        <li><strong>661.6 M</strong><h3>Adultos</h3><p>Suma de los cuatro mercados.</p></li>
+        <li><strong>19.8 M</strong><h3>Fans del husky</h3><p>3 de cada 100 lo eligen como su raza favorita.</p></li>
+        <li><strong>8.3 M</strong><h3>Posibles compradores</h3><p>42 de cada 100 tienen artículos con la imagen de un animal.</p></li>
+        <li><strong>83,000</strong><h3>Meta inicial</h3><p>Supuesto: llegar a 1 de cada 100 posibles compradores.</p></li>
+      </ol>
+      <p class="nota">Son datos especulativos para dimensionar el mercado: todavía no hay ventas. El 3 % y el 42 % vienen de encuestas a dueños de mascotas, la primera en Estados Unidos, y aquí se aplican a todos los adultos de los cuatro mercados. Falta preguntar en cada país quién compraría Manada Husky.</p>
+
+      <details class="fuentes">
+        <summary>Ver las fuentes de cada cifra</summary>
+        <ul>
+            <li><strong>Adultos en Estados Unidos:</strong> 274.4 M en 2025. ONU, en Statbase. <a href="https://statbase.org/data/usa-population-age-18-and-above/" target="_blank" rel="noopener">Ver fuente</a></li>
+            <li><strong>Adultos en México:</strong> 93.5 M en 2025. ONU, en Statbase. <a href="https://statbase.ru/data/mex-population-age-18-and-above/" target="_blank" rel="noopener">Ver fuente</a></li>
+            <li><strong>Adultos en Brasil:</strong> 162.8 M en 2025. ONU, en Statbase. <a href="https://statbase.ru/data/bra-population-age-18-and-above/" target="_blank" rel="noopener">Ver fuente</a></li>
+            <li><strong>Adultos en Argentina:</strong> 34.0 M en 2025. ONU, en Statbase. <a href="https://statbase.ru/data/arg-population-age-18-and-above/" target="_blank" rel="noopener">Ver fuente</a></li>
+            <li><strong>Adultos en Colombia:</strong> 40.4 M en 2025. ONU, en Statbase. <a href="https://statbase.org/data/col-population-age-18-and-above/" target="_blank" rel="noopener">Ver fuente</a></li>
+            <li><strong>Adultos en Chile:</strong> 15.8 M en 2025. ONU, en Statbase. <a href="https://statbase.org/data/chl-population-age-18-and-above/" target="_blank" rel="noopener">Ver fuente</a></li>
+            <li><strong>Habitantes de España:</strong> 49.1 M en enero de 2025. INE, citado por Ecoticias. <a href="https://www.ecoticias.com/naturaleza/cuantos-perros-espana" target="_blank" rel="noopener">Ver fuente</a></li>
+            <li><strong>Menores de 18 en España:</strong> Alrededor de 8.5 M, que se restan del total. El Español. <a href="https://www.elespanol.com/mascotario/20260610/oficial-poblacion-perros-gatos-espana-crece-censo-ultimos-anos/1003744278426_0.html" target="_blank" rel="noopener">Ver fuente</a></li>
+            <li><strong>El husky como raza favorita:</strong> 3 % de 10,000 dueños de perros en Estados Unidos, 2023. Forbes Advisor, en Yahoo News. <a href="https://ca.news.yahoo.com/whats-best-dog-breed-survey-202202904.html" target="_blank" rel="noopener">Ver fuente</a></li>
+            <li><strong>Artículos con la imagen de un animal:</strong> 42 % de 2,000 dueños de perros y gatos tiene al menos uno que se parece a su mascota, 2023. OnePoll, en StudyFinds. <a href="https://studyfinds.com/pet-obsessed-americans/" target="_blank" rel="noopener">Ver fuente</a></li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         NUEVOS: TARJETAS DE EXPLORACIÓN
+         Las cuatro heredan de %exploracion y cada una se explora distinto.
+         ---------------------------------------------------------------------- -->
+    <section class="seccion contenedor" id="nuevos">
+      <h2>Los nuevos de la manada</h2>
+      <p class="nota">Cada producto se explora a su manera: toca, acerca o cambia de vista.</p>
+      <div class="exploraciones">
+
+        <!-- Puntos: el mensaje aparece con el cursor, el teclado o al tocar -->
+        <article class="exploracion--puntos">
+          <div>
+            <h3>Lentes Perfil</h3>
+            <p class="exploracion__texto">Armazón negro con el perfil de un husky en trazo plateado. Toca los puntos.</p>
+          </div>
+          <div class="puntos">
+            <img src="img/lentes.webp" alt="Lentes de sol negros con el perfil de un husky en un lente y en la varilla">
+            <button class="punto punto--lente" type="button">+<span>Perfil del husky sobre el lente</span></button>
+            <button class="punto punto--varilla" type="button">+<span>El mismo perfil, pequeño, en la varilla</span></button>
+          </div>
+        </article>
+
+        <!-- Lupas: muestran la misma foto más grande -->
+        <article class="exploracion--lupa">
+          <div class="lupas">
+            <img src="img/conjunto.webp" alt="Hombre con sudadera negra de cierre y joggers negros con un husky en cada prenda">
+            <span class="lupa lupa--pecho" tabindex="0" role="img" aria-label="Acercamiento: husky en el pecho"></span>
+            <span class="lupa lupa--pierna" tabindex="0" role="img" aria-label="Acercamiento: husky en la pierna"></span>
+          </div>
+          <div>
+            <h3>Conjunto deportivo</h3>
+            <p class="exploracion__texto">Sudadera con cierre y joggers, con un husky en cada prenda.</p>
+            <span class="tela">Tela reciclada</span>
+          </div>
+        </article>
+
+        <!-- Acercar: el checkbox debe ir antes de la foto -->
+        <article class="exploracion--acercar">
+          <div>
+            <h3>Short de baño Retrato</h3>
+            <p class="exploracion__texto">Cintura con cordón y un husky grande en la pierna.</p>
+            <span class="tela">Tela reciclada</span>
+          </div>
+          <input type="checkbox" id="acercar-short" aria-label="Acercar la foto al husky">
+          <label for="acercar-short"></label>
+          <div class="acercar">
+            <img src="img/short-bano.webp" alt="Short de baño negro con el retrato de un husky de ojos azules en la pierna">
+          </div>
+        </article>
+
+        <!-- Vistas: los radios deben ir antes de la foto y los botones -->
+        <article class="exploracion--vistas">
+          <input type="radio" name="vista" id="vista-completo" checked>
+          <input type="radio" name="vista" id="vista-corbata">
+          <input type="radio" name="vista" id="vista-cinturon">
+          <div class="vistas">
+            <img src="img/traje.webp" alt="Hombre con traje negro, camisa blanca y corbata negra con huellas plateadas">
+          </div>
+          <div class="vistas__botones">
+            <label for="vista-completo">Completo</label>
+            <label for="vista-corbata">Corbata</label>
+            <label for="vista-cinturon">Cinturón</label>
+          </div>
+          <div>
+            <h3>Traje con corbata Huellas</h3>
+            <p class="exploracion__texto">Saco y pantalón negros, con corbata de huellas plateadas.</p>
+            <span class="tela">Tela reciclada</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         COLECCIÓN
+         Los 20 productos de Manada Husky. Cada color tiene su movimiento.
+         ---------------------------------------------------------------------- -->
+    <section class="seccion contenedor" id="coleccion">
+      <h2>La colección que ya está diseñada</h2>
+      <p class="nota">20 diseños más, listos para hacer muestras.</p>
+      <ul class="productos">
+          <li class="producto--aguamarina">
+            <span class="cuadro--aguamarina"><img src="img/mochila.webp" alt="Mochila negra con el retrato de un husky de ojos azules" loading="lazy"></span>
+            <h3>Mochila Husky</h3>
+            <p>Retrato grande al frente y bolsas laterales de malla</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--menta-suave">
+            <span class="cuadro--menta-suave"><img src="img/sudadera.webp" alt="Sudadera negra con capucha, cierre y un husky bordado" loading="lazy"></span>
+            <h3>Sudadera con cierre</h3>
+            <p>Capucha y husky bordado en el pecho</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--jade">
+            <span class="cuadro--jade"><img src="img/playera-retrato.webp" alt="Playera negra con el retrato grande de un husky" loading="lazy"></span>
+            <h3>Playera Retrato</h3>
+            <p>Manga corta con estampado grande</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--perla">
+            <span class="cuadro--perla"><img src="img/playera-mirada.webp" alt="Playera negra con la cara de un husky al centro" loading="lazy"></span>
+            <h3>Playera Mirada</h3>
+            <p>Manga corta con estampado al centro</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--menta">
+            <span class="cuadro--menta"><img src="img/joggers.webp" alt="Joggers negros con un husky estampado en la pierna" loading="lazy"></span>
+            <h3>Joggers</h3>
+            <p>Cintura con cordón y estampado en la pierna</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--turquesa">
+            <span class="cuadro--turquesa"><img src="img/jeans.webp" alt="Jeans negros con un parche bordado de husky" loading="lazy"></span>
+            <h3>Jeans con parche</h3>
+            <p>Mezclilla negra con husky bordado</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--aguamarina">
+            <span class="cuadro--aguamarina"><img src="img/tenis-altos.webp" alt="Par de tenis altos negros con un husky en la lengüeta" loading="lazy"></span>
+            <h3>Tenis altos</h3>
+            <p>Retrato en la lengüeta y suela blanca</p>
+          </li>
+          <li class="producto--menta-suave">
+            <span class="cuadro--menta-suave"><img src="img/peluche.webp" alt="Peluche de husky gris y blanco sentado" loading="lazy"></span>
+            <h3>Peluche Husky</h3>
+            <p>Ojos azules, nariz rosa y cola esponjada</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--jade">
+            <span class="cuadro--jade"><img src="img/tenis-running.webp" alt="Tenis deportivo negro con una huella en el talón" loading="lazy"></span>
+            <h3>Tenis deportivos</h3>
+            <p>Todo negro, con huella en el talón</p>
+          </li>
+          <li class="producto--perla">
+            <span class="cuadro--perla"><img src="img/short-retrato.webp" alt="Short negro con un husky grande en la pierna" loading="lazy"></span>
+            <h3>Short Retrato</h3>
+            <p>Cordón y un husky grande</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--menta">
+            <span class="cuadro--menta"><img src="img/short-estampado.webp" alt="Short negro con cinco huskies estampados" loading="lazy"></span>
+            <h3>Short Manada</h3>
+            <p>Cordón y cinco huskies</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--turquesa">
+            <span class="cuadro--turquesa"><img src="img/traje-bano.webp" alt="Traje de baño negro de una pieza con el retrato de un husky" loading="lazy"></span>
+            <h3>Traje de baño</h3>
+            <p>Una pieza con retrato al frente</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--aguamarina">
+            <span class="cuadro--aguamarina"><img src="img/tankini.webp" alt="Traje de baño negro con falda y estampado de huskies" loading="lazy"></span>
+            <h3>Traje de baño con falda</h3>
+            <p>Estampado de huskies, huellas y corazones</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--menta-suave">
+            <span class="cuadro--menta-suave"><img src="img/cinturon.webp" alt="Cinturón negro con hebilla en forma de husky" loading="lazy"></span>
+            <h3>Cinturón</h3>
+            <p>Hebilla metálica con cabeza de husky</p>
+          </li>
+          <li class="producto--jade">
+            <span class="cuadro--jade"><img src="img/taza.webp" alt="Taza negra con la foto de un husky" loading="lazy"></span>
+            <h3>Taza Husky</h3>
+            <p>Negra, con la frase «ojos azules, nariz rosa»</p>
+          </li>
+          <li class="producto--perla">
+            <span class="cuadro--perla"><img src="img/corbata.webp" alt="Corbata negra con huellas plateadas" loading="lazy"></span>
+            <h3>Corbata Huellas</h3>
+            <p>Negra con huellas plateadas</p>
+            <span class="tela">Tela reciclada</span>
+          </li>
+          <li class="producto--menta">
+            <span class="cuadro--menta"><img src="img/cartera.webp" alt="Cartera negra con el retrato de un husky" loading="lazy"></span>
+            <h3>Cartera</h3>
+            <p>Doble, con retrato al frente</p>
+          </li>
+          <li class="producto--turquesa">
+            <span class="cuadro--turquesa"><img src="img/kit-dental.webp" alt="Cepillo de dientes negro con un husky, junto a un tubo de pasta de carbón activo" loading="lazy"></span>
+            <h3>Kit dental</h3>
+            <p>Cepillo con husky y pasta de carbón activo sabor menta, 100 g</p>
+          </li>
+          <li class="producto--aguamarina">
+            <span class="cuadro--aguamarina"><img src="img/libreta.webp" alt="Libreta negra de pasta dura con un husky" loading="lazy"></span>
+            <h3>Libreta</h3>
+            <p>Pasta dura con banda elástica</p>
+          </li>
+          <li class="producto--menta-suave">
+            <span class="cuadro--menta-suave"><img src="img/cuaderno-espiral.webp" alt="Cuaderno negro de espiral con un husky" loading="lazy"></span>
+            <h3>Cuaderno</h3>
+            <p>Encuadernado con espiral</p>
+          </li>
+      </ul>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         TELA RECICLADA
+         De la botella a la prenda.
+         ---------------------------------------------------------------------- -->
+    <section class="reciclado" id="tela">
+      <div class="seccion contenedor">
+        <h2>La tela se hará con botellas de plástico recicladas</h2>
+        <p class="nota">Las prendas y los artículos de tela usarán poliéster reciclado, hecho con botellas de PET.</p>
+        <ol class="pasos">
+          <li><h3>Botellas</h3><p>Se juntan, se lavan y se trituran.</p></li>
+          <li><h3>Hilo</h3><p>El plástico se funde y se convierte en fibra.</p></li>
+          <li><h3>Tela</h3><p>El hilo se teje y se corta para cada prenda.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ----------------------------------------------------------------------
+         PLAN DE PRODUCCIÓN
+         .plan hereda de .pasos.
+         ---------------------------------------------------------------------- -->
+    <section class="seccion contenedor" id="plan">
+      <h2>En qué se usaría la inversión</h2>
+      <ol class="plan">
+        <li><h3>Muestras</h3><p>Fabricar una pieza de cada diseño y revisar su calidad.</p></li>
+        <li><h3>Tela</h3><p>Elegir un proveedor de poliéster reciclado y pedir su certificado.</p></li>
+        <li><h3>Primer lote</h3><p>Producir pocas piezas de los diseños con mejor respuesta.</p></li>
+        <li><h3>Marca y envíos</h3><p>Registrar la marca y empezar por México.</p></li>
+      </ol>
+      <p class="nota">Por definir: monto de inversión, costo por pieza, precios y proveedores.</p>
+    </section>
+
+    <section class="seccion contenedor cierre">
+      <h2>¿Te interesa invertir?</h2>
+      <p class="nota">Escríbeme por LinkedIn y platicamos sobre la inversión.</p>
+      <a class="boton" href="https://www.linkedin.com/in/fernando-sanchez-mejia/" target="_blank" rel="noopener">Contactar a Fernando</a>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Fernando Sánchez Mejía · Práctica de Sass, Platzi</p>
+      <p>Proyecto educativo. Datos especulativos e imágenes generadas con IA.</p>
+    </div>
+  </footer>
+</body>
+</html>

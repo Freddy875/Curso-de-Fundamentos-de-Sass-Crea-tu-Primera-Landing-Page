@@ -1,0 +1,12 @@
+/* --------------------------------------------------------------------------
+   DATOS DEL MERCADO
+   Millones de posibles compradores: adultos x 3 % x 42 %. El cálculo y las
+   fuentes están en index.html. Si cambias un número aquí, cambian su barra
+   y su color en el mapa.
+   -------------------------------------------------------------------------- */
+$compradores: (
+  "estados-unidos": 3.46,
+  "latinoamerica": 3.19,    // Brasil, Argentina, Chile y Colombia
+  "mexico": 1.18,
+  "espana": 0.51
+);

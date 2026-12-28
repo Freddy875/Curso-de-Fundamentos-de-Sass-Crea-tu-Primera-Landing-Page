@@ -1,0 +1,10 @@
+/* --------------------------------------------------------------------------
+   ÍNDICE DE ABSTRACTS
+   @forward reenvía lo que hay en otros archivos: con un solo
+   @use "abstracts" se obtiene todo, incluidos los placeholders.
+   -------------------------------------------------------------------------- */
+@forward "variables";
+@forward "datos";
+@forward "funciones";
+@forward "mixins";
+@forward "placeholders";

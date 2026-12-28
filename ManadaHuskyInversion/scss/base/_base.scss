@@ -1,0 +1,88 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   REINICIO Y ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 80px;
+
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: $fuente-texto;
+  line-height: 1.55;
+  color: color(perla);
+  background-color: color(negro);
+}
+
+h1,
+h2,
+h3 {
+  font-family: $fuente-titulos;
+  line-height: 1.1;
+}
+
+h1 { font-size: clamp(2.2rem, 6vw, 3.6rem); }
+h2 { font-size: clamp(1.6rem, 4vw, 2.3rem); }
+h3 { font-size: clamp(1.1rem, 2vw, 1.3rem); }
+
+img {
+  max-width: 100%;
+}
+
+a {
+  @extend %foco;
+
+  color: color(aguamarina);
+}
+
+.contenedor {
+  width: 90%;
+  max-width: $ancho;
+  margin: 0 auto;
+}
+
+.seccion {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.nota {
+  @extend %texto-suave;
+
+  max-width: 68ch;
+  margin-top: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   BOTONES: UNA CLASE HEREDA DE OTRA
+   .boton--linea hereda todo de .boton y solo cambia los colores. En el HTML
+   basta escribir class="boton--linea", sin repetir "boton".
+   -------------------------------------------------------------------------- */
+.boton {
+  @extend %foco;
+
+  display: inline-block;
+  padding: 14px 26px;
+  border: 2px solid color(aguamarina);
+  border-radius: 10px;
+  font-weight: 700;
+  color: color(negro);
+  text-decoration: none;
+  background-color: color(aguamarina);
+}
+
+.boton--linea {
+  @extend .boton;
+
+  color: color(aguamarina);
+  background-color: transparent;
+}

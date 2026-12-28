@@ -1,0 +1,31 @@
+/* --------------------------------------------------------------------------
+   VARIABLES GLOBALES
+   Paleta Mr Freeze, la misma de Manada Husky. Se pide con color(jade).
+   -------------------------------------------------------------------------- */
+$colores: (
+  negro: #000000,
+  aguamarina: #52f1e8,
+  menta: #6cf5c4,
+  jade: #6bdca6,
+  perla: #dbdddd,
+  petroleo: #1d514b,
+  menta-suave: #bff7eb,
+  bosque: #0b2b24,
+  turquesa: #6ac6b1,
+  antracita: #373838,
+  blanco: #ffffff
+);
+
+// Tipografía
+$fuente-titulos: "Chakra Petch", Arial, sans-serif;
+$fuente-texto: "Figtree", Arial, sans-serif;
+
+// Medidas
+$ancho: 1180px;
+$espacio: 16px;
+$radio: 18px;
+$sombra: rgba(0, 0, 0, 0.3);
+
+// Tamaños de pantalla
+$tablet: 600px;
+$escritorio: 1000px;

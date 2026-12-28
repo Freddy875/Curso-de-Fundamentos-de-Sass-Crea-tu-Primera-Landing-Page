@@ -1,0 +1,150 @@
+@use "sass:color" as mezcla;
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   MERCADO (GRID)
+   Mapa a la izquierda y una ficha por mercado a la derecha.
+   -------------------------------------------------------------------------- */
+.mercado {
+  display: grid;
+  gap: 26px;
+  margin-top: 2rem;
+
+  @include desde($escritorio) {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+.mapa {
+  display: block;
+  width: 100%;
+  border-radius: $radio;
+  background-color: color(bosque);
+
+  text {
+    font: 700 42px $fuente-titulos;
+    fill: color(blanco);
+
+    @include desde($tablet) {
+      font-size: 32px;
+    }
+  }
+
+  &__resto {
+    fill: color(petroleo);
+    opacity: 0.45;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FICHA DE MERCADO: HEREDAR DE VARIOS
+   Cada parte toma el placeholder que necesita.
+   -------------------------------------------------------------------------- */
+.fichas {
+  @extend %sin-lista;
+
+  display: grid;
+  gap: $espacio;
+}
+
+.ficha {
+  @extend %caja;
+  @extend %elevar;
+
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px $espacio;
+  align-items: center;
+
+  &__compradores {
+    @extend %cifra;
+
+    font-size: 1.6rem;
+    text-align: right;
+  }
+
+  &__detalle {
+    @extend %texto-suave;
+
+    font-size: 0.95rem;
+  }
+
+  &__fans {
+    font-size: 0.95rem;
+    text-align: right;
+  }
+
+  &__carril {
+    grid-column: 1 / -1;
+    height: 10px;
+    margin-top: 6px;
+    border-radius: 5px;
+    background-color: color(negro);
+
+    &::before {
+      content: "";
+      display: block;
+      height: 100%;
+      border-radius: 5px;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COLOR Y BARRA DE CADA MERCADO
+   Recorre el mapa $compradores. Entre más grande el mercado, más brillante.
+   Crea .pais--mexico para el mapa y .ficha--mexico para la barra.
+   -------------------------------------------------------------------------- */
+@each $mercado, $millones in $compradores {
+  $parte: parte-del-mayor($mercado);
+  $tono: mezcla.mix(color(aguamarina), color(turquesa), $parte);
+
+  .pais--#{$mercado} {
+    fill: $tono;
+    stroke: color(bosque);
+    stroke-width: 2;
+  }
+
+  .ficha--#{$mercado} .ficha__carril::before {
+    width: $parte;
+    background-color: $tono;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   DE LOS ADULTOS A LOS POSIBLES COMPRADORES
+   Cuatro pasos que acotan el mercado.
+   -------------------------------------------------------------------------- */
+.embudo {
+  @extend %sin-lista;
+
+  display: grid;
+  gap: $espacio;
+  margin-top: 2rem;
+
+  @include desde($tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desde($escritorio) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  li {
+    @extend %caja;
+  }
+
+  strong {
+    @extend %cifra;
+
+    display: block;
+    margin-bottom: 8px;
+    font-size: clamp(2rem, 4vw, 2.4rem);
+  }
+
+  p {
+    @extend %texto-suave;
+
+    margin-top: 6px;
+  }
+}

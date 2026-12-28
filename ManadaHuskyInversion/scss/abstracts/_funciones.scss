@@ -1,0 +1,26 @@
+@use "sass:map";
+@use "sass:math";
+@use "variables" as *;
+@use "datos" as *;
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN color()
+   Parámetro: $nombre, el nombre de un color de la paleta.
+   -------------------------------------------------------------------------- */
+@function color($nombre) {
+  @if not map.has-key($colores, $nombre) {
+    @error "El color '#{$nombre}' no está en la paleta.";
+  }
+
+  @return map.get($colores, $nombre);
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN parte-del-mayor()
+   Parámetro: $mercado. Devuelve qué porcentaje es del mercado más grande.
+   -------------------------------------------------------------------------- */
+@function parte-del-mayor($mercado) {
+  $mayor: math.max(map.values($compradores)...);
+
+  @return math.div(map.get($compradores, $mercado), $mayor) * 100%;
+}

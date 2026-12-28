@@ -1,0 +1,21 @@
+@use "variables" as *;
+
+/* --------------------------------------------------------------------------
+   MIXIN desde()
+   Parámetro: $medida, el ancho mínimo de pantalla.
+   -------------------------------------------------------------------------- */
+@mixin desde($medida) {
+  @media (min-width: $medida) {
+    @content;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN con-mouse
+   Aplica estilos solo en dispositivos que pueden pasar el cursor por encima.
+   -------------------------------------------------------------------------- */
+@mixin con-mouse {
+  @media (hover: hover) and (pointer: fine) {
+    @content;
+  }
+}

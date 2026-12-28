@@ -1,0 +1,958 @@
+@charset "UTF-8";
+/* ==========================================================================
+   PRÁCTICA: MANADA HUSKY PARA INVERSIONISTAS, HERENCIA EN SASS
+   Objetivo: presentar el proyecto a quien quiera invertir en su producción,
+   reutilizando estilos con herencia: @extend y placeholders (%nombre).
+   Este es el archivo de entrada: solo une los archivos parciales.
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   UNIÓN DE PARCIALES
+   @use carga cada archivo una sola vez. Debe ir antes que cualquier regla.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   ÍNDICE DE ABSTRACTS
+   @forward reenvía lo que hay en otros archivos: con un solo
+   @use "abstracts" se obtiene todo, incluidos los placeholders.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   VARIABLES GLOBALES
+   Paleta Mr Freeze, la misma de Manada Husky. Se pide con color(jade).
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   DATOS DEL MERCADO
+   Millones de posibles compradores: adultos x 3 % x 42 %. El cálculo y las
+   fuentes están en index.html. Si cambias un número aquí, cambian su barra
+   y su color en el mapa.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN color()
+   Parámetro: $nombre, el nombre de un color de la paleta.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN parte-del-mayor()
+   Parámetro: $mercado. Devuelve qué porcentaje es del mercado más grande.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN desde()
+   Parámetro: $medida, el ancho mínimo de pantalla.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN con-mouse
+   Aplica estilos solo en dispositivos que pueden pasar el cursor por encima.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   PLACEHOLDERS: LOS PADRES DE LA HERENCIA
+   Un placeholder empieza con % y no aparece en main.css. Solo sirve para que
+   otros hereden de él con @extend. Sass junta a todos los que heredan en una
+   sola regla, sin repetir el código:
+
+     .ficha { @extend %caja; }        En main.css queda:
+     .paso  { @extend %caja; }        .paso, .ficha { padding: ... }
+
+   ¿@extend o mixin? @extend cuando son "de la misma familia" y no necesitas
+   parámetros. Mixin cuando cada uno recibe valores distintos.
+   Cuidado: @extend no funciona dentro de un @media si el padre está afuera.
+   -------------------------------------------------------------------------- */
+.pasos, .plan, .fuentes ul, .productos, .fichas, .embudo, .navbar ul {
+  list-style: none;
+}
+
+.fuentes summary:focus-visible, .punto:focus-visible, .lupa:focus-visible, a:focus-visible, .boton:focus-visible, .boton--linea:focus-visible, .exploracion--acercar label:focus-visible, .vistas__botones label:focus-visible {
+  outline: 3px solid #52f1e8;
+  outline-offset: 3px;
+}
+
+.pasos li, .plan li, .fuentes, .producto, .producto--aguamarina, .producto--menta-suave, .producto--jade, .producto--perla, .producto--menta, .producto--turquesa, .ficha, .embudo li, .exploracion--puntos, .exploracion--lupa, .exploracion--acercar, .exploracion--vistas {
+  padding: 22px;
+  background-color: #0b2b24;
+  border-radius: 18px;
+}
+
+.pasos p, .plan p, .producto p, .producto--aguamarina p, .producto--menta-suave p, .producto--jade p, .producto--perla p, .producto--menta p, .producto--turquesa p, .exploracion__texto, .ficha__detalle, .embudo p, .nota {
+  color: #6ac6b1;
+}
+
+.pasos li::before, .plan li::before, .ficha__compradores, .embudo strong {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  color: #52f1e8;
+}
+
+.tela, .punto span, .exploracion--acercar label, .vistas__botones label {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.producto, .producto--aguamarina, .producto--menta-suave, .producto--jade, .producto--perla, .producto--menta, .producto--turquesa, .ficha {
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .producto:hover, .producto--aguamarina:hover, .producto--menta-suave:hover, .producto--jade:hover, .producto--perla:hover, .producto--menta:hover, .producto--turquesa:hover, .ficha:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 26px rgba(0, 0, 0, 0.3);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .producto, .producto--aguamarina, .producto--menta-suave, .producto--jade, .producto--perla, .producto--menta, .producto--turquesa, .ficha {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   HERENCIA EN CADENA
+   %exploracion hereda de %caja y agrega lo suyo. Quien herede de
+   %exploracion recibe las dos cosas: es hijo de una y nieto de la otra.
+   -------------------------------------------------------------------------- */
+.exploracion--puntos, .exploracion--lupa, .exploracion--acercar, .exploracion--vistas {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.exploracion--puntos h3, .exploracion--lupa h3, .exploracion--acercar h3, .exploracion--vistas h3 {
+  font-size: 1.5rem;
+}
+
+.lupas, .acercar, .vistas {
+  position: relative;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.lupas img, .acercar img, .vistas img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lupas img, .acercar img, .vistas img {
+    transition: none;
+  }
+}
+
+.exploracion--acercar label, .vistas__botones label {
+  padding: 10px 14px;
+  border: 1px solid #6ac6b1;
+  font: 600 0.95rem "Figtree", Arial, sans-serif;
+  color: #dbdddd;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   REINICIO Y ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 80px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: "Figtree", Arial, sans-serif;
+  line-height: 1.55;
+  color: #dbdddd;
+  background-color: #000000;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Chakra Petch", Arial, sans-serif;
+  line-height: 1.1;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+
+h3 {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+}
+
+img {
+  max-width: 100%;
+}
+
+a {
+  color: #52f1e8;
+}
+
+.contenedor {
+  width: 90%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.seccion {
+  padding: clamp(2.5rem, 6vw, 4.5rem) 0;
+}
+
+.nota {
+  max-width: 68ch;
+  margin-top: 0.8rem;
+}
+
+/* --------------------------------------------------------------------------
+   BOTONES: UNA CLASE HEREDA DE OTRA
+   .boton--linea hereda todo de .boton y solo cambia los colores. En el HTML
+   basta escribir class="boton--linea", sin repetir "boton".
+   -------------------------------------------------------------------------- */
+.boton, .boton--linea {
+  display: inline-block;
+  padding: 14px 26px;
+  border: 2px solid #52f1e8;
+  border-radius: 10px;
+  font-weight: 700;
+  color: #000000;
+  text-decoration: none;
+  background-color: #52f1e8;
+}
+
+.boton--linea {
+  color: #52f1e8;
+  background-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   AVISO
+   Qué es real y qué no: se busca inversión, pero el producto aún no existe.
+   Es lo primero de la página.
+   -------------------------------------------------------------------------- */
+.aviso {
+  padding: 10px 5%;
+  font-weight: 600;
+  text-align: center;
+  color: #000000;
+  background-color: #bff7eb;
+}
+
+/* --------------------------------------------------------------------------
+   NAVBAR
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: #000000;
+  border-bottom: 2px solid #1d514b;
+}
+.navbar .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 16px;
+  min-height: 64px;
+}
+.navbar ul {
+  display: flex;
+  flex-wrap: wrap;
+}
+.navbar li a {
+  display: block;
+  padding: 10px 14px;
+  font-weight: 600;
+  color: #dbdddd;
+  text-decoration: none;
+  border-radius: 10px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .navbar li a:hover {
+    color: #52f1e8;
+    background-color: #0b2b24;
+  }
+}
+.navbar nav {
+  display: none;
+}
+@media (min-width: 760px) {
+  .navbar nav {
+    display: block;
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 1.5rem "Chakra Petch", Arial, sans-serif;
+  color: #dbdddd;
+  text-decoration: none;
+}
+.logo svg {
+  width: 30px;
+  height: 30px;
+  fill: #52f1e8;
+}
+
+/* --------------------------------------------------------------------------
+   PORTADA (GRID)
+   Celular: texto arriba y mosaico abajo. Escritorio: 2 columnas.
+   -------------------------------------------------------------------------- */
+.portada {
+  overflow: hidden;
+  background-color: #0b2b24;
+}
+.portada .contenedor {
+  display: grid;
+  align-items: center;
+  gap: 2.5rem;
+  padding: 3rem 0;
+}
+@media (min-width: 1000px) {
+  .portada .contenedor {
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    padding: 4.5rem 0;
+  }
+}
+.portada p {
+  max-width: 55ch;
+  margin: 16px 0 1.5rem;
+  font-size: clamp(1rem, 1.6vw, 1.2rem);
+}
+.portada__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 2vw, 18px);
+}
+.mosaico .cuadro:first-child {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+/* --------------------------------------------------------------------------
+   MERCADO (GRID)
+   Mapa a la izquierda y una ficha por mercado a la derecha.
+   -------------------------------------------------------------------------- */
+.mercado {
+  display: grid;
+  gap: 26px;
+  margin-top: 2rem;
+}
+@media (min-width: 1000px) {
+  .mercado {
+    grid-template-columns: 1.1fr 1fr;
+  }
+}
+
+.mapa {
+  display: block;
+  width: 100%;
+  border-radius: 18px;
+  background-color: #0b2b24;
+}
+.mapa text {
+  font: 700 42px "Chakra Petch", Arial, sans-serif;
+  fill: #ffffff;
+}
+@media (min-width: 600px) {
+  .mapa text {
+    font-size: 32px;
+  }
+}
+.mapa__resto {
+  fill: #1d514b;
+  opacity: 0.45;
+}
+
+/* --------------------------------------------------------------------------
+   FICHA DE MERCADO: HEREDAR DE VARIOS
+   Cada parte toma el placeholder que necesita.
+   -------------------------------------------------------------------------- */
+.fichas {
+  display: grid;
+  gap: 16px;
+}
+
+.ficha {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 16px;
+  align-items: center;
+}
+.ficha__compradores {
+  font-size: 1.6rem;
+  text-align: right;
+}
+.ficha__detalle {
+  font-size: 0.95rem;
+}
+.ficha__fans {
+  font-size: 0.95rem;
+  text-align: right;
+}
+.ficha__carril {
+  grid-column: 1 / -1;
+  height: 10px;
+  margin-top: 6px;
+  border-radius: 5px;
+  background-color: #000000;
+}
+.ficha__carril::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 5px;
+}
+
+/* --------------------------------------------------------------------------
+   COLOR Y BARRA DE CADA MERCADO
+   Recorre el mapa $compradores. Entre más grande el mercado, más brillante.
+   Crea .pais--mexico para el mapa y .ficha--mexico para la barra.
+   -------------------------------------------------------------------------- */
+.pais--estados-unidos {
+  fill: #52f1e8;
+  stroke: #0b2b24;
+  stroke-width: 2;
+}
+
+.ficha--estados-unidos .ficha__carril::before {
+  width: 100%;
+  background-color: #52f1e8;
+}
+
+.pais--latinoamerica {
+  fill: rgb(32.8913068117%, 93.1939249688%, 89.2972911708%);
+  stroke: #0b2b24;
+  stroke-width: 2;
+}
+
+.ficha--latinoamerica .ficha__carril::before {
+  width: 92.1965317919%;
+  background-color: rgb(32.8913068117%, 93.1939249688%, 89.2972911708%);
+}
+
+.pais--mexico {
+  fill: rgb(38.3588348634%, 83.3979372096%, 76.7675393857%);
+  stroke: #0b2b24;
+  stroke-width: 2;
+}
+
+.ficha--mexico .ficha__carril::before {
+  width: 34.1040462428%;
+  background-color: rgb(38.3588348634%, 83.3979372096%, 76.7675393857%);
+}
+
+.pais--espana {
+  fill: rgb(40.181344214%, 80.1326079565%, 72.5909554573%);
+  stroke: #0b2b24;
+  stroke-width: 2;
+}
+
+.ficha--espana .ficha__carril::before {
+  width: 14.7398843931%;
+  background-color: rgb(40.181344214%, 80.1326079565%, 72.5909554573%);
+}
+
+/* --------------------------------------------------------------------------
+   DE LOS ADULTOS A LOS POSIBLES COMPRADORES
+   Cuatro pasos que acotan el mercado.
+   -------------------------------------------------------------------------- */
+.embudo {
+  display: grid;
+  gap: 16px;
+  margin-top: 2rem;
+}
+@media (min-width: 600px) {
+  .embudo {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .embudo {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+.embudo strong {
+  display: block;
+  margin-bottom: 8px;
+  font-size: clamp(2rem, 4vw, 2.4rem);
+}
+.embudo p {
+  margin-top: 6px;
+}
+
+/* --------------------------------------------------------------------------
+   TARJETAS DE EXPLORACIÓN
+   Las cuatro heredan de %exploracion y cada una se explora distinto:
+     --puntos .... toca los puntos sobre los lentes
+     --lupa ...... dos lupas sobre el conjunto deportivo
+     --acercar ... un interruptor que acerca la foto del short
+     --vistas .... tres vistas del traje
+   Ninguna usa JavaScript.
+   -------------------------------------------------------------------------- */
+.exploraciones {
+  display: grid;
+  gap: 26px;
+  margin-top: 2rem;
+}
+@media (min-width: 1000px) {
+  .exploraciones {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.exploracion__texto {
+  margin-top: 6px;
+}
+
+.tela {
+  margin-top: 10px;
+  color: #000000;
+  background-color: #6bdca6;
+}
+
+/* --------------------------------------------------------------------------
+   1. LENTES: PUNTOS PARA TOCAR
+   Fondo claro y ancho completo. mix-blend-mode borra el blanco de la foto.
+   -------------------------------------------------------------------------- */
+.exploracion--puntos {
+  color: #0b2b24;
+  background-color: #bff7eb;
+}
+.exploracion--puntos .exploracion__texto {
+  color: #1d514b;
+}
+@media (min-width: 1000px) {
+  .exploracion--puntos {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1.9fr;
+    align-items: center;
+  }
+}
+
+.puntos {
+  position: relative;
+}
+.puntos img {
+  display: block;
+  width: 100%;
+  mix-blend-mode: multiply;
+}
+
+.punto {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  font: 700 1.4rem "Chakra Petch", Arial, sans-serif;
+  color: #000000;
+  background-color: #52f1e8;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+}
+.punto--lente {
+  top: 82%;
+  left: 8%;
+}
+.punto--varilla {
+  top: 24%;
+  left: 80%;
+}
+.punto span {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: -20px;
+  visibility: hidden;
+  width: max-content;
+  max-width: 200px;
+  font-family: "Figtree", Arial, sans-serif;
+  line-height: 1.4;
+  text-align: left;
+  color: #dbdddd;
+  background-color: #0b2b24;
+}
+.punto--varilla span {
+  top: auto;
+  right: -20px;
+  bottom: calc(100% + 8px);
+  left: auto;
+}
+.punto:hover span, .punto:focus span {
+  visibility: visible;
+}
+
+/* --------------------------------------------------------------------------
+   2. CONJUNTO DEPORTIVO: LUPAS
+   Cada lupa usa la misma foto de fondo, más grande y en otra posición.
+   -------------------------------------------------------------------------- */
+.lupas {
+  aspect-ratio: 4 / 6;
+}
+
+.lupa {
+  position: absolute;
+  left: 12px;
+  width: clamp(110px, 38%, 150px);
+  aspect-ratio: 1;
+  border: 4px solid #52f1e8;
+  border-radius: 50%;
+  background: url("../img/conjunto.webp") no-repeat;
+  background-size: 520%;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  transition: background-size 0.4s ease;
+}
+.lupa--pecho {
+  top: 12px;
+  background-position: 59.5% 23%;
+}
+.lupa--pierna {
+  bottom: 12px;
+  background-position: 69.6% 63.8%;
+}
+.lupa:hover, .lupa:focus {
+  background-size: 800%;
+}
+.lupa--pecho:hover, .lupa--pecho:focus {
+  background-position: 58.8% 24%;
+}
+.lupa--pierna:hover, .lupa--pierna:focus {
+  background-position: 68.1% 63.2%;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lupa {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. SHORT DE BAÑO: ACERCAR
+   Un checkbox guarda si la foto está cerca o lejos.
+   -------------------------------------------------------------------------- */
+.exploracion--acercar {
+  background-color: #1d514b;
+}
+.exploracion--acercar .exploracion__texto {
+  color: #bff7eb;
+}
+.exploracion--acercar input {
+  position: absolute;
+  opacity: 0;
+}
+.exploracion--acercar input:checked ~ .acercar img {
+  transform: scale(2.6);
+}
+.exploracion--acercar input:checked + label {
+  color: #000000;
+  background-color: #52f1e8;
+}
+.exploracion--acercar input:checked + label::before {
+  content: "− Alejar";
+}
+.exploracion--acercar input:focus-visible + label {
+  outline: 3px solid #52f1e8;
+  outline-offset: 3px;
+}
+.exploracion--acercar label {
+  justify-self: start;
+}
+.exploracion--acercar label::before {
+  content: "+ Acercar al husky";
+}
+
+.acercar {
+  aspect-ratio: 4 / 5;
+}
+.acercar img {
+  transform-origin: 68% 72%;
+}
+
+/* --------------------------------------------------------------------------
+   4. TRAJE: VISTAS
+   Tres botones de radio; solo uno puede estar elegido.
+   -------------------------------------------------------------------------- */
+.exploracion--vistas {
+  background-color: #373838;
+}
+.exploracion--vistas .exploracion__texto {
+  color: #dbdddd;
+}
+.exploracion--vistas input {
+  position: absolute;
+  opacity: 0;
+}
+.exploracion--vistas #vista-completo:checked ~ .vistas img {
+  transform: scale(1);
+  transform-origin: 50% 50%;
+}
+.exploracion--vistas #vista-completo:checked ~ .vistas__botones label[for=vista-completo] {
+  color: #000000;
+  background-color: #52f1e8;
+}
+.exploracion--vistas #vista-completo:focus-visible ~ .vistas__botones label[for=vista-completo] {
+  outline: 3px solid #52f1e8;
+  outline-offset: 3px;
+}
+.exploracion--vistas #vista-corbata:checked ~ .vistas img {
+  transform: scale(2.4);
+  transform-origin: 50% 42%;
+}
+.exploracion--vistas #vista-corbata:checked ~ .vistas__botones label[for=vista-corbata] {
+  color: #000000;
+  background-color: #52f1e8;
+}
+.exploracion--vistas #vista-corbata:focus-visible ~ .vistas__botones label[for=vista-corbata] {
+  outline: 3px solid #52f1e8;
+  outline-offset: 3px;
+}
+.exploracion--vistas #vista-cinturon:checked ~ .vistas img {
+  transform: scale(2.8);
+  transform-origin: 52% 76%;
+}
+.exploracion--vistas #vista-cinturon:checked ~ .vistas__botones label[for=vista-cinturon] {
+  color: #000000;
+  background-color: #52f1e8;
+}
+.exploracion--vistas #vista-cinturon:focus-visible ~ .vistas__botones label[for=vista-cinturon] {
+  outline: 3px solid #52f1e8;
+  outline-offset: 3px;
+}
+
+.vistas {
+  aspect-ratio: 4 / 5;
+}
+.vistas__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+/* --------------------------------------------------------------------------
+   CUADRO DE COLOR
+   Fondo de cada producto. La foto va dentro, sin fondo.
+   -------------------------------------------------------------------------- */
+.cuadro, .cuadro--turquesa, .cuadro--menta, .cuadro--perla, .cuadro--jade, .cuadro--menta-suave, .cuadro--aguamarina {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  background-image: linear-gradient(145deg, rgba(255, 255, 255, 0.45), transparent 55%);
+  border-radius: 14px;
+  box-shadow: 0 14px 22px rgba(0, 0, 0, 0.3);
+}
+.cuadro img, .cuadro--turquesa img, .cuadro--menta img, .cuadro--perla img, .cuadro--jade img, .cuadro--menta-suave img, .cuadro--aguamarina img {
+  position: absolute;
+  top: 8%;
+  left: 8%;
+  width: 84%;
+  height: 84%;
+  object-fit: contain;
+  filter: drop-shadow(0 6px 6px rgba(0, 0, 0, 0.3));
+  transition: transform 0.4s ease;
+}
+
+/* --------------------------------------------------------------------------
+   PRODUCTOS (GRID)
+   2 columnas en celular, 3 en tablet y 5 en escritorio.
+   -------------------------------------------------------------------------- */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 2rem;
+}
+@media (min-width: 600px) {
+  .productos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1000px) {
+  .productos {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+.producto, .producto--turquesa, .producto--menta, .producto--perla, .producto--jade, .producto--menta-suave, .producto--aguamarina {
+  padding: 14px;
+}
+.producto h3, .producto--turquesa h3, .producto--menta h3, .producto--perla h3, .producto--jade h3, .producto--menta-suave h3, .producto--aguamarina h3 {
+  margin-top: 18px;
+}
+.producto p, .producto--turquesa p, .producto--menta p, .producto--perla p, .producto--jade p, .producto--menta-suave p, .producto--aguamarina p {
+  margin-top: 4px;
+  font-size: 0.95rem;
+}
+
+/* --------------------------------------------------------------------------
+   HERENCIA DENTRO DE UN @each
+   Cada color tiene su propio movimiento. La clase .producto--menta hereda de
+   .producto, y así recibe también lo que .producto heredó de %caja.
+   -------------------------------------------------------------------------- */
+.cuadro--aguamarina {
+  background-color: #52f1e8;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .producto--aguamarina:hover img {
+    transform: scale(1.15);
+  }
+}
+
+.cuadro--menta-suave {
+  background-color: #bff7eb;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .producto--menta-suave:hover img {
+    transform: rotate(-8deg);
+  }
+}
+
+.cuadro--jade {
+  background-color: #6bdca6;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .producto--jade:hover img {
+    transform: translateY(-8%);
+  }
+}
+
+.cuadro--perla {
+  background-color: #dbdddd;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .producto--perla:hover img {
+    transform: scale(1.1) rotate(6deg);
+  }
+}
+
+.cuadro--menta {
+  background-color: #6cf5c4;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .producto--menta:hover img {
+    transform: rotate(8deg);
+  }
+}
+
+.cuadro--turquesa {
+  background-color: #6ac6b1;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .producto--turquesa:hover img {
+    transform: scale(0.92);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PASOS
+   Los usan dos listas: de la botella a la tela y el plan de producción.
+   .plan hereda de .pasos y solo cambia el número de columnas.
+   -------------------------------------------------------------------------- */
+.pasos, .plan {
+  display: grid;
+  gap: 16px;
+  margin-top: 2rem;
+  counter-reset: paso;
+}
+@media (min-width: 600px) {
+  .pasos, .plan {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.pasos li, .plan li {
+  counter-increment: paso;
+}
+.pasos li::before, .plan li::before {
+  content: counter(paso);
+  display: block;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+.pasos p, .plan p {
+  margin-top: 6px;
+}
+
+@media (min-width: 600px) {
+  .plan {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (min-width: 1000px) {
+  .plan {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TELA RECICLADA
+   Sección clara para separarla del resto de la página.
+   -------------------------------------------------------------------------- */
+.reciclado {
+  color: #0b2b24;
+  background-color: #bff7eb;
+}
+.reciclado .nota {
+  color: #1d514b;
+}
+.reciclado li {
+  color: #dbdddd;
+}
+
+/* --------------------------------------------------------------------------
+   FUENTES
+   -------------------------------------------------------------------------- */
+.fuentes {
+  margin-top: 2rem;
+}
+.fuentes summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.fuentes ul {
+  display: grid;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+/* --------------------------------------------------------------------------
+   CIERRE Y FOOTER
+   -------------------------------------------------------------------------- */
+.cierre {
+  text-align: center;
+}
+.cierre .nota {
+  margin: 0.8rem auto 1.5rem;
+}
+
+.pie {
+  padding: 24px 0;
+  background-color: #373838;
+  border-top: 2px solid #1d514b;
+}
+.pie .contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 24px;
+}
+
+/*# sourceMappingURL=main.css.map */

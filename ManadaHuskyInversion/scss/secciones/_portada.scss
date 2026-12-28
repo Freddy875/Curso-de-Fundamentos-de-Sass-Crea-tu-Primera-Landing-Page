@@ -1,0 +1,126 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   AVISO
+   Qué es real y qué no: se busca inversión, pero el producto aún no existe.
+   Es lo primero de la página.
+   -------------------------------------------------------------------------- */
+.aviso {
+  padding: 10px 5%;
+  font-weight: 600;
+  text-align: center;
+  color: color(negro);
+  background-color: color(menta-suave);
+}
+
+/* --------------------------------------------------------------------------
+   NAVBAR
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: color(negro);
+  border-bottom: 2px solid color(petroleo);
+
+  .contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0 $espacio;
+    min-height: 64px;
+  }
+
+  ul {
+    @extend %sin-lista;
+
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  li a {
+    display: block;
+    padding: 10px 14px;
+    font-weight: 600;
+    color: color(perla);
+    text-decoration: none;
+    border-radius: 10px;
+
+    @include con-mouse {
+      &:hover {
+        color: color(aguamarina);
+        background-color: color(bosque);
+      }
+    }
+  }
+
+  // En celular el menú se quita: la página se recorre de corrido
+  nav {
+    display: none;
+
+    @include desde(760px) {
+      display: block;
+    }
+  }
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 1.5rem $fuente-titulos;
+  color: color(perla);
+  text-decoration: none;
+
+  svg {
+    width: 30px;
+    height: 30px;
+    fill: color(aguamarina);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PORTADA (GRID)
+   Celular: texto arriba y mosaico abajo. Escritorio: 2 columnas.
+   -------------------------------------------------------------------------- */
+.portada {
+  overflow: hidden;
+  background-color: color(bosque);
+
+  .contenedor {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 3rem 0;
+
+    @include desde($escritorio) {
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      padding: 4.5rem 0;
+    }
+  }
+
+  p {
+    max-width: 55ch;
+    margin: $espacio 0 1.5rem;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+  }
+
+  &__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+.mosaico {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: clamp(10px, 2vw, 18px);
+
+  .cuadro:first-child {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+}

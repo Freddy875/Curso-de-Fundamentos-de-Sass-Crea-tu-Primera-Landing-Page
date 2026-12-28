@@ -1,0 +1,299 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   TARJETAS DE EXPLORACIÓN
+   Las cuatro heredan de %exploracion y cada una se explora distinto:
+     --puntos .... toca los puntos sobre los lentes
+     --lupa ...... dos lupas sobre el conjunto deportivo
+     --acercar ... un interruptor que acerca la foto del short
+     --vistas .... tres vistas del traje
+   Ninguna usa JavaScript.
+   -------------------------------------------------------------------------- */
+.exploraciones {
+  display: grid;
+  gap: 26px;
+  margin-top: 2rem;
+
+  @include desde($escritorio) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Texto que comparten las cuatro
+.exploracion__texto {
+  @extend %texto-suave;
+
+  margin-top: 6px;
+}
+
+.tela {
+  @extend %etiqueta;
+
+  margin-top: 10px;
+  color: color(negro);
+  background-color: color(jade);
+}
+
+/* --------------------------------------------------------------------------
+   1. LENTES: PUNTOS PARA TOCAR
+   Fondo claro y ancho completo. mix-blend-mode borra el blanco de la foto.
+   -------------------------------------------------------------------------- */
+.exploracion--puntos {
+  @extend %exploracion;
+
+  // Lo propio va después de heredar y reemplaza lo heredado
+  color: color(bosque);
+  background-color: color(menta-suave);
+
+  .exploracion__texto {
+    color: color(petroleo);
+  }
+
+  @include desde($escritorio) {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr 1.9fr;
+    align-items: center;
+  }
+}
+
+.puntos {
+  position: relative;
+
+  img {
+    display: block;
+    width: 100%;
+    mix-blend-mode: multiply;
+  }
+}
+
+.punto {
+  @extend %foco;
+
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  border: 3px solid color(blanco);
+  border-radius: 50%;
+  font: 700 1.4rem $fuente-titulos;
+  color: color(negro);
+  background-color: color(aguamarina);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+
+  &--lente {
+    top: 82%;
+    left: 8%;
+  }
+
+  &--varilla {
+    top: 24%;
+    left: 80%;
+  }
+
+  // Mensaje de cada punto
+  span {
+    @extend %etiqueta;
+
+    position: absolute;
+    top: calc(100% + 8px);
+    left: -20px;
+    visibility: hidden;
+    width: max-content;
+    max-width: 200px;
+    font-family: $fuente-texto;
+    line-height: 1.4;
+    text-align: left;
+    color: color(perla);
+    background-color: color(bosque);
+  }
+
+  // Este mensaje va arriba, para no tapar al husky de la varilla
+  &--varilla span {
+    top: auto;
+    right: -20px;
+    bottom: calc(100% + 8px);
+    left: auto;
+  }
+
+  &:hover span,
+  &:focus span {
+    visibility: visible;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   2. CONJUNTO DEPORTIVO: LUPAS
+   Cada lupa usa la misma foto de fondo, más grande y en otra posición.
+   -------------------------------------------------------------------------- */
+.exploracion--lupa {
+  @extend %exploracion;
+}
+
+.lupas {
+  @extend %ventana;
+
+  aspect-ratio: 4 / 6;
+}
+
+.lupa {
+  @extend %foco;
+
+  // Variable local: tamaño de la lupa
+  $lado: clamp(110px, 38%, 150px);
+
+  position: absolute;
+  left: 12px;
+  width: $lado;
+  aspect-ratio: 1;
+  border: 4px solid color(aguamarina);
+  border-radius: 50%;
+  background: url("../img/conjunto.webp") no-repeat;
+  background-size: 520%;
+  box-shadow: 0 6px 16px $sombra;
+  transition: background-size 0.4s ease;
+
+  &--pecho {
+    top: 12px;
+    background-position: 59.5% 23%;
+  }
+
+  &--pierna {
+    bottom: 12px;
+    background-position: 69.6% 63.8%;
+  }
+
+  &:hover,
+  &:focus {
+    background-size: 800%;
+  }
+
+  &--pecho:hover,
+  &--pecho:focus {
+    background-position: 58.8% 24%;
+  }
+
+  &--pierna:hover,
+  &--pierna:focus {
+    background-position: 68.1% 63.2%;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. SHORT DE BAÑO: ACERCAR
+   Un checkbox guarda si la foto está cerca o lejos.
+   -------------------------------------------------------------------------- */
+.exploracion--acercar {
+  @extend %exploracion;
+
+  background-color: color(petroleo);
+
+  .exploracion__texto {
+    color: color(menta-suave);
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+
+    // + es el hermano que sigue y ~ cualquiera que venga después
+    &:checked ~ .acercar img {
+      transform: scale(2.6);
+    }
+
+    &:checked + label {
+      color: color(negro);
+      background-color: color(aguamarina);
+
+      &::before {
+        content: "− Alejar";
+      }
+    }
+
+    &:focus-visible + label {
+      outline: 3px solid color(aguamarina);
+      outline-offset: 3px;
+    }
+  }
+
+  label {
+    @extend %control;
+
+    justify-self: start;
+
+    &::before {
+      content: "+ Acercar al husky";
+    }
+  }
+}
+
+.acercar {
+  @extend %ventana;
+
+  aspect-ratio: 4 / 5;
+
+  // El punto que queda fijo al acercar: la cara del husky
+  img {
+    transform-origin: 68% 72%;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. TRAJE: VISTAS
+   Tres botones de radio; solo uno puede estar elegido.
+   -------------------------------------------------------------------------- */
+.exploracion--vistas {
+  @extend %exploracion;
+
+  // Lista de listas: nombre, acercamiento y punto fijo de cada vista
+  $vistas: (completo 1 50% 50%), (corbata 2.4 50% 42%), (cinturon 2.8 52% 76%);
+
+  background-color: color(antracita);
+
+  .exploracion__texto {
+    color: color(perla);
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  @each $nombre, $escala, $x, $y in $vistas {
+    #vista-#{$nombre}:checked {
+      ~ .vistas img {
+        transform: scale($escala);
+        transform-origin: $x $y;
+      }
+
+      ~ .vistas__botones label[for="vista-#{$nombre}"] {
+        color: color(negro);
+        background-color: color(aguamarina);
+      }
+    }
+
+    #vista-#{$nombre}:focus-visible ~ .vistas__botones label[for="vista-#{$nombre}"] {
+      outline: 3px solid color(aguamarina);
+      outline-offset: 3px;
+    }
+  }
+}
+
+.vistas {
+  @extend %ventana;
+
+  aspect-ratio: 4 / 5;
+
+  &__botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    label {
+      @extend %control;
+    }
+  }
+}

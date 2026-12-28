@@ -1,0 +1,117 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   PASOS
+   Los usan dos listas: de la botella a la tela y el plan de producción.
+   .plan hereda de .pasos y solo cambia el número de columnas.
+   -------------------------------------------------------------------------- */
+.pasos {
+  @extend %sin-lista;
+
+  display: grid;
+  gap: $espacio;
+  margin-top: 2rem;
+  counter-reset: paso;
+
+  @include desde($tablet) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  li {
+    @extend %caja;
+
+    counter-increment: paso;
+
+    &::before {
+      @extend %cifra;
+
+      content: counter(paso);
+      display: block;
+      margin-bottom: 10px;
+      font-size: 2rem;
+    }
+  }
+
+  p {
+    @extend %texto-suave;
+
+    margin-top: 6px;
+  }
+}
+
+.plan {
+  @extend .pasos;
+
+  @include desde($tablet) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include desde($escritorio) {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TELA RECICLADA
+   Sección clara para separarla del resto de la página.
+   -------------------------------------------------------------------------- */
+.reciclado {
+  color: color(bosque);
+  background-color: color(menta-suave);
+
+  .nota {
+    color: color(petroleo);
+  }
+
+  li {
+    color: color(perla);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FUENTES
+   -------------------------------------------------------------------------- */
+.fuentes {
+  @extend %caja;
+
+  margin-top: 2rem;
+
+  summary {
+    @extend %foco;
+
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  ul {
+    @extend %sin-lista;
+
+    display: grid;
+    gap: 10px;
+    margin-top: $espacio;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   CIERRE Y FOOTER
+   -------------------------------------------------------------------------- */
+.cierre {
+  text-align: center;
+
+  .nota {
+    margin: 0.8rem auto 1.5rem;
+  }
+}
+
+.pie {
+  padding: 24px 0;
+  background-color: color(antracita);
+  border-top: 2px solid color(petroleo);
+
+  .contenedor {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+  }
+}
