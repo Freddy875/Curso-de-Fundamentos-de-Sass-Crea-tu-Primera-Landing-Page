@@ -1,0 +1,58 @@
+/* --------------------------------------------------------------------------
+   MAPA (map) Y COLOR (color)
+   Un mapa guarda pares "clave: valor" entre paréntesis. Aquí cada valor es
+   un color de mi landing page. Se piden con color(rojo).
+   -------------------------------------------------------------------------- */
+$colores: (
+  negro: #0d0d0d,           // fondo de la página
+  negro-suave: #1a1a1a,     // fondo de los paneles
+  gris-oscuro: #333333,     // bordes y carril de las barras
+  gris: #6b6b6b,            // línea del promedio
+  plata: #cfcfcf,           // barras normales y texto secundario
+  blanco: #ffffff,          // texto y barra al pasar el cursor
+  rojo: #d7191f             // acentos y barra más alta
+);
+
+/* --------------------------------------------------------------------------
+   LISTA (list)
+   Varios valores en orden, separados por comas o por espacios.
+   -------------------------------------------------------------------------- */
+
+// Separada por comas: la fuente y sus respaldos
+$fuente: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+
+// Separada por espacios: solo se redondea la punta de cada barra
+$esquinas-barra: 0 4px 4px 0;
+
+// Lista de listas: cada par es nombre y ancho de pantalla
+$pantallas: (tablet 600px), (escritorio 900px);
+
+/* --------------------------------------------------------------------------
+   NÚMERO (number)
+   Puede llevar unidad (px, %, s) o no llevarla.
+   -------------------------------------------------------------------------- */
+$ancho: 1100px;
+$base: 4px;
+$alto-grafica: 240px;
+$interlineado: 1.6;
+
+/* --------------------------------------------------------------------------
+   CADENA (string)
+   Texto, casi siempre entre comillas.
+   -------------------------------------------------------------------------- */
+$vineta: "◆";
+$sin-mes-anterior: "Sin mes anterior";
+
+/* --------------------------------------------------------------------------
+   BOOLEANO (bool)
+   Solo true o false. Son interruptores: cambia uno, compila y mira.
+   -------------------------------------------------------------------------- */
+$resaltar-maximo: true;   // la barra más alta de cada gráfica va en rojo
+$linea-en-titulos: true;  // línea roja debajo de cada título
+
+/* --------------------------------------------------------------------------
+   NULO (null)
+   Significa "no hay valor". Si una propiedad vale null, Sass no la escribe
+   en main.css. Prueba: cambia null por 0 4px 10px gray y verás la sombra.
+   -------------------------------------------------------------------------- */
+$sombra-panel: null;

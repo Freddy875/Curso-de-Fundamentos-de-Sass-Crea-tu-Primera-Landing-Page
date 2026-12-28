@@ -1,0 +1,93 @@
+// Módulos de Sass para trabajar con listas, mapas y números
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "variables" as *;
+@use "datos" as *;
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN color()
+   Parámetro: $nombre, el nombre de un color de la paleta.
+   map.get() devuelve null si la clave no existe; en ese caso @error detiene
+   la compilación y dice cuál falló.
+   -------------------------------------------------------------------------- */
+@function color($nombre) {
+  $valor: map.get($colores, $nombre);
+
+  @if $valor == null {
+    @error "El color '#{$nombre}' no está en la paleta.";
+  }
+
+  @return $valor;
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN espacio()
+   Parámetro: $veces, cuántas veces se multiplica la medida base de 4px.
+   Ejemplo: espacio(5) devuelve 20px.
+   -------------------------------------------------------------------------- */
+@function espacio($veces) {
+  @return $base * $veces;
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN maximo()
+   Parámetro: $mapa, un mapa con números. Devuelve el más grande.
+   map.values() saca los valores en una lista, y los tres puntos la reparten
+   como si se escribieran uno por uno: math.max(10, 20, 30).
+   -------------------------------------------------------------------------- */
+@function maximo($mapa) {
+  @return math.max(map.values($mapa)...);
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN promedio()
+   Parámetro: $mapa, un mapa con números.
+   -------------------------------------------------------------------------- */
+@function promedio($mapa) {
+  $suma: 0;
+
+  // Recorre los valores y los va sumando
+  @each $valor in map.values($mapa) {
+    $suma: $suma + $valor;
+  }
+
+  @return math.div($suma, list.length($mapa));
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN porcentaje()
+   Parámetros: $parte y $total. Ejemplo: porcentaje(5, 20) devuelve 25%.
+   -------------------------------------------------------------------------- */
+@function porcentaje($parte, $total) {
+  @return math.div($parte, $total) * 100%;
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN variacion()
+   Parámetro: $mes, por ejemplo "feb". Devuelve cuánto cambió la venta contra
+   el mes anterior, en %. Enero no tiene mes anterior: devuelve null.
+   -------------------------------------------------------------------------- */
+@function variacion($mes) {
+  // map.keys() da la lista de meses y list.index() la posición de uno
+  $meses: map.keys($ventas-mes);
+  $posicion: list.index($meses, $mes);
+
+  @if $posicion == 1 {
+    @return null;
+  }
+
+  $actual: map.get($ventas-mes, $mes);
+  $anterior: map.get($ventas-mes, list.nth($meses, $posicion - 1));
+
+  // Se multiplica por 1000 y se divide entre 10 para dejar un decimal
+  @return math.div(math.round(math.div($actual - $anterior, $anterior) * 1000), 10);
+}
+
+/* --------------------------------------------------------------------------
+   CÁLCULO (calculation)
+   max() y calc() mezclan unidades que Sass no puede resolver solo, como % y
+   px. Queda guardado como un cálculo y el navegador lo termina.
+   Margen de los lados: 5%, o más si la pantalla es más ancha que $ancho.
+   -------------------------------------------------------------------------- */
+$margen: max(5%, calc(50% - $ancho / 2));

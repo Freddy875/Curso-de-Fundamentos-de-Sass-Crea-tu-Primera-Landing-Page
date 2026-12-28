@@ -1,0 +1,30 @@
+/* ==========================================================================
+   PRÁCTICA: TABLERO DE VENTAS Y TIPOS DE DATOS EN SASS
+   Objetivo: dibujar las gráficas de un tablero solo con HTML y Sass, usando
+   todos los tipos de datos: número, cadena, color, booleano, null, lista
+   y mapa. También los avanzados: función, mixin y cálculo.
+   Este es el archivo de entrada: solo une los archivos parciales.
+   ========================================================================== */
+
+// DÓNDE ESTÁ CADA TIPO DE DATO
+//   number, string, color, bool, null, list y map ... abstracts/_variables
+//   mapas con mapas adentro, y null como "sin dato" . abstracts/_datos
+//   mapas que se recorren con @each ................. componentes/_mapa,
+//                                                     _barras y _meses
+//   function y calculation .......................... abstracts/_funciones
+//   mixin ........................................... abstracts/_mixins
+//   null que quita una propiedad .................... abstracts/_mixins
+//   resumen de todos los tipos ...................... componentes/_tipos
+
+/* --------------------------------------------------------------------------
+   UNIÓN DE PARCIALES
+   @use carga cada archivo una sola vez. Debe ir antes que cualquier regla.
+   -------------------------------------------------------------------------- */
+@use "base/base";
+@use "componentes/encabezado";
+@use "componentes/panel";
+@use "componentes/meses";
+@use "componentes/mapa";
+@use "componentes/barras";
+@use "componentes/productos";
+@use "componentes/tipos";

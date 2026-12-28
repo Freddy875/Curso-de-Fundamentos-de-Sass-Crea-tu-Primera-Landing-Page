@@ -1,0 +1,49 @@
+@use "variables" as *;
+@use "funciones" as *;
+
+/* --------------------------------------------------------------------------
+   MIXIN pantalla()
+   Parámetro: $nombre (tablet o escritorio).
+   Busca el ancho en la lista $pantallas. $ancho empieza en null: si al
+   terminar sigue en null, el nombre no existe.
+   -------------------------------------------------------------------------- */
+@mixin pantalla($nombre) {
+  $ancho: null;
+
+  @each $pantalla, $medida in $pantallas {
+    @if $pantalla == $nombre {
+      $ancho: $medida;
+    }
+  }
+
+  @if $ancho == null {
+    @error "Pantalla desconocida: #{$nombre}. Usa tablet o escritorio.";
+  }
+
+  @media (min-width: $ancho) {
+    @content;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN caja()
+   Parámetros: $fondo, el color, y $borde, que vale null si no se escribe.
+   Con null, la propiedad border no llega a main.css.
+   -------------------------------------------------------------------------- */
+@mixin caja($fondo, $borde: null) {
+  padding: espacio(6);
+  border: $borde;
+  border-radius: 8px;
+  background-color: color($fondo);
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN foco
+   Contorno visible al navegar con el teclado.
+   -------------------------------------------------------------------------- */
+@mixin foco {
+  &:focus-visible {
+    outline: 3px solid color(rojo);
+    outline-offset: 3px;
+  }
+}

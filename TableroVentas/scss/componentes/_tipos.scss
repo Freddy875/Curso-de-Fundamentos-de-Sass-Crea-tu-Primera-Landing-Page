@@ -1,0 +1,65 @@
+@use "sass:meta";
+@use "../abstracts" as *;
+
+// ----------------------------------------------------------------------------
+// RESUMEN DE TIPOS DE DATOS
+// Este archivo no crea estilos: es un resumen para consultar. Usa // porque
+// estos comentarios no se copian a main.css.
+//
+// number ....... Número, con o sin unidad.
+//                $ancho: 1100px;
+//                Ancho máximo del tablero. Las ventas también son números.
+//
+// string ....... Cadena de texto, casi siempre entre comillas.
+//                $vineta: "◆";
+//                Rombo de cada aviso, al final de la página.
+//
+// color ........ Color en hexadecimal, rgb() o por nombre.
+//                rojo: #d7191f
+//                Acentos y barra más alta de cada gráfica.
+//
+// bool ......... Booleano: true o false. Funciona como un interruptor.
+//                $resaltar-maximo: true;
+//                Pone en rojo la barra más alta. Con false van todas en gris.
+//
+// null ......... Nulo: no hay valor. Sass no escribe esa propiedad.
+//                $sombra-panel: null;
+//                Los paneles no llevan sombra. También marca los países sin
+//                región y a enero, que no tiene mes anterior.
+//
+// list ......... Lista: varios valores en orden.
+//                $fuente: system-ui, -apple-system, "Segoe UI", ...;
+//                Se lee con list.nth($lista, posición). Empieza en 1, no en 0.
+//
+// map .......... Mapa: pares "clave: valor" entre paréntesis.
+//                $ventas-mes: ("ene": 1200320, "feb": 1170124, ...);
+//                Se lee con map.get($mapa, clave) o se recorre con @each.
+//                De los mapas salen las barras y el color de cada país.
+//
+// AVANZADOS
+// function ..... Función: recibe datos y devuelve un valor. color(rojo)
+// mixin ........ Bloque de estilos que se reutiliza. @include foco;
+// calculation .. Cálculo que termina el navegador. $margen: max(5%, ...);
+// ----------------------------------------------------------------------------
+
+// ----------------------------------------------------------------------------
+// COMPROBACIÓN EN LA TERMINAL
+// meta.type-of() dice de qué tipo es un valor y @debug lo escribe en la
+// terminal al compilar. Este mapa guarda un ejemplo de cada tipo.
+// ----------------------------------------------------------------------------
+$ejemplos: (
+  "$ancho": $ancho,
+  "$vineta": $vineta,
+  "color(rojo)": color(rojo),
+  "$resaltar-maximo": $resaltar-maximo,
+  "$sombra-panel": $sombra-panel,
+  "$fuente": $fuente,
+  "$ventas-mes": $ventas-mes,
+  "función color": meta.get-function("color"),
+  "mixin foco": meta.get-mixin("foco"),
+  "$margen": $margen
+);
+
+@each $nombre, $valor in $ejemplos {
+  @debug "#{$nombre} es de tipo #{meta.type-of($valor)}";
+}

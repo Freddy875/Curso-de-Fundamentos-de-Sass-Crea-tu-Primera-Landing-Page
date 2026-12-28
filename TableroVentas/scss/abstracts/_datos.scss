@@ -1,0 +1,74 @@
+/* --------------------------------------------------------------------------
+   DATOS DEL EXCEL
+   Totales de la hoja "Base Original" (20,000 ventas de 2024), sin decimales.
+   Si cambias un número aquí y compilas, cambia el tamaño de su barra.
+   Los textos con las cifras están en index.html.
+   -------------------------------------------------------------------------- */
+
+// Mapa sencillo: mes y venta. El mes sale de la columna Fecha
+$ventas-mes: (
+  "ene": 1200320,
+  "feb": 1170124,
+  "mar": 1196632,
+  "abr": 1200978,
+  "may": 1167394,
+  "jun": 1196551,
+  "jul": 1208401,
+  "ago": 1213111,
+  "sep": 1172035,
+  "oct": 1214874,
+  "nov": 1216868,
+  "dic": 1276359
+);
+
+// Mapa de mapas: cada gráfica de barras guarda su propio mapa
+$graficas: (
+  "categoria": (
+    "moda": 3275969,
+    "hogar": 3197804,
+    "oficina": 3103964,
+    "electronica": 2610225,
+    "software": 2245685
+  ),
+  "segmento": (
+    "retail": 8410582,
+    "pyme": 4484655,
+    "mayorista": 1538411
+  ),
+  "descuento": (
+    "0": 7642611,
+    "5": 2434690,
+    "10": 2269386,
+    "15": 2086959
+  ),
+  "producto": (
+    "gestor": 872535,
+    "gorra": 855699,
+    "cafetera": 813290,
+    "cuaderno": 807353,
+    "audifonos": 752719,
+    "lampara": 725564,
+    "playera": 721310,
+    "ventilador": 699598,
+    "sudadera": 665443,
+    "horno": 662651
+  )
+);
+
+// null como "sin dato": el Excel solo tiene regiones de México. En los demás
+// países la columna Región dice N/A, y eso en Sass se escribe null
+$paises: (
+  "mexico": (
+    ventas: 8643632,
+    regiones: (
+      "centro": 2381585,
+      "norte": 2293893,
+      "occidente": 1711173,
+      "sur": 1324261,
+      "online": 932720
+    )
+  ),
+  "italia": (ventas: 2842260, regiones: null),
+  "espana": (ventas: 2195564, regiones: null),
+  "colombia": (ventas: 752192, regiones: null)
+);

@@ -1,0 +1,128 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   BARRAS HORIZONTALES
+   Cada fila tiene nombre, barra y cifra. El ancho sale de los mapas.
+   En celular la barra baja a un segundo renglón para tener más espacio.
+   -------------------------------------------------------------------------- */
+.barras {
+  display: grid;
+  gap: espacio(3);
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: espacio(1) espacio(2);
+  align-items: center;
+
+  @include pantalla(tablet) {
+    grid-template-columns: 8rem minmax(0, 1fr) 7.5rem;
+  }
+
+  // El carril es el fondo gris y ::before la barra de color
+  &__carril {
+    grid-row: 2;
+    grid-column: 1 / -1;
+    height: 20px;
+    border-radius: $esquinas-barra;
+    background-color: color(gris-oscuro);
+
+    &::before {
+      content: "";
+      display: block;
+      height: 100%;
+      border-radius: $esquinas-barra;
+      background-color: color(plata);
+    }
+
+    @include pantalla(tablet) {
+      grid-row: auto;
+      grid-column: auto;
+    }
+  }
+
+  &__cifra {
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  &:hover &__carril::before {
+    background-color: color(blanco);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MAPA DE MAPAS: ANCHO DE CADA BARRA
+   El primer @each recorre las gráficas y el segundo los datos de cada una.
+   Crea clases como .fila--categoria-moda y .fila--segmento-retail.
+   -------------------------------------------------------------------------- */
+@each $grafica, $datos in $graficas {
+  $mayor: maximo($datos);
+
+  @each $nombre, $venta in $datos {
+    .fila--#{$grafica}-#{$nombre} .fila__carril::before {
+      width: porcentaje($venta, $mayor);
+
+      @if $resaltar-maximo and $venta == $mayor {
+        background-color: color(rojo);
+      }
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PAÍSES Y REGIONES: NULL COMO "SIN DATO"
+   Si el país tiene un mapa de regiones, se dibujan. Si regiones vale null,
+   aparece un aviso en su lugar.
+   -------------------------------------------------------------------------- */
+$total-mayor: map.get($paises, "mexico", ventas);
+
+.regiones {
+  display: grid;
+  gap: espacio(1);
+  margin: espacio(2) 0;
+  font-size: 0.95rem;
+
+  // Solo se recorre el nombre: así las barras empiezan donde las de los países
+  .fila > :first-child {
+    padding-left: espacio(3);
+  }
+
+  .fila__carril {
+    height: 12px;
+  }
+}
+
+@each $pais, $datos in $paises {
+  $ventas: map.get($datos, ventas);
+  $regiones: map.get($datos, regiones);
+
+  .fila--pais-#{$pais} .fila__carril::before {
+    width: porcentaje($ventas, $total-mayor);
+
+    @if $resaltar-maximo and $ventas == $total-mayor {
+      background-color: color(rojo);
+    }
+  }
+
+  @if $regiones == null {
+    .sin-region--#{$pais}::before {
+      content: "Región: #{"null"} (sin dato en el Excel)";
+    }
+  } @else {
+    // Misma escala que los países, para poder compararlos
+    @each $region, $venta in $regiones {
+      .fila--region-#{$region} .fila__carril::before {
+        width: porcentaje($venta, $total-mayor);
+      }
+    }
+  }
+}
+
+.sin-region {
+  margin-left: espacio(3);
+  font-size: 0.95rem;
+  font-style: italic;
+}

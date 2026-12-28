@@ -1,0 +1,167 @@
+@use "../abstracts" as *;
+
+// Variables locales de este archivo
+$mayor: maximo($ventas-mes);
+$media: promedio($ventas-mes);
+
+/* --------------------------------------------------------------------------
+   GRÁFICA DE COLUMNAS POR MES
+   Cada columna mide un porcentaje del mes más alto. La línea punteada es el
+   promedio, calculado con la función promedio().
+   -------------------------------------------------------------------------- */
+.meses {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  height: $alto-grafica;
+  margin: espacio(8) 0 espacio(7);
+  border-bottom: 2px solid color(plata);
+
+  // Línea del promedio
+  &::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: porcentaje($media, $mayor);
+    left: 0;
+    border-top: 2px dashed color(gris);
+    pointer-events: none;
+  }
+
+  @include pantalla(tablet) {
+    gap: espacio(3);
+  }
+}
+
+.mes {
+  position: relative;
+  height: 100%;
+  border-radius: 4px;
+
+  @include foco;
+
+  &__barra {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    border-radius: 4px 4px 0 0;
+    background-color: color(plata);
+  }
+
+  &__nombre {
+    position: absolute;
+    top: 100%;
+    width: 100%;
+    margin-top: espacio(1);
+    font-size: 0.75rem;
+    text-align: center;
+
+    @include pantalla(tablet) {
+      font-size: 0.85rem;
+    }
+  }
+
+  // Cifra fija: solo la lleva el mes más alto
+  &__cifra {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    font-size: 0.9rem;
+    font-weight: bold;
+    white-space: nowrap;
+    transform: translateX(-50%);
+  }
+
+  // Recuadro que aparece con el cursor, el teclado o al tocar
+  &__detalle {
+    position: absolute;
+    z-index: 1;
+    bottom: 60%;
+    left: 50%;
+    visibility: hidden;
+    width: max-content;
+    padding: espacio(2) espacio(3);
+    border: 2px solid color(rojo);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background-color: color(negro);
+    transform: translateX(-50%);
+
+    strong,
+    span {
+      display: block;
+    }
+  }
+
+  &:hover &__detalle,
+  &:focus &__detalle {
+    visibility: visible;
+  }
+
+  // Los primeros y los últimos meses lo abren hacia adentro
+  &:nth-child(-n + 3) &__detalle {
+    left: 0;
+    transform: none;
+  }
+
+  &:nth-child(n + 10) &__detalle {
+    right: 0;
+    left: auto;
+    transform: none;
+  }
+
+  // Recorre el mapa: crea .mes--ene, .mes--feb, .mes--mar...
+  @each $mes, $venta in $ventas-mes {
+    $cambio: variacion($mes);
+
+    &--#{$mes} {
+      .mes__barra {
+        height: porcentaje($venta, $mayor);
+
+        // Booleano y comparación: los dos deben ser verdaderos
+        @if $resaltar-maximo and $venta == $mayor {
+          background-color: color(rojo);
+        }
+      }
+
+      // null: enero no tiene con qué compararse
+      .mes__cambio::before {
+        @if $cambio == null {
+          content: $sin-mes-anterior;
+        } @else if $cambio > 0 {
+          content: "▲ +#{$cambio} % vs. mes anterior";
+        } @else {
+          content: "▼ #{$cambio} % vs. mes anterior";
+        }
+      }
+    }
+  }
+
+  &:hover .mes__barra {
+    background-color: color(blanco);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   DATOS EN TABLA
+   details se abre y se cierra sin JavaScript.
+   -------------------------------------------------------------------------- */
+.desplegable {
+  summary {
+    padding: espacio(2) 0;
+    font-weight: bold;
+    cursor: pointer;
+
+    &:hover {
+      color: color(plata);
+    }
+
+    // El triángulo que abre y cierra
+    &::marker {
+      color: color(rojo);
+    }
+
+    @include foco;
+  }
+}

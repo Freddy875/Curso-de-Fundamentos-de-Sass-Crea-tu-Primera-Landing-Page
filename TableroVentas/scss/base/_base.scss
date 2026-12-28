@@ -1,0 +1,57 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   REINICIO Y ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $fuente;
+  font-size: 17px;
+  line-height: $interlineado;
+  color: color(blanco);
+  background-color: color(negro);
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); }
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 1.7rem);
+
+  // Booleano: con false, este bloque no llega a main.css
+  @if $linea-en-titulos {
+    &::after {
+      content: "";
+      display: block;
+      width: 60px;
+      height: 4px;
+      margin-top: espacio(2);
+      background-color: color(rojo);
+    }
+  }
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  overflow-wrap: anywhere;
+}
+
+// Los bloques van de lado a lado y su contenido queda al centro
+.contenedor {
+  padding: espacio(12) $margen;
+}

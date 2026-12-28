@@ -1,0 +1,47 @@
+@use "sass:color";
+@use "sass:map";
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   MAPA DE VENTAS POR PAÍS
+   El resto del mundo es una imagen de fondo. Los cuatro países con ventas
+   están dibujados en index.html, para poder darles color desde aquí.
+   -------------------------------------------------------------------------- */
+.mapa {
+  display: block;
+  width: 100%;
+  background: url("../img/mundo.svg") center / 100% 100% no-repeat;
+}
+
+.pais {
+  path {
+    stroke: color(negro-suave);
+  }
+
+  // En celular el mapa se encoge, así que la letra empieza más grande
+  text {
+    font-size: 38px;
+    font-weight: bold;
+    fill: color(blanco);
+
+    @include pantalla(tablet) {
+      font-size: 20px;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COLOR DE CADA PAÍS
+   Recorre el mapa $paises y calcula qué porcentaje es cada venta de la más
+   alta. color.mix() usa ese porcentaje para mezclar rojo con gris claro.
+   Crea .pais--mexico, .pais--italia, .pais--espana y .pais--colombia.
+   -------------------------------------------------------------------------- */
+$venta-mayor: map.get($paises, "mexico", ventas);
+
+@each $pais, $datos in $paises {
+  $intensidad: porcentaje(map.get($datos, ventas), $venta-mayor);
+
+  .pais--#{$pais} path {
+    fill: color.mix(color(rojo), color(plata), $intensidad);
+  }
+}

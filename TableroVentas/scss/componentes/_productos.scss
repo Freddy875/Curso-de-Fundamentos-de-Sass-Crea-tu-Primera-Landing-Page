@@ -1,0 +1,65 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   LISTA NUMERADA DE PRODUCTOS
+   Fondo negro con círculos rojos, como las iniciales de mi landing page.
+   El número de cada círculo lo pone un contador de CSS.
+   -------------------------------------------------------------------------- */
+.productos {
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: color(negro);
+  counter-reset: lugar;
+}
+
+.producto {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) auto;
+  gap: 0 espacio(3);
+  align-items: center;
+  padding: espacio(2) espacio(3);
+  border-bottom: 1px solid color(gris-oscuro);
+  counter-increment: lugar;
+
+  &:last-child {
+    border-bottom: none;
+  }
+
+  &:hover {
+    background-color: color(negro-suave);
+  }
+
+  // Círculo con el número
+  &::before {
+    content: counter(lugar);
+    grid-row: span 2;
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-weight: bold;
+    background-color: color(rojo);
+  }
+
+  &__cifra {
+    font-weight: bold;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Usa las clases .fila--producto-... que crea _barras.scss
+  > .fila__carril {
+    grid-row: 2;
+    grid-column: 2 / -1;
+    height: 6px;
+    background-color: transparent;
+
+    &::before {
+      background-color: color(rojo);
+    }
+  }
+
+  &:hover > .fila__carril::before {
+    background-color: color(rojo);
+  }
+}

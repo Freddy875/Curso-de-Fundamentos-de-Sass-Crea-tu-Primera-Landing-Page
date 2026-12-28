@@ -1,0 +1,96 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   PANEL
+   Caja de cada gráfica. La clase panel--ancho ocupa las dos columnas.
+   -------------------------------------------------------------------------- */
+.tablero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: espacio(5);
+
+  @include pantalla(escritorio) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.panel {
+  @include caja(negro-suave, 1px solid color(gris-oscuro));
+  border-top: 4px solid color(rojo);
+
+  // $sombra-panel vale null: Sass no escribe esta línea en main.css
+  box-shadow: $sombra-panel;
+
+  @include pantalla(escritorio) {
+    &--ancho {
+      grid-column: 1 / -1;
+    }
+  }
+
+  &__nota {
+    max-width: 75ch;
+    margin: espacio(3) 0 espacio(5);
+  }
+
+  .barras + h2 {
+    margin-top: espacio(10);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   TABLA
+   Se usa en los datos por mes.
+   -------------------------------------------------------------------------- */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: espacio(2);
+    border-bottom: 1px solid color(gris-oscuro);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  thead th {
+    color: color(plata);
+  }
+
+  &__numero {
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Las columnas de números van alineadas a la derecha
+  th.tabla__numero,
+  td.tabla__numero {
+    text-align: right;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   AVISOS SOBRE LOS DATOS
+   Sección roja de lado a lado, como la de contacto de mi landing page.
+   -------------------------------------------------------------------------- */
+.avisos {
+  padding: espacio(14) $margen;
+  background-color: color(rojo);
+
+  h2::after {
+    background-color: color(blanco);
+  }
+
+  li {
+    position: relative;
+    max-width: 85ch;
+    margin-top: espacio(4);
+    padding-left: espacio(7);
+
+    // La cadena $vineta se escribe antes de cada aviso
+    &::before {
+      content: $vineta;
+      position: absolute;
+      left: 0;
+    }
+  }
+}

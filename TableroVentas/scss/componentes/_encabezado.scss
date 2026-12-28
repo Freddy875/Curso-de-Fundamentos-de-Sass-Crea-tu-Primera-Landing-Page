@@ -1,0 +1,51 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   ENCABEZADO
+   De lado a lado con línea roja abajo, como mi landing page.
+   -------------------------------------------------------------------------- */
+.encabezado {
+  padding: espacio(14) $margen espacio(12);
+  border-bottom: 3px solid color(rojo);
+
+  p {
+    max-width: 60ch;
+    margin-top: espacio(3);
+    font-size: 1.2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   INDICADORES
+   Las cuatro cifras principales. Dos columnas en celular, cuatro en
+   escritorio.
+   -------------------------------------------------------------------------- */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: espacio(6) espacio(4);
+  margin-top: espacio(10);
+
+  @include pantalla(escritorio) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.indicador {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-left: espacio(3);
+  border-left: 3px solid color(rojo);
+
+  dt {
+    font-size: 0.9rem;
+    color: color(plata);
+  }
+
+  dd {
+    font-size: clamp(1.4rem, 5vw, 2.2rem);
+    font-weight: 800;
+    line-height: 1.2;
+    color: color(rojo);
+  }
+}

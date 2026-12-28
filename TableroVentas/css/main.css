@@ -1,0 +1,801 @@
+@charset "UTF-8";
+/* ==========================================================================
+   PRÁCTICA: TABLERO DE VENTAS Y TIPOS DE DATOS EN SASS
+   Objetivo: dibujar las gráficas de un tablero solo con HTML y Sass, usando
+   todos los tipos de datos: número, cadena, color, booleano, null, lista
+   y mapa. También los avanzados: función, mixin y cálculo.
+   Este es el archivo de entrada: solo une los archivos parciales.
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   UNIÓN DE PARCIALES
+   @use carga cada archivo una sola vez. Debe ir antes que cualquier regla.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   ÍNDICE DE ABSTRACTS
+   @forward reenvía lo que hay en otros archivos: con un solo
+   @use "abstracts" se obtienen variables, datos, funciones y mixins.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MAPA (map) Y COLOR (color)
+   Un mapa guarda pares "clave: valor" entre paréntesis. Aquí cada valor es
+   un color de mi landing page. Se piden con color(rojo).
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   LISTA (list)
+   Varios valores en orden, separados por comas o por espacios.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   NÚMERO (number)
+   Puede llevar unidad (px, %, s) o no llevarla.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   CADENA (string)
+   Texto, casi siempre entre comillas.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   BOOLEANO (bool)
+   Solo true o false. Son interruptores: cambia uno, compila y mira.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   NULO (null)
+   Significa "no hay valor". Si una propiedad vale null, Sass no la escribe
+   en main.css. Prueba: cambia null por 0 4px 10px gray y verás la sombra.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   DATOS DEL EXCEL
+   Totales de la hoja "Base Original" (20,000 ventas de 2024), sin decimales.
+   Si cambias un número aquí y compilas, cambia el tamaño de su barra.
+   Los textos con las cifras están en index.html.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN color()
+   Parámetro: $nombre, el nombre de un color de la paleta.
+   map.get() devuelve null si la clave no existe; en ese caso @error detiene
+   la compilación y dice cuál falló.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN espacio()
+   Parámetro: $veces, cuántas veces se multiplica la medida base de 4px.
+   Ejemplo: espacio(5) devuelve 20px.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN maximo()
+   Parámetro: $mapa, un mapa con números. Devuelve el más grande.
+   map.values() saca los valores en una lista, y los tres puntos la reparten
+   como si se escribieran uno por uno: math.max(10, 20, 30).
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN promedio()
+   Parámetro: $mapa, un mapa con números.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN porcentaje()
+   Parámetros: $parte y $total. Ejemplo: porcentaje(5, 20) devuelve 25%.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN variacion()
+   Parámetro: $mes, por ejemplo "feb". Devuelve cuánto cambió la venta contra
+   el mes anterior, en %. Enero no tiene mes anterior: devuelve null.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   CÁLCULO (calculation)
+   max() y calc() mezclan unidades que Sass no puede resolver solo, como % y
+   px. Queda guardado como un cálculo y el navegador lo termina.
+   Margen de los lados: 5%, o más si la pantalla es más ancha que $ancho.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN pantalla()
+   Parámetro: $nombre (tablet o escritorio).
+   Busca el ancho en la lista $pantallas. $ancho empieza en null: si al
+   terminar sigue en null, el nombre no existe.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN caja()
+   Parámetros: $fondo, el color, y $borde, que vale null si no se escribe.
+   Con null, la propiedad border no llega a main.css.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN foco
+   Contorno visible al navegar con el teclado.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   REINICIO Y ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+  color: #ffffff;
+  background-color: #0d0d0d;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.4rem, 3vw, 1.7rem);
+}
+h2::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin-top: 8px;
+  background-color: #d7191f;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+code {
+  font-family: Consolas, "Courier New", monospace;
+  overflow-wrap: anywhere;
+}
+
+.contenedor {
+  padding: 48px max(5%, 50% - 550px);
+}
+
+/* --------------------------------------------------------------------------
+   ENCABEZADO
+   De lado a lado con línea roja abajo, como mi landing page.
+   -------------------------------------------------------------------------- */
+.encabezado {
+  padding: 56px max(5%, 50% - 550px) 48px;
+  border-bottom: 3px solid #d7191f;
+}
+.encabezado p {
+  max-width: 60ch;
+  margin-top: 12px;
+  font-size: 1.2rem;
+}
+
+/* --------------------------------------------------------------------------
+   INDICADORES
+   Las cuatro cifras principales. Dos columnas en celular, cuatro en
+   escritorio.
+   -------------------------------------------------------------------------- */
+.indicadores {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px 16px;
+  margin-top: 40px;
+}
+@media (min-width: 900px) {
+  .indicadores {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.indicador {
+  display: flex;
+  flex-direction: column-reverse;
+  padding-left: 12px;
+  border-left: 3px solid #d7191f;
+}
+.indicador dt {
+  font-size: 0.9rem;
+  color: #cfcfcf;
+}
+.indicador dd {
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #d7191f;
+}
+
+/* --------------------------------------------------------------------------
+   PANEL
+   Caja de cada gráfica. La clase panel--ancho ocupa las dos columnas.
+   -------------------------------------------------------------------------- */
+.tablero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+@media (min-width: 900px) {
+  .tablero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.panel {
+  padding: 24px;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  background-color: #1a1a1a;
+  border-top: 4px solid #d7191f;
+}
+@media (min-width: 900px) {
+  .panel--ancho {
+    grid-column: 1 / -1;
+  }
+}
+.panel__nota {
+  max-width: 75ch;
+  margin: 12px 0 20px;
+}
+.panel .barras + h2 {
+  margin-top: 40px;
+}
+
+/* --------------------------------------------------------------------------
+   TABLA
+   Se usa en los datos por mes.
+   -------------------------------------------------------------------------- */
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tabla th,
+.tabla td {
+  padding: 8px;
+  border-bottom: 1px solid #333333;
+  text-align: left;
+  vertical-align: top;
+}
+.tabla thead th {
+  color: #cfcfcf;
+}
+.tabla__numero {
+  font-variant-numeric: tabular-nums;
+}
+.tabla th.tabla__numero,
+.tabla td.tabla__numero {
+  text-align: right;
+}
+
+/* --------------------------------------------------------------------------
+   AVISOS SOBRE LOS DATOS
+   Sección roja de lado a lado, como la de contacto de mi landing page.
+   -------------------------------------------------------------------------- */
+.avisos {
+  padding: 56px max(5%, 50% - 550px);
+  background-color: #d7191f;
+}
+.avisos h2::after {
+  background-color: #ffffff;
+}
+.avisos li {
+  position: relative;
+  max-width: 85ch;
+  margin-top: 16px;
+  padding-left: 28px;
+}
+.avisos li::before {
+  content: "◆";
+  position: absolute;
+  left: 0;
+}
+
+/* --------------------------------------------------------------------------
+   GRÁFICA DE COLUMNAS POR MES
+   Cada columna mide un porcentaje del mes más alto. La línea punteada es el
+   promedio, calculado con la función promedio().
+   -------------------------------------------------------------------------- */
+.meses {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 4px;
+  height: 240px;
+  margin: 32px 0 28px;
+  border-bottom: 2px solid #cfcfcf;
+}
+.meses::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 94.2371164121%;
+  left: 0;
+  border-top: 2px dashed #6b6b6b;
+  pointer-events: none;
+}
+@media (min-width: 600px) {
+  .meses {
+    gap: 12px;
+  }
+}
+
+.mes {
+  position: relative;
+  height: 100%;
+  border-radius: 4px;
+}
+.mes:focus-visible {
+  outline: 3px solid #d7191f;
+  outline-offset: 3px;
+}
+.mes__barra {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  border-radius: 4px 4px 0 0;
+  background-color: #cfcfcf;
+}
+.mes__nombre {
+  position: absolute;
+  top: 100%;
+  width: 100%;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  text-align: center;
+}
+@media (min-width: 600px) {
+  .mes__nombre {
+    font-size: 0.85rem;
+  }
+}
+.mes__cifra {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  font-size: 0.9rem;
+  font-weight: bold;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+.mes__detalle {
+  position: absolute;
+  z-index: 1;
+  bottom: 60%;
+  left: 50%;
+  visibility: hidden;
+  width: max-content;
+  padding: 8px 12px;
+  border: 2px solid #d7191f;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background-color: #0d0d0d;
+  transform: translateX(-50%);
+}
+.mes__detalle strong,
+.mes__detalle span {
+  display: block;
+}
+.mes:hover .mes__detalle, .mes:focus .mes__detalle {
+  visibility: visible;
+}
+.mes:nth-child(-n+3) .mes__detalle {
+  left: 0;
+  transform: none;
+}
+.mes:nth-child(n+10) .mes__detalle {
+  right: 0;
+  left: auto;
+  transform: none;
+}
+.mes--ene .mes__barra {
+  height: 94.0425068496%;
+}
+.mes--ene .mes__cambio::before {
+  content: "Sin mes anterior";
+}
+.mes--feb .mes__barra {
+  height: 91.6767147801%;
+}
+.mes--feb .mes__cambio::before {
+  content: "▼ -2.5 % vs. mes anterior";
+}
+.mes--mar .mes__barra {
+  height: 93.753559931%;
+}
+.mes--mar .mes__cambio::before {
+  content: "▲ +2.3 % vs. mes anterior";
+}
+.mes--abr .mes__barra {
+  height: 94.0940597434%;
+}
+.mes--abr .mes__cambio::before {
+  content: "▲ +0.4 % vs. mes anterior";
+}
+.mes--may .mes__barra {
+  height: 91.4628251143%;
+}
+.mes--may .mes__cambio::before {
+  content: "▼ -2.8 % vs. mes anterior";
+}
+.mes--jun .mes__barra {
+  height: 93.7472137541%;
+}
+.mes--jun .mes__cambio::before {
+  content: "▲ +2.5 % vs. mes anterior";
+}
+.mes--jul .mes__barra {
+  height: 94.67563593%;
+}
+.mes--jul .mes__cambio::before {
+  content: "▲ +1 % vs. mes anterior";
+}
+.mes--ago .mes__barra {
+  height: 95.0446543645%;
+}
+.mes--ago .mes__cambio::before {
+  content: "▲ +0.4 % vs. mes anterior";
+}
+.mes--sep .mes__barra {
+  height: 91.8264375462%;
+}
+.mes--sep .mes__cambio::before {
+  content: "▼ -3.4 % vs. mes anterior";
+}
+.mes--oct .mes__barra {
+  height: 95.1827816469%;
+}
+.mes--oct .mes__cambio::before {
+  content: "▲ +3.7 % vs. mes anterior";
+}
+.mes--nov .mes__barra {
+  height: 95.3390072856%;
+}
+.mes--nov .mes__cambio::before {
+  content: "▲ +0.2 % vs. mes anterior";
+}
+.mes--dic .mes__barra {
+  height: 100%;
+  background-color: #d7191f;
+}
+.mes--dic .mes__cambio::before {
+  content: "▲ +4.9 % vs. mes anterior";
+}
+.mes:hover .mes__barra {
+  background-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   DATOS EN TABLA
+   details se abre y se cierra sin JavaScript.
+   -------------------------------------------------------------------------- */
+.desplegable summary {
+  padding: 8px 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+.desplegable summary:hover {
+  color: #cfcfcf;
+}
+.desplegable summary::marker {
+  color: #d7191f;
+}
+.desplegable summary:focus-visible {
+  outline: 3px solid #d7191f;
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   MAPA DE VENTAS POR PAÍS
+   El resto del mundo es una imagen de fondo. Los cuatro países con ventas
+   están dibujados en index.html, para poder darles color desde aquí.
+   -------------------------------------------------------------------------- */
+.mapa {
+  display: block;
+  width: 100%;
+  background: url("../img/mundo.svg") center / 100% 100% no-repeat;
+}
+
+.pais path {
+  stroke: #1a1a1a;
+}
+.pais text {
+  font-size: 38px;
+  font-weight: bold;
+  fill: #ffffff;
+}
+@media (min-width: 600px) {
+  .pais text {
+    font-size: 20px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COLOR DE CADA PAÍS
+   Recorre el mapa $paises y calcula qué porcentaje es cada venta de la más
+   alta. color.mix() usa ese porcentaje para mezclar rojo con gris claro.
+   Crea .pais--mexico, .pais--italia, .pais--espana y .pais--colombia.
+   -------------------------------------------------------------------------- */
+.pais--mexico path {
+  fill: #d7191f;
+}
+
+.pais--italia path {
+  fill: rgb(82.2080848584%, 57.7072459409%, 58.4809566436%);
+}
+
+.pais--espana path {
+  fill: rgb(81.9733629041%, 63.0471704033%, 63.6448396402%);
+}
+
+.pais--colombia path {
+  fill: rgb(81.4494829098%, 74.9654402723%, 75.1701995134%);
+}
+
+/* --------------------------------------------------------------------------
+   BARRAS HORIZONTALES
+   Cada fila tiene nombre, barra y cifra. El ancho sale de los mapas.
+   En celular la barra baja a un segundo renglón para tener más espacio.
+   -------------------------------------------------------------------------- */
+.barras {
+  display: grid;
+  gap: 12px;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 8px;
+  align-items: center;
+}
+@media (min-width: 600px) {
+  .fila {
+    grid-template-columns: 8rem minmax(0, 1fr) 7.5rem;
+  }
+}
+.fila__carril {
+  grid-row: 2;
+  grid-column: 1 / -1;
+  height: 20px;
+  border-radius: 0 4px 4px 0;
+  background-color: #333333;
+}
+.fila__carril::before {
+  content: "";
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+  background-color: #cfcfcf;
+}
+@media (min-width: 600px) {
+  .fila__carril {
+    grid-row: auto;
+    grid-column: auto;
+  }
+}
+.fila__cifra {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.fila:hover .fila__carril::before {
+  background-color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   MAPA DE MAPAS: ANCHO DE CADA BARRA
+   El primer @each recorre las gráficas y el segundo los datos de cada una.
+   Crea clases como .fila--categoria-moda y .fila--segmento-retail.
+   -------------------------------------------------------------------------- */
+.fila--categoria-moda .fila__carril::before {
+  width: 100%;
+  background-color: #d7191f;
+}
+
+.fila--categoria-hogar .fila__carril::before {
+  width: 97.6139884108%;
+}
+
+.fila--categoria-oficina .fila__carril::before {
+  width: 94.7494924403%;
+}
+
+.fila--categoria-electronica .fila__carril::before {
+  width: 79.6779517755%;
+}
+
+.fila--categoria-software .fila__carril::before {
+  width: 68.5502518491%;
+}
+
+.fila--segmento-retail .fila__carril::before {
+  width: 100%;
+  background-color: #d7191f;
+}
+
+.fila--segmento-pyme .fila__carril::before {
+  width: 53.321577508%;
+}
+
+.fila--segmento-mayorista .fila__carril::before {
+  width: 18.2913738907%;
+}
+
+.fila--descuento-0 .fila__carril::before {
+  width: 100%;
+  background-color: #d7191f;
+}
+
+.fila--descuento-5 .fila__carril::before {
+  width: 31.8567829764%;
+}
+
+.fila--descuento-10 .fila__carril::before {
+  width: 29.6938572433%;
+}
+
+.fila--descuento-15 .fila__carril::before {
+  width: 27.3068850423%;
+}
+
+.fila--producto-gestor .fila__carril::before {
+  width: 100%;
+  background-color: #d7191f;
+}
+
+.fila--producto-gorra .fila__carril::before {
+  width: 98.070449896%;
+}
+
+.fila--producto-cafetera .fila__carril::before {
+  width: 93.210014498%;
+}
+
+.fila--producto-cuaderno .fila__carril::before {
+  width: 92.5295833405%;
+}
+
+.fila--producto-audifonos .fila__carril::before {
+  width: 86.2680580149%;
+}
+
+.fila--producto-lampara .fila__carril::before {
+  width: 83.1558619425%;
+}
+
+.fila--producto-playera .fila__carril::before {
+  width: 82.6683170303%;
+}
+
+.fila--producto-ventilador .fila__carril::before {
+  width: 80.1799354754%;
+}
+
+.fila--producto-sudadera .fila__carril::before {
+  width: 76.2654793217%;
+}
+
+.fila--producto-horno .fila__carril::before {
+  width: 75.9454921579%;
+}
+
+/* --------------------------------------------------------------------------
+   PAÍSES Y REGIONES: NULL COMO "SIN DATO"
+   Si el país tiene un mapa de regiones, se dibujan. Si regiones vale null,
+   aparece un aviso en su lugar.
+   -------------------------------------------------------------------------- */
+.regiones {
+  display: grid;
+  gap: 4px;
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+.regiones .fila > :first-child {
+  padding-left: 12px;
+}
+.regiones .fila__carril {
+  height: 12px;
+}
+
+.fila--pais-mexico .fila__carril::before {
+  width: 100%;
+  background-color: #d7191f;
+}
+
+.fila--region-centro .fila__carril::before {
+  width: 27.5530587142%;
+}
+
+.fila--region-norte .fila__carril::before {
+  width: 26.5385314877%;
+}
+
+.fila--region-occidente .fila__carril::before {
+  width: 19.7969210165%;
+}
+
+.fila--region-sur .fila__carril::before {
+  width: 15.3206545582%;
+}
+
+.fila--region-online .fila__carril::before {
+  width: 10.7908342234%;
+}
+
+.fila--pais-italia .fila__carril::before {
+  width: 32.882704863%;
+}
+
+.sin-region--italia::before {
+  content: "Región: null (sin dato en el Excel)";
+}
+
+.fila--pais-espana .fila__carril::before {
+  width: 25.4009425667%;
+}
+
+.sin-region--espana::before {
+  content: "Región: null (sin dato en el Excel)";
+}
+
+.fila--pais-colombia .fila__carril::before {
+  width: 8.7022677504%;
+}
+
+.sin-region--colombia::before {
+  content: "Región: null (sin dato en el Excel)";
+}
+
+.sin-region {
+  margin-left: 12px;
+  font-size: 0.95rem;
+  font-style: italic;
+}
+
+/* --------------------------------------------------------------------------
+   LISTA NUMERADA DE PRODUCTOS
+   Fondo negro con círculos rojos, como las iniciales de mi landing page.
+   El número de cada círculo lo pone un contador de CSS.
+   -------------------------------------------------------------------------- */
+.productos {
+  overflow: hidden;
+  border-radius: 8px;
+  background-color: #0d0d0d;
+  counter-reset: lugar;
+}
+
+.producto {
+  display: grid;
+  grid-template-columns: 35px minmax(0, 1fr) auto;
+  gap: 0 12px;
+  align-items: center;
+  padding: 8px 12px;
+  border-bottom: 1px solid #333333;
+  counter-increment: lugar;
+}
+.producto:last-child {
+  border-bottom: none;
+}
+.producto:hover {
+  background-color: #1a1a1a;
+}
+.producto::before {
+  content: counter(lugar);
+  grid-row: span 2;
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-weight: bold;
+  background-color: #d7191f;
+}
+.producto__cifra {
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+.producto > .fila__carril {
+  grid-row: 2;
+  grid-column: 2 / -1;
+  height: 6px;
+  background-color: transparent;
+}
+.producto > .fila__carril::before {
+  background-color: #d7191f;
+}
+.producto:hover > .fila__carril::before {
+  background-color: #d7191f;
+}
+
+/*# sourceMappingURL=main.css.map */
