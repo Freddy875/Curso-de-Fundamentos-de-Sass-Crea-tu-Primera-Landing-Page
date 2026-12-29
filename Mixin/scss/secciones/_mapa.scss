@@ -1,0 +1,95 @@
+@use "sass:color" as mezcla;
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   OMNIPRESENCIA: MAPA DE MÉXICO
+   Va dentro del capítulo "La gestión del tiempo", en una tarjeta negra.
+   -------------------------------------------------------------------------- */
+.presencia {
+  @include tarjeta(negro);
+
+  margin-top: espacio(5);
+  color: color(hueso);
+
+  @include desde(tablet) {
+    padding: espacio(5);
+  }
+
+  h4 {
+    margin-top: 0;
+  }
+
+  &__fuente {
+    margin-top: espacio(4);
+    font-size: 0.9rem;
+  }
+}
+
+.mapa {
+  display: block;
+  width: 100%;
+  margin: espacio(3) 0;
+
+  path {
+    @include transicion(fill);
+
+    stroke: color(negro);
+    stroke-width: 1;
+
+    &:hover {
+      fill: color(hueso);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   COLOR DE CADA ESTADO
+   Recorre $internet y mezcla amarillo con grafito. Entre más gente usa
+   internet, más amarillo. Crea .estado--jal, .estado--yuc...
+   -------------------------------------------------------------------------- */
+@each $estado, $valor in $internet {
+  .estado--#{$estado} {
+    fill: mezcla.mix(color(amarillo), #4a4334, intensidad($valor));
+  }
+}
+
+.extremos {
+  @include rejilla($escritorio: 2, $hueco: espacio(4));
+
+  h5 {
+    color: color(amarillo);
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: espacio(1) 0;
+    border-bottom: 1px solid color(grafito);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.todos {
+  margin-top: espacio(4);
+
+  summary {
+    @include foco;
+
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  ul {
+    margin-top: espacio(2);
+    columns: 2 220px;
+    column-gap: espacio(5);
+  }
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    break-inside: avoid;
+    font-variant-numeric: tabular-nums;
+  }
+}

@@ -1,0 +1,72 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   CAPÍTULOS DEL LIBRO
+   Un botón redondeado por capítulo. Al elegirlo aparecen mis apuntes. En
+   escritorio los botones quedan fijos a la izquierda, como un índice.
+   -------------------------------------------------------------------------- */
+$capitulos: (intro, regla, exito, masiva, media, obsesion, tiempo, aplicar, cierre);
+
+.capitulos {
+  @include seccion;
+  @include pestanas("capitulos", $capitulos);
+
+  // Al cambiar de capítulo, la pantalla regresa al inicio del resumen
+  > input {
+    scroll-margin-bottom: 70vh;
+  }
+
+  @include desde(escritorio) {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: espacio(8);
+
+    // El título y la entrada ocupan las dos columnas
+    > h2,
+    > .entrada {
+      grid-column: 1 / -1;
+    }
+
+    > .capitulos__opciones {
+      position: sticky;
+      top: espacio(3);
+      flex-direction: column;
+      align-self: start;
+    }
+  }
+
+  &__panel {
+    h3 {
+      @include titulo(clamp(2.2rem, 6vw, 3.4rem));
+    }
+
+    h4 {
+      @include titulo(1.7rem);
+
+      margin: espacio(5) 0 espacio(2);
+    }
+
+    h5 {
+      @include titulo(1.5rem);
+    }
+
+    p {
+      max-width: 66ch;
+      margin-top: espacio(2);
+    }
+
+    // Citas y personas que anoté mientras leía
+    blockquote {
+      @include tarjeta(amarillo);
+
+      margin-top: espacio(3);
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+  }
+
+  // Los títulos son largos: menos altura entre sus renglones
+  > .capitulos__opciones label {
+    line-height: 1.3;
+  }
+}

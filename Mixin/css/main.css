@@ -1,0 +1,982 @@
+@charset "UTF-8";
+/* ==========================================================================
+   PRÁCTICA: LA REGLA DE ORO DE LOS NEGOCIOS, MIXINS EN SASS
+   Objetivo: resumir el libro de Grant Cardone, capítulo por capítulo, y repetir
+   el estilo de la página con mixins, sin copiar código.
+   Este es el archivo de entrada: solo une los archivos parciales.
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   UNIÓN DE PARCIALES
+   @use carga cada archivo una sola vez. Debe ir antes que cualquier regla.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   ÍNDICE DE ABSTRACTS
+   @forward reenvía lo que hay en otros archivos: con un solo
+   @use "abstracts" se obtienen variables, datos, funciones y mixins.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   VARIABLES GLOBALES
+   Los tres primeros colores salen de la portada. Se piden con
+   color(amarillo).
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   DATOS DEL MAPA
+   Porcentaje de personas de 6 años y más que usan internet en cada estado.
+   Fuente: ENDUTIH 2025, INEGI.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN color()
+   Parámetro: $nombre, el nombre de un color de la paleta.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN espacio()
+   Parámetro: $veces, cuántas veces se multiplica la medida base de 8px.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN intensidad()
+   Parámetro: $valor, el porcentaje de un estado.
+   Devuelve 0% para el estado con menos internet y 100% para el que más.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   ¿QUÉ ES UN MIXIN?
+   Un bloque de estilos con nombre. Se crea con @mixin y se usa con @include.
+   A diferencia de una función, no devuelve un valor: escribe propiedades.
+   A diferencia de @extend, puede recibir parámetros y cambiar en cada uso.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN foco: SIN PARÁMETROS
+   Contorno visible al navegar con el teclado. Siempre escribe lo mismo.
+   Uso: @include foco;
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN titulo(): UN PARÁMETRO OBLIGATORIO
+   Parámetro: $tamano. Si no se escribe, Sass marca error.
+   Uso: @include titulo(2rem);
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN boton(): VALORES POR DEFECTO
+   Parámetros: $fondo, $texto y $radio. Si no se escriben, es negro con
+   letra amarilla y redondeado por completo.
+   Uso: @include boton;  o  @include boton(amarillo, negro);
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN tarjeta(): PARÁMETRO OPCIONAL CON NULL
+   Parámetros: $fondo y $borde. Con null, la propiedad border no llega a
+   main.css.
+   Uso: @include tarjeta(grafito);
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN desde(): RECIBE ESTILOS CON @content
+   Parámetro: $pantalla (tablet o escritorio). Lo que se escribe entre llaves
+   al llamarlo se coloca donde dice @content.
+   Uso: @include desde(tablet) { font-size: 2rem; }
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN rejilla(): PARÁMETROS CON NOMBRE
+   Parámetros: columnas en tablet, en escritorio y el hueco. En celular
+   siempre es una columna. Al llamarlo se puede escribir solo el que cambia.
+   Uso: @include rejilla($escritorio: 4);
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN transicion(): CANTIDAD LIBRE DE PARÁMETROS
+   Los tres puntos juntan todo lo recibido en la lista $propiedades.
+   Se apaga si la persona pidió menos movimiento en su equipo.
+   Uso: @include transicion(transform, opacity);
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN pestanas(): RECIBE UNA LISTA
+   Parámetros: $bloque, la clase de la sección, y $nombres, la lista de
+   opciones. Convierte botones de radio en pestañas redondeadas, sin
+   JavaScript: pinta la opción elegida y muestra solo su panel.
+   Uso: @include pestanas("capitulos", (uno, dos, tres));
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN seccion(): UN MIXIN QUE USA OTRO
+   Parámetros: $fondo y $texto. El fondo va de lado a lado y el contenido
+   queda al centro.
+   Uso: @include seccion(negro, hueso);
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   MIXIN franjas(): EL DETALLE DE LA PORTADA
+   Parámetros: $color, el de la franja, y $fondo, el del espacio que la
+   separa. Dibuja una franja delgada arriba y otra abajo del elemento.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   REINICIO Y ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+  line-height: 1.6;
+  color: #0f0f0f;
+  background-color: #f5f5f5;
+}
+
+h2 {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(2.4rem, 7vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  max-width: 18ch;
+}
+
+h3 {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+a {
+  color: inherit;
+}
+
+.entrada {
+  max-width: 62ch;
+  margin: 16px 0 40px;
+  font-size: 1.1rem;
+}
+
+/* --------------------------------------------------------------------------
+   PORTADA
+   Bloque amarillo entre dos franjas, con un 10X gigante.
+   -------------------------------------------------------------------------- */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 20px max(5%, 50% - 560px);
+  font-weight: 600;
+}
+
+.portada {
+  padding: 64px max(5%, 50% - 560px);
+  color: #0f0f0f;
+  background-color: #f9c754;
+}
+@media (min-width: 980px) {
+  .portada {
+    padding-block: 96px;
+  }
+}
+.portada {
+  margin-block: 40px;
+  background-color: #f9c754;
+  box-shadow: 0 -8px 0 #f5f5f5, 0 8px 0 #f5f5f5, 0 -40px 0 #f9c754, 0 40px 0 #f9c754;
+  display: grid;
+  gap: 32px;
+  align-items: center;
+}
+@media (min-width: 980px) {
+  .portada {
+    grid-template-columns: 1.25fr 1fr;
+    padding-block: 72px;
+  }
+}
+.portada h1 {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(3.4rem, 11vw, 7.2rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 0.92;
+}
+.portada p {
+  max-width: 44ch;
+  margin: 24px 0 32px;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.portada__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.portada__x {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(9rem, 30vw, 21rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  line-height: 0.8;
+  text-align: center;
+}
+
+/* --------------------------------------------------------------------------
+   BOTONES: EL MISMO MIXIN CON DISTINTOS VALORES
+   -------------------------------------------------------------------------- */
+.boton:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.boton {
+  transition: transform 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boton {
+    transition: none;
+  }
+}
+.boton {
+  display: inline-block;
+  padding: 16px 28px;
+  border: 2px solid #0f0f0f;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #f9c754;
+  text-decoration: none;
+  background-color: #0f0f0f;
+}
+.boton:hover {
+  transform: translateY(-3px);
+}
+.boton--claro:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.boton--claro {
+  transition: transform 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boton--claro {
+    transition: none;
+  }
+}
+.boton--claro {
+  display: inline-block;
+  padding: 16px 28px;
+  border: 2px solid #f5f5f5;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #0f0f0f;
+  text-decoration: none;
+  background-color: #f5f5f5;
+}
+.boton--claro:hover {
+  transform: translateY(-3px);
+}
+.boton--amarillo:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.boton--amarillo {
+  transition: transform 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .boton--amarillo {
+    transition: none;
+  }
+}
+.boton--amarillo {
+  display: inline-block;
+  padding: 16px 28px;
+  border: 2px solid #f9c754;
+  border-radius: 999px;
+  font-weight: 700;
+  color: #0f0f0f;
+  text-decoration: none;
+  background-color: #f9c754;
+}
+.boton--amarillo:hover {
+  transform: translateY(-3px);
+}
+
+/* --------------------------------------------------------------------------
+   MULTIPLICA POR 10
+   Va dentro del capítulo "Cómo funciona la regla 10X". Usa el mismo mixin pestanas()
+   que los capítulos, pero con otra lista.
+   -------------------------------------------------------------------------- */
+.multiplica > input {
+  position: absolute;
+  opacity: 0;
+}
+.multiplica .multiplica__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.multiplica label {
+  transition: background-color 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .multiplica label {
+    transition: none;
+  }
+}
+.multiplica label {
+  padding: 10px 20px;
+  border: 2px solid #0f0f0f;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.multiplica label:hover {
+  background-color: #fdebb8;
+}
+.multiplica .multiplica__panel {
+  display: none;
+}
+.multiplica #ver-llamadas:checked ~ .multiplica__opciones label[for=ver-llamadas] {
+  background-color: #f9c754;
+}
+.multiplica #ver-llamadas:checked ~ .multiplica__panel--llamadas {
+  display: block;
+}
+.multiplica #ver-llamadas:focus-visible ~ .multiplica__opciones label[for=ver-llamadas] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+.multiplica #ver-productos:checked ~ .multiplica__opciones label[for=ver-productos] {
+  background-color: #f9c754;
+}
+.multiplica #ver-productos:checked ~ .multiplica__panel--productos {
+  display: block;
+}
+.multiplica #ver-productos:focus-visible ~ .multiplica__opciones label[for=ver-productos] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+.multiplica #ver-clientes:checked ~ .multiplica__opciones label[for=ver-clientes] {
+  background-color: #f9c754;
+}
+.multiplica #ver-clientes:checked ~ .multiplica__panel--clientes {
+  display: block;
+}
+.multiplica #ver-clientes:focus-visible ~ .multiplica__opciones label[for=ver-clientes] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+
+/* --------------------------------------------------------------------------
+   COMPARACIÓN
+   La barra de la meta 10X mide diez veces la barra realista.
+   -------------------------------------------------------------------------- */
+.meta {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+.meta strong {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(2.2rem, 7vw, 3.6rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.meta__barra {
+  width: 10%;
+  height: 40px;
+  background-color: #0f0f0f;
+}
+.meta--diez .meta__barra {
+  width: 100%;
+  background-color: #f9c754;
+}
+
+/* --------------------------------------------------------------------------
+   CUATRO RESPUESTAS A UN OBSTÁCULO
+   Va dentro del capítulo "Actuar de forma masiva".
+   Cada escalón es más alto que el anterior. Solo el último va en amarillo.
+   -------------------------------------------------------------------------- */
+.escalera {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 640px) {
+  .escalera {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (min-width: 980px) {
+  .escalera {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.escalera {
+  align-items: end;
+  margin-block: 24px 32px;
+}
+
+.escalon {
+  padding: 24px;
+  background-color: #2b2b2b;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  color: #f5f5f5;
+}
+@media (min-width: 640px) {
+  .escalon:nth-child(1) {
+    min-height: 135px;
+  }
+}
+@media (min-width: 640px) {
+  .escalon:nth-child(2) {
+    min-height: 180px;
+  }
+}
+@media (min-width: 640px) {
+  .escalon:nth-child(3) {
+    min-height: 225px;
+  }
+}
+@media (min-width: 640px) {
+  .escalon:nth-child(4) {
+    min-height: 270px;
+  }
+}
+.escalon__numero {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: #f9c754;
+}
+.escalon:last-child {
+  padding: 24px;
+  background-color: #f9c754;
+  color: #0f0f0f;
+}
+.escalon:last-child .escalon__numero {
+  color: #0f0f0f;
+}
+
+/* --------------------------------------------------------------------------
+   CAPÍTULOS DEL LIBRO
+   Un botón redondeado por capítulo. Al elegirlo aparecen mis apuntes. En
+   escritorio los botones quedan fijos a la izquierda, como un índice.
+   -------------------------------------------------------------------------- */
+.capitulos {
+  padding: 64px max(5%, 50% - 560px);
+  color: #0f0f0f;
+  background-color: #f5f5f5;
+}
+@media (min-width: 980px) {
+  .capitulos {
+    padding-block: 96px;
+  }
+}
+.capitulos > input {
+  position: absolute;
+  opacity: 0;
+}
+.capitulos .capitulos__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 32px;
+}
+.capitulos label {
+  transition: background-color 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .capitulos label {
+    transition: none;
+  }
+}
+.capitulos label {
+  padding: 10px 20px;
+  border: 2px solid #0f0f0f;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.capitulos label:hover {
+  background-color: #fdebb8;
+}
+.capitulos .capitulos__panel {
+  display: none;
+}
+.capitulos #ver-intro:checked ~ .capitulos__opciones label[for=ver-intro] {
+  background-color: #f9c754;
+}
+.capitulos #ver-intro:checked ~ .capitulos__panel--intro {
+  display: block;
+}
+.capitulos #ver-intro:focus-visible ~ .capitulos__opciones label[for=ver-intro] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+.capitulos #ver-regla:checked ~ .capitulos__opciones label[for=ver-regla] {
+  background-color: #f9c754;
+}
+.capitulos #ver-regla:checked ~ .capitulos__panel--regla {
+  display: block;
+}
+.capitulos #ver-regla:focus-visible ~ .capitulos__opciones label[for=ver-regla] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+.capitulos #ver-exito:checked ~ .capitulos__opciones label[for=ver-exito] {
+  background-color: #f9c754;
+}
+.capitulos #ver-exito:checked ~ .capitulos__panel--exito {
+  display: block;
+}
+.capitulos #ver-exito:focus-visible ~ .capitulos__opciones label[for=ver-exito] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+.capitulos #ver-masiva:checked ~ .capitulos__opciones label[for=ver-masiva] {
+  background-color: #f9c754;
+}
+.capitulos #ver-masiva:checked ~ .capitulos__panel--masiva {
+  display: block;
+}
+.capitulos #ver-masiva:focus-visible ~ .capitulos__opciones label[for=ver-masiva] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+.capitulos #ver-media:checked ~ .capitulos__opciones label[for=ver-media] {
+  background-color: #f9c754;
+}
+.capitulos #ver-media:checked ~ .capitulos__panel--media {
+  display: block;
+}
+.capitulos #ver-media:focus-visible ~ .capitulos__opciones label[for=ver-media] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+.capitulos #ver-obsesion:checked ~ .capitulos__opciones label[for=ver-obsesion] {
+  background-color: #f9c754;
+}
+.capitulos #ver-obsesion:checked ~ .capitulos__panel--obsesion {
+  display: block;
+}
+.capitulos #ver-obsesion:focus-visible ~ .capitulos__opciones label[for=ver-obsesion] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+.capitulos #ver-tiempo:checked ~ .capitulos__opciones label[for=ver-tiempo] {
+  background-color: #f9c754;
+}
+.capitulos #ver-tiempo:checked ~ .capitulos__panel--tiempo {
+  display: block;
+}
+.capitulos #ver-tiempo:focus-visible ~ .capitulos__opciones label[for=ver-tiempo] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+.capitulos #ver-aplicar:checked ~ .capitulos__opciones label[for=ver-aplicar] {
+  background-color: #f9c754;
+}
+.capitulos #ver-aplicar:checked ~ .capitulos__panel--aplicar {
+  display: block;
+}
+.capitulos #ver-aplicar:focus-visible ~ .capitulos__opciones label[for=ver-aplicar] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+.capitulos #ver-cierre:checked ~ .capitulos__opciones label[for=ver-cierre] {
+  background-color: #f9c754;
+}
+.capitulos #ver-cierre:checked ~ .capitulos__panel--cierre {
+  display: block;
+}
+.capitulos #ver-cierre:focus-visible ~ .capitulos__opciones label[for=ver-cierre] {
+  outline: 3px solid #0f0f0f;
+  outline-offset: 3px;
+}
+.capitulos > input {
+  scroll-margin-bottom: 70vh;
+}
+@media (min-width: 980px) {
+  .capitulos {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    column-gap: 64px;
+  }
+  .capitulos > h2,
+  .capitulos > .entrada {
+    grid-column: 1 / -1;
+  }
+  .capitulos > .capitulos__opciones {
+    position: sticky;
+    top: 24px;
+    flex-direction: column;
+    align-self: start;
+  }
+}
+.capitulos__panel h3 {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.capitulos__panel h4 {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  margin: 40px 0 16px;
+}
+.capitulos__panel h5 {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.capitulos__panel p {
+  max-width: 66ch;
+  margin-top: 16px;
+}
+.capitulos__panel blockquote {
+  padding: 24px;
+  background-color: #f9c754;
+  margin-top: 24px;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+.capitulos > .capitulos__opciones label {
+  line-height: 1.3;
+}
+
+/* --------------------------------------------------------------------------
+   OMNIPRESENCIA: MAPA DE MÉXICO
+   Va dentro del capítulo "La gestión del tiempo", en una tarjeta negra.
+   -------------------------------------------------------------------------- */
+.presencia {
+  padding: 24px;
+  background-color: #0f0f0f;
+  margin-top: 40px;
+  color: #f5f5f5;
+}
+@media (min-width: 640px) {
+  .presencia {
+    padding: 40px;
+  }
+}
+.presencia h4 {
+  margin-top: 0;
+}
+.presencia__fuente {
+  margin-top: 32px;
+  font-size: 0.9rem;
+}
+
+.mapa {
+  display: block;
+  width: 100%;
+  margin: 24px 0;
+}
+.mapa path {
+  transition: fill 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mapa path {
+    transition: none;
+  }
+}
+.mapa path {
+  stroke: #0f0f0f;
+  stroke-width: 1;
+}
+.mapa path:hover {
+  fill: #f5f5f5;
+}
+
+/* --------------------------------------------------------------------------
+   COLOR DE CADA ESTADO
+   Recorre $internet y mezcla amarillo con grafito. Entre más gente usa
+   internet, más amarillo. Crea .estado--jal, .estado--yuc...
+   -------------------------------------------------------------------------- */
+.estado--agu {
+  fill: rgb(89.1819987907%, 71.6541418329%, 31.3932797789%);
+}
+
+.estado--bcn {
+  fill: rgb(95.5307938153%, 76.4429472229%, 32.5542022977%);
+}
+
+.estado--bcs {
+  fill: rgb(89.1819987907%, 71.6541418329%, 31.3932797789%);
+}
+
+.estado--cam {
+  fill: rgb(66.5077308456%, 54.5512654401%, 27.2471279261%);
+}
+
+.estado--chp {
+  fill: #4a4334;
+}
+
+.estado--chh {
+  fill: rgb(82.2285566209%, 66.4092597391%, 30.1217932107%);
+}
+
+.estado--cmx {
+  fill: rgb(91.9029109441%, 73.7064870001%, 31.8908180012%);
+}
+
+.estado--coa {
+  fill: rgb(74.6704673059%, 60.7083009415%, 28.7397425931%);
+}
+
+.estado--col {
+  fill: rgb(84.6471452017%, 68.2335665544%, 30.5640494083%);
+}
+
+.estado--dur {
+  fill: rgb(73.7634965881%, 60.0241858858%, 28.573896519%);
+}
+
+.estado--gro {
+  fill: rgb(59.8566122484%, 49.5344216982%, 26.0309233826%);
+}
+
+.estado--gua {
+  fill: rgb(71.9495551525%, 58.6559557744%, 28.2422043707%);
+}
+
+.estado--hid {
+  fill: rgb(71.6472315799%, 58.4279174225%, 28.186922346%);
+}
+
+.estado--jal {
+  fill: rgb(81.3215859031%, 65.7251446834%, 29.9559471366%);
+}
+
+.estado--mex {
+  fill: rgb(71.9495551525%, 58.6559557744%, 28.2422043707%);
+}
+
+.estado--mic {
+  fill: rgb(71.0425844347%, 57.9718407187%, 28.0763582966%);
+}
+
+.estado--mor {
+  fill: rgb(64.0891422648%, 52.7269586249%, 26.8048717284%);
+}
+
+.estado--nay {
+  fill: rgb(86.1587630647%, 69.3737583139%, 30.8404595318%);
+}
+
+.estado--nle {
+  fill: #f9c754;
+}
+
+.estado--oax {
+  fill: rgb(51.3915522156%, 43.1493478449%, 24.4830266909%);
+}
+
+.estado--pue {
+  fill: rgb(68.9263194264%, 56.3755722553%, 27.6893841237%);
+}
+
+.estado--que {
+  fill: rgb(81.9262330483%, 66.1812213872%, 30.066511186%);
+}
+
+.estado--roo {
+  fill: rgb(92.2052345167%, 73.934525352%, 31.9461000259%);
+}
+
+.estado--sin {
+  fill: rgb(81.9262330483%, 66.1812213872%, 30.066511186%);
+}
+
+.estado--slp {
+  fill: rgb(67.717025136%, 55.4634188477%, 27.4682560249%);
+}
+
+.estado--son {
+  fill: rgb(82.2285566209%, 66.4092597391%, 30.1217932107%);
+}
+
+.estado--tab {
+  fill: rgb(69.5309665717%, 56.8316489591%, 27.7999481731%);
+}
+
+.estado--tam {
+  fill: rgb(78.6006737497%, 63.6727995163%, 29.4584089142%);
+}
+
+.estado--tla {
+  fill: rgb(71.3449080073%, 58.1998790706%, 28.1316403213%);
+}
+
+.estado--ver {
+  fill: rgb(61.0659065388%, 50.4465751058%, 26.2520514814%);
+}
+
+.estado--yuc {
+  fill: rgb(68.6239958538%, 56.1475339034%, 27.634102099%);
+}
+
+.estado--zac {
+  fill: rgb(73.4611730155%, 59.7961475339%, 28.5186144943%);
+}
+
+.extremos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+@media (min-width: 640px) {
+  .extremos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 980px) {
+  .extremos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.extremos h5 {
+  color: #f9c754;
+}
+.extremos li {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #2b2b2b;
+  font-variant-numeric: tabular-nums;
+}
+
+.todos {
+  margin-top: 32px;
+}
+.todos summary:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+.todos summary {
+  font-weight: 700;
+  cursor: pointer;
+}
+.todos ul {
+  margin-top: 16px;
+  columns: 2 220px;
+  column-gap: 40px;
+}
+.todos li {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  break-inside: avoid;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   CONTACTO
+   Mismo bloque de la portada: mixins seccion() y franjas().
+   -------------------------------------------------------------------------- */
+.contacto {
+  padding: 64px max(5%, 50% - 560px);
+  color: #0f0f0f;
+  background-color: #f9c754;
+}
+@media (min-width: 980px) {
+  .contacto {
+    padding-block: 96px;
+  }
+}
+.contacto {
+  margin-block: 40px;
+  background-color: #f9c754;
+  box-shadow: 0 -8px 0 #f5f5f5, 0 8px 0 #f5f5f5, 0 -40px 0 #f9c754, 0 40px 0 #f9c754;
+}
+
+/* --------------------------------------------------------------------------
+   TARJETA CON MI FOTO
+   Usa cuatro mixins: tarjeta(), titulo(), desde() y, en sus enlaces,
+   boton(). La foto no tiene fondo, así que se ve el amarillo claro.
+   -------------------------------------------------------------------------- */
+.ficha {
+  padding: 24px;
+  background-color: #0f0f0f;
+  display: grid;
+  gap: 32px;
+  margin-top: 40px;
+  color: #f5f5f5;
+}
+@media (min-width: 640px) {
+  .ficha {
+    grid-template-columns: 1fr 1.6fr;
+    align-items: center;
+    padding: 32px;
+  }
+}
+.ficha__foto {
+  display: block;
+  width: 100%;
+  height: auto;
+  background-color: #fdebb8;
+}
+.ficha h3 {
+  font-family: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+  font-size: clamp(2.2rem, 5vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.ficha__puesto {
+  margin: 8px 0 16px;
+  font-weight: 700;
+  color: #f9c754;
+}
+.ficha__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+.ficha__nota {
+  margin-top: 16px;
+  font-size: 0.9rem;
+}
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+  display: grid;
+  gap: 8px;
+  padding: 32px max(5%, 50% - 560px) 40px;
+  font-size: 0.9rem;
+  color: #5f5f5f;
+}
+
+/*# sourceMappingURL=main.css.map */

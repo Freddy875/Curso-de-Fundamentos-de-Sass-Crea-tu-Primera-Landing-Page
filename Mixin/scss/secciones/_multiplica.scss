@@ -1,0 +1,35 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   MULTIPLICA POR 10
+   Va dentro del capítulo "Cómo funciona la regla 10X". Usa el mismo mixin pestanas()
+   que los capítulos, pero con otra lista.
+   -------------------------------------------------------------------------- */
+.multiplica {
+  @include pestanas("multiplica", (llamadas, productos, clientes));
+}
+
+/* --------------------------------------------------------------------------
+   COMPARACIÓN
+   La barra de la meta 10X mide diez veces la barra realista.
+   -------------------------------------------------------------------------- */
+.meta {
+  display: grid;
+  gap: espacio(1);
+  margin-bottom: espacio(3);
+
+  strong {
+    @include titulo(clamp(2.2rem, 7vw, 3.6rem));
+  }
+
+  &__barra {
+    width: 10%;
+    height: espacio(5);
+    background-color: color(negro);
+  }
+
+  &--diez &__barra {
+    width: 100%;
+    background-color: color(amarillo);
+  }
+}

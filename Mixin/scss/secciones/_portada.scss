@@ -1,0 +1,70 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   PORTADA
+   Bloque amarillo entre dos franjas, con un 10X gigante.
+   -------------------------------------------------------------------------- */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: espacio(1) espacio(3);
+  padding: espacio(2.5) max(5%, calc(50% - $ancho / 2));
+  font-weight: 600;
+}
+
+.portada {
+  @include seccion(amarillo);
+  @include franjas;
+
+  display: grid;
+  gap: espacio(4);
+  align-items: center;
+
+  @include desde(escritorio) {
+    grid-template-columns: 1.25fr 1fr;
+    padding-block: espacio(9);
+  }
+
+  h1 {
+    @include titulo(clamp(3.4rem, 11vw, 7.2rem));
+
+    line-height: 0.92;
+  }
+
+  p {
+    max-width: 44ch;
+    margin: espacio(3) 0 espacio(4);
+    font-size: 1.15rem;
+    font-weight: 500;
+  }
+
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(1.5);
+  }
+
+  &__x {
+    @include titulo(clamp(9rem, 30vw, 21rem));
+
+    line-height: 0.8;
+    text-align: center;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BOTONES: EL MISMO MIXIN CON DISTINTOS VALORES
+   -------------------------------------------------------------------------- */
+.boton {
+  @include boton;
+
+  &--claro {
+    @include boton(hueso, negro);
+  }
+
+  &--amarillo {
+    @include boton(amarillo, negro);
+  }
+}

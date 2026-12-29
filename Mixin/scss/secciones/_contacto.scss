@@ -1,0 +1,70 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   CONTACTO
+   Mismo bloque de la portada: mixins seccion() y franjas().
+   -------------------------------------------------------------------------- */
+.contacto {
+  @include seccion(amarillo);
+  @include franjas;
+}
+
+/* --------------------------------------------------------------------------
+   TARJETA CON MI FOTO
+   Usa cuatro mixins: tarjeta(), titulo(), desde() y, en sus enlaces,
+   boton(). La foto no tiene fondo, así que se ve el amarillo claro.
+   -------------------------------------------------------------------------- */
+.ficha {
+  @include tarjeta(negro);
+
+  display: grid;
+  gap: espacio(4);
+  margin-top: espacio(5);
+  color: color(hueso);
+
+  @include desde(tablet) {
+    grid-template-columns: 1fr 1.6fr;
+    align-items: center;
+    padding: espacio(4);
+  }
+
+  &__foto {
+    display: block;
+    width: 100%;
+    height: auto;
+    background-color: color(amarillo-claro);
+  }
+
+  h3 {
+    @include titulo(clamp(2.2rem, 5vw, 3.4rem));
+  }
+
+  &__puesto {
+    margin: espacio(1) 0 espacio(2);
+    font-weight: 700;
+    color: color(amarillo);
+  }
+
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(1.5);
+    margin-top: espacio(4);
+  }
+
+  &__nota {
+    margin-top: espacio(2);
+    font-size: 0.9rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+  display: grid;
+  gap: espacio(1);
+  padding: espacio(4) max(5%, calc(50% - $ancho / 2)) espacio(5);
+  font-size: 0.9rem;
+  color: color(gris);
+}

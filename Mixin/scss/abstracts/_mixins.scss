@@ -1,0 +1,220 @@
+@use "sass:list";
+@use "sass:map";
+@use "variables" as *;
+@use "funciones" as *;
+
+/* --------------------------------------------------------------------------
+   ¿QUÉ ES UN MIXIN?
+   Un bloque de estilos con nombre. Se crea con @mixin y se usa con @include.
+   A diferencia de una función, no devuelve un valor: escribe propiedades.
+   A diferencia de @extend, puede recibir parámetros y cambiar en cada uso.
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   MIXIN foco: SIN PARÁMETROS
+   Contorno visible al navegar con el teclado. Siempre escribe lo mismo.
+   Uso: @include foco;
+   -------------------------------------------------------------------------- */
+@mixin foco {
+  &:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN titulo(): UN PARÁMETRO OBLIGATORIO
+   Parámetro: $tamano. Si no se escribe, Sass marca error.
+   Uso: @include titulo(2rem);
+   -------------------------------------------------------------------------- */
+@mixin titulo($tamano) {
+  font-family: $fuente-titulos;
+  font-size: $tamano;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN boton(): VALORES POR DEFECTO
+   Parámetros: $fondo, $texto y $radio. Si no se escriben, es negro con
+   letra amarilla y redondeado por completo.
+   Uso: @include boton;  o  @include boton(amarillo, negro);
+   -------------------------------------------------------------------------- */
+@mixin boton($fondo: negro, $texto: amarillo, $radio: 999px) {
+  @include foco;
+  @include transicion(transform);
+
+  display: inline-block;
+  padding: espacio(2) espacio(3.5);
+  border: 2px solid color($fondo);
+  border-radius: $radio;
+  font-weight: 700;
+  color: color($texto);
+  text-decoration: none;
+  background-color: color($fondo);
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN tarjeta(): PARÁMETRO OPCIONAL CON NULL
+   Parámetros: $fondo y $borde. Con null, la propiedad border no llega a
+   main.css.
+   Uso: @include tarjeta(grafito);
+   -------------------------------------------------------------------------- */
+@mixin tarjeta($fondo, $borde: null) {
+  padding: espacio(3);
+  border: $borde;
+  background-color: color($fondo);
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN desde(): RECIBE ESTILOS CON @content
+   Parámetro: $pantalla (tablet o escritorio). Lo que se escribe entre llaves
+   al llamarlo se coloca donde dice @content.
+   Uso: @include desde(tablet) { font-size: 2rem; }
+   -------------------------------------------------------------------------- */
+@mixin desde($pantalla) {
+  @media (min-width: map.get($pantallas, $pantalla)) {
+    @content;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN rejilla(): PARÁMETROS CON NOMBRE
+   Parámetros: columnas en tablet, en escritorio y el hueco. En celular
+   siempre es una columna. Al llamarlo se puede escribir solo el que cambia.
+   Uso: @include rejilla($escritorio: 4);
+   -------------------------------------------------------------------------- */
+@mixin rejilla($tablet: 2, $escritorio: 3, $hueco: espacio(2)) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: $hueco;
+
+  @include desde(tablet) {
+    grid-template-columns: repeat($tablet, minmax(0, 1fr));
+  }
+
+  @include desde(escritorio) {
+    grid-template-columns: repeat($escritorio, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN transicion(): CANTIDAD LIBRE DE PARÁMETROS
+   Los tres puntos juntan todo lo recibido en la lista $propiedades.
+   Se apaga si la persona pidió menos movimiento en su equipo.
+   Uso: @include transicion(transform, opacity);
+   -------------------------------------------------------------------------- */
+@mixin transicion($propiedades...) {
+  $lista: ();
+
+  // Arma: transform 0.3s ease, opacity 0.3s ease
+  @each $propiedad in $propiedades {
+    $lista: list.append($lista, $propiedad 0.3s ease, comma);
+  }
+
+  transition: $lista;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN pestanas(): RECIBE UNA LISTA
+   Parámetros: $bloque, la clase de la sección, y $nombres, la lista de
+   opciones. Convierte botones de radio en pestañas redondeadas, sin
+   JavaScript: pinta la opción elegida y muestra solo su panel.
+   Uso: @include pestanas("capitulos", (uno, dos, tres));
+   -------------------------------------------------------------------------- */
+@mixin pestanas($bloque, $nombres) {
+  // Los radios no se ven, pero siguen funcionando con el teclado
+  > input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  .#{$bloque}__opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(1);
+    margin-bottom: espacio(4);
+  }
+
+  label {
+    @include transicion(background-color);
+
+    padding: espacio(1.25) espacio(2.5);
+    border: 2px solid color(negro);
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:hover {
+      background-color: color(amarillo-claro);
+    }
+  }
+
+  .#{$bloque}__panel {
+    display: none;
+  }
+
+  // Una vuelta por cada opción de la lista
+  @each $nombre in $nombres {
+    #ver-#{$nombre}:checked {
+      ~ .#{$bloque}__opciones label[for="ver-#{$nombre}"] {
+        background-color: color(amarillo);
+      }
+
+      ~ .#{$bloque}__panel--#{$nombre} {
+        display: block;
+      }
+    }
+
+    #ver-#{$nombre}:focus-visible ~ .#{$bloque}__opciones label[for="ver-#{$nombre}"] {
+      outline: 3px solid color(negro);
+      outline-offset: 3px;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN seccion(): UN MIXIN QUE USA OTRO
+   Parámetros: $fondo y $texto. El fondo va de lado a lado y el contenido
+   queda al centro.
+   Uso: @include seccion(negro, hueso);
+   -------------------------------------------------------------------------- */
+@mixin seccion($fondo: hueso, $texto: negro) {
+  padding: espacio(8) max(5%, calc(50% - $ancho / 2));
+  color: color($texto);
+  background-color: color($fondo);
+
+  @include desde(escritorio) {
+    padding-block: espacio(12);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MIXIN franjas(): EL DETALLE DE LA PORTADA
+   Parámetros: $color, el de la franja, y $fondo, el del espacio que la
+   separa. Dibuja una franja delgada arriba y otra abajo del elemento.
+   -------------------------------------------------------------------------- */
+@mixin franjas($color: amarillo, $fondo: hueso) {
+  $separacion: espacio(1);
+  $grosor: espacio(4);
+
+  margin-block: $separacion + $grosor;
+  background-color: color($color);
+
+  // La primera sombra tapa a la segunda y forma el espacio
+  box-shadow:
+    0 (-$separacion) 0 color($fondo),
+    0 $separacion 0 color($fondo),
+    0 (-$separacion - $grosor) 0 color($color),
+    0 ($separacion + $grosor) 0 color($color);
+}

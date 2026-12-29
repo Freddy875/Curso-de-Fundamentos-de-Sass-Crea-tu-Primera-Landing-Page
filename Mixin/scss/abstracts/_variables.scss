@@ -1,0 +1,27 @@
+/* --------------------------------------------------------------------------
+   VARIABLES GLOBALES
+   Los tres primeros colores salen de la portada. Se piden con
+   color(amarillo).
+   -------------------------------------------------------------------------- */
+$colores: (
+  amarillo: #f9c754,
+  hueso: #f5f5f5,
+  negro: #0f0f0f,
+  amarillo-claro: #fdebb8,   // fondos suaves
+  grafito: #2b2b2b,          // tarjetas sobre negro
+  gris: #5f5f5f              // texto secundario sobre claro
+);
+
+// Tipografía: títulos altos y angostos, texto redondo
+$fuente-titulos: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+$fuente-texto: "Montserrat", Arial, sans-serif;
+
+// Medidas
+$ancho: 1120px;
+$espacio: 8px;
+
+// Tamaños de pantalla
+$pantallas: (
+  tablet: 640px,
+  escritorio: 980px
+);

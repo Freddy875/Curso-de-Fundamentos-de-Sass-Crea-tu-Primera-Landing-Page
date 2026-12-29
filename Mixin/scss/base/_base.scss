@@ -1,0 +1,50 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   REINICIO Y ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: $fuente-texto;
+  line-height: 1.6;
+  color: color(negro);
+  background-color: color(hueso);
+}
+
+h2 {
+  @include titulo(clamp(2.4rem, 7vw, 4rem));
+
+  max-width: 18ch;
+}
+
+h3 {
+  @include titulo(1.7rem);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  @include foco;
+
+  color: inherit;
+}
+
+.entrada {
+  max-width: 62ch;
+  margin: espacio(2) 0 espacio(5);
+  font-size: 1.1rem;
+}

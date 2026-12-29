@@ -1,0 +1,9 @@
+/* --------------------------------------------------------------------------
+   ÍNDICE DE ABSTRACTS
+   @forward reenvía lo que hay en otros archivos: con un solo
+   @use "abstracts" se obtienen variables, datos, funciones y mixins.
+   -------------------------------------------------------------------------- */
+@forward "variables";
+@forward "datos";
+@forward "funciones";
+@forward "mixins";

@@ -1,0 +1,48 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   CUATRO RESPUESTAS A UN OBSTÁCULO
+   Va dentro del capítulo "Actuar de forma masiva".
+   Cada escalón es más alto que el anterior. Solo el último va en amarillo.
+   -------------------------------------------------------------------------- */
+.escalera {
+  @include rejilla($tablet: 4, $escritorio: 4);
+
+  align-items: end;
+  margin-block: espacio(3) espacio(4);
+}
+
+.escalon {
+  @include tarjeta(grafito);
+
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: espacio(2);
+  color: color(hueso);
+
+  // Mixin dentro de un ciclo: el alto crece en cada vuelta
+  @for $numero from 1 through 4 {
+    &:nth-child(#{$numero}) {
+      @include desde(tablet) {
+        min-height: 90px + 45px * $numero;
+      }
+    }
+  }
+
+  &__numero {
+    @include titulo(3rem);
+
+    color: color(amarillo);
+  }
+
+  &:last-child {
+    @include tarjeta(amarillo);
+
+    color: color(negro);
+
+    .escalon__numero {
+      color: color(negro);
+    }
+  }
+}

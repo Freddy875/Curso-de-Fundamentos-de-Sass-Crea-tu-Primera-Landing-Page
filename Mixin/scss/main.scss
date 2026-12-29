@@ -1,0 +1,30 @@
+/* ==========================================================================
+   PRÁCTICA: LA REGLA DE ORO DE LOS NEGOCIOS, MIXINS EN SASS
+   Objetivo: resumir el libro de Grant Cardone, capítulo por capítulo, y repetir
+   el estilo de la página con mixins, sin copiar código.
+   Este es el archivo de entrada: solo une los archivos parciales.
+   ========================================================================== */
+
+// QUÉ ENSEÑA CADA MIXIN (todos están en abstracts/_mixins)
+//   foco ............ sin parámetros
+//   titulo() ........ un parámetro obligatorio
+//   boton() ......... parámetros con valor por defecto
+//   tarjeta() ....... parámetro opcional con null
+//   rejilla() ....... parámetros con nombre al llamarlo
+//   transicion() .... cantidad libre de parámetros, con ...
+//   desde() ......... recibe un bloque de estilos con @content
+//   pestanas() ...... recibe una lista y la recorre con @each
+//   seccion() ....... un mixin que usa otro mixin
+//   franjas() ....... el detalle visual de toda la página
+
+/* --------------------------------------------------------------------------
+   UNIÓN DE PARCIALES
+   @use carga cada archivo una sola vez. Debe ir antes que cualquier regla.
+   -------------------------------------------------------------------------- */
+@use "base/base";
+@use "secciones/portada";
+@use "secciones/multiplica";
+@use "secciones/obstaculo";
+@use "secciones/capitulos";
+@use "secciones/mapa";
+@use "secciones/contacto";
