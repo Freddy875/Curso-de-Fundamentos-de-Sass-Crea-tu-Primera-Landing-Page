@@ -1,0 +1,115 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   REINICIO Y ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: $fuente-texto;
+  line-height: 1.65;
+  color: contraste(negro);
+  background-color: color(negro);
+}
+
+h1,
+h2,
+h3 {
+  font-family: $fuente-titulos;
+  font-weight: 400;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: fluido(36px, 60px);
+}
+
+h3 {
+  font-size: fluido(30px, 44px);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid color(blanco);
+  outline-offset: 3px;
+}
+
+.entrada {
+  max-width: 60ch;
+  margin: espacio(2) 0 espacio(5);
+  color: color(humo);
+}
+
+/* --------------------------------------------------------------------------
+   SECCIONES
+   El fondo va de lado a lado y el contenido queda al centro.
+   -------------------------------------------------------------------------- */
+.seccion {
+  padding: espacio(8) max(5%, calc(50% - #{$ancho * 0.5}));
+
+  @media (min-width: $escritorio) {
+    padding-block: espacio(12);
+  }
+
+  &--hierro {
+    color: contraste(hierro);
+    background-color: color(hierro);
+
+    .entrada {
+      color: color(blanco, 0.8);
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   BOTONES
+   contraste() elige el color de la letra según el fondo.
+   -------------------------------------------------------------------------- */
+.boton {
+  display: inline-block;
+  padding: espacio(1.5) espacio(3.5);
+  border: 2px solid color(amarillo);
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: contraste(amarillo);
+  background-color: color(amarillo);
+  transition: background-color 0.2s;
+
+  &:hover {
+    background-color: color(amarillo, 0.85);
+  }
+
+  &--negro {
+    border-color: color(negro);
+    color: contraste(negro);
+    background-color: color(negro);
+
+    &:hover {
+      background-color: color(negro, 0.85);
+    }
+
+    &:focus-visible {
+      outline-color: color(negro);
+    }
+  }
+}

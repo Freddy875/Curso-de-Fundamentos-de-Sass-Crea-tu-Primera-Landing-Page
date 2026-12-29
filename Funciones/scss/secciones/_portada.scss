@@ -1,0 +1,112 @@
+@use "sass:map";
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   PORTADA
+   -------------------------------------------------------------------------- */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: espacio(1.5) espacio(3);
+  padding: espacio(2.5) max(5%, calc(50% - #{$ancho * 0.5}));
+  font-weight: 500;
+}
+
+.portada {
+  padding-top: espacio(6);
+
+  h1 {
+    font-size: fluido(58px, 168px);
+    line-height: 1.05;
+    color: color(amarillo);
+  }
+
+  &__texto {
+    display: grid;
+    gap: espacio(4);
+    margin: espacio(3) 0 espacio(8);
+
+    p {
+      max-width: 46ch;
+      font-size: escala(1);
+    }
+
+    .boton {
+      justify-self: start;
+    }
+
+    @media (min-width: $tablet) {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   DISTANCIAS DE UN IRONMAN
+   suma() da el total y porcentaje() el ancho de cada tramo, así que la barra
+   respeta la proporción real entre nadar, pedalear y correr.
+   -------------------------------------------------------------------------- */
+$total: suma(map.values($distancias)...);
+
+.distancias {
+  &__barra {
+    display: flex;
+    height: espacio(7);
+    margin-bottom: espacio(3);
+  }
+
+  &__tramo {
+    border-right: 3px solid color(negro);
+
+    &:last-child {
+      border-right: 0;
+    }
+  }
+
+  @each $deporte, $km in $distancias {
+    &__tramo--#{$deporte} {
+      width: porcentaje($km, $total);
+    }
+  }
+
+  // El mismo color en el tramo y en su letrero
+  &__tramo--natacion,
+  &__dato--natacion::before {
+    background-color: color(blanco);
+  }
+
+  &__tramo--ciclismo,
+  &__dato--ciclismo::before {
+    background-color: color(acero);
+  }
+
+  &__tramo--carrera,
+  &__dato--carrera::before {
+    background-color: color(amarillo);
+  }
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(2) espacio(6);
+  }
+
+  li::before {
+    content: "";
+    display: block;
+    width: espacio(3);
+    height: espacio(0.75);
+    margin-bottom: espacio(1);
+  }
+
+  strong {
+    display: block;
+    font-family: $fuente-titulos;
+    font-size: escala(4);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+}

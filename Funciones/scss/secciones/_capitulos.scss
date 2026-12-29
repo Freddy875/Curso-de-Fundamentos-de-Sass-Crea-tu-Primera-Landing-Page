@@ -1,0 +1,141 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   CAPÍTULOS DEL LIBRO
+   Un botón redondeado por capítulo. Al elegirlo aparecen mis apuntes. En
+   escritorio los botones quedan fijos a la izquierda, como un índice.
+   -------------------------------------------------------------------------- */
+$capitulos: (
+  "vida", "algo", "ironman", "cima", "mision", "escribir",
+  "hospital", "llegada", "vuelta", "cierre", "plan"
+);
+
+.capitulos {
+  // Los radios no se ven, pero siguen funcionando con el teclado. El margen
+  // hace que la pantalla regrese al inicio del capítulo al cambiar.
+  > input {
+    position: absolute;
+    opacity: 0;
+    scroll-margin-bottom: 70vh;
+  }
+
+  &__opciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(1);
+    margin-bottom: espacio(5);
+  }
+
+  label {
+    padding: espacio(1.25) espacio(2.5);
+    border: 2px solid color(blanco, 0.45);
+    border-radius: 999px;
+    font-weight: 500;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color 0.2s;
+
+    &:hover {
+      background-color: color(blanco, 0.12);
+    }
+  }
+
+  &__panel {
+    display: none;
+
+    h3 {
+      color: color(amarillo);
+    }
+
+    p,
+    blockquote {
+      max-width: 66ch;
+      margin-top: espacio(2.5);
+    }
+
+    // El primer párrafo entra con letra más grande
+    h3 + p {
+      font-size: escala(1);
+    }
+
+    blockquote {
+      max-width: none;
+      padding: espacio(3);
+      font-weight: 500;
+      color: contraste(amarillo);
+      background-color: color(amarillo);
+    }
+  }
+
+  // Una vuelta por cada capítulo de la lista
+  @each $capitulo in $capitulos {
+    #{elegido($capitulo, ".capitulos__panel--#{$capitulo}")} {
+      display: block;
+    }
+
+    #{elegido($capitulo, ".capitulos__opciones label[for='ver-#{$capitulo}']")} {
+      border-color: color(amarillo);
+      color: contraste(amarillo);
+      background-color: color(amarillo);
+    }
+
+    #ver-#{$capitulo}:focus-visible ~ .capitulos__opciones label[for="ver-#{$capitulo}"] {
+      outline: 3px solid color(blanco);
+      outline-offset: 3px;
+    }
+  }
+
+  @media (min-width: $escritorio) {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    column-gap: espacio(9);
+
+    > h2,
+    > .entrada {
+      grid-column: 1 / -1;
+    }
+
+    &__opciones {
+      position: sticky;
+      top: espacio(3);
+      flex-direction: column;
+      align-self: start;
+    }
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PLAN DE ACCIÓN
+   El número lo pone un contador de CSS. Con temple(), cada consejo está más
+   caliente que el anterior: del gris al amarillo.
+   -------------------------------------------------------------------------- */
+$consejos: 7;
+
+.plan {
+  margin-top: espacio(3);
+  counter-reset: consejo;
+
+  li {
+    display: grid;
+    grid-template-columns: espacio(8) 1fr;
+    align-items: center;
+    padding: espacio(2) 0;
+    border-bottom: 1px solid color(blanco, 0.2);
+    font-size: escala(1);
+    line-height: 1.4;
+    counter-increment: consejo;
+
+    &::before {
+      content: counter(consejo);
+      font-family: $fuente-titulos;
+      font-size: escala(5);
+      line-height: 1.2;
+    }
+  }
+
+  @for $numero from 1 through $consejos {
+    li:nth-child(#{$numero})::before {
+      color: temple(porcentaje($numero, $consejos));
+    }
+  }
+}

@@ -1,0 +1,813 @@
+@charset "UTF-8";
+/* ==========================================================================
+   PRÁCTICA: RUTINA DE HIERRO, FUNCIONES EN SASS
+   Objetivo: mostrar mis apuntes del libro de David Grinberg en una página
+   web y dejar que las funciones calculen colores, tamaños y posiciones.
+   Este es el archivo de entrada: solo une los archivos parciales.
+   ========================================================================== */
+/* --------------------------------------------------------------------------
+   UNIÓN DE PARCIALES
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   PUERTA DE ENTRADA
+   Con un solo @use "../abstracts" se obtienen variables, datos y funciones.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   VARIABLES GLOBALES
+   Los colores salen de las dos portadas del libro. Se piden con
+   color(amarillo).
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   DATOS DE LA HISTORIA
+   Todo viene de mis apuntes, menos las coordenadas de los lugares.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   ¿QUÉ ES UNA FUNCIÓN?
+   Recibe datos, hace una operación y devuelve un valor con @return. Se crea
+   con @function y se usa como cualquier función de CSS, sin @include.
+   A diferencia de un mixin, no escribe propiedades: solo entrega el valor.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN potencia(): UN CICLO @for
+   Parámetros: $base y $exponente. Es el ejemplo del curso: multiplica la
+   base por sí misma tantas veces como diga el exponente.
+   Uso: potencia(4, 3) devuelve 64
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN escala(): UNA FUNCIÓN QUE USA OTRA
+   Parámetro: $nivel. Cada nivel es 1.25 veces más grande que el anterior.
+   Uso: font-size: escala(3) devuelve 1.953125rem
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN espacio(): MULTIPLICAR CON UNIDADES
+   Parámetro: $veces, cuántas veces se repite la medida base de 8px.
+   Uso: padding: espacio(3) devuelve 24px
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN fluido(): UN TAMAÑO QUE CAMBIA CON LA PANTALLA
+   Parámetros: $minimo y $maximo, en px. Calcula qué parte de la pantalla
+   ocupa el tamaño máximo cuando esta mide lo mismo que $ancho.
+   Uso: font-size: fluido(40px, 80px)
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN color(): OPACIDAD Y AVISO DE ERROR
+   Parámetros: $nombre, un color de la paleta, y $opacidad, que por defecto
+   es 1. Si el nombre no existe, @error detiene la compilación y lo dice.
+   Uso: color(amarillo)  o  color(blanco, 0.2)
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN contraste(): FUNCIONES RGB Y UNA DECISIÓN
+   Parámetro: $fondo, un nombre de la paleta. Mide qué tan claro es y
+   devuelve la letra que se lee mejor. El ojo nota más el verde que el rojo
+   o el azul, por eso cada uno pesa distinto.
+   Uso: color: contraste(amarillo) devuelve el negro
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN temple(): MEZCLAR DOS COLORES
+   Parámetro: $calor, de 0% a 100%. Como el hierro en la fragua: en 0% es
+   gris y en 100% es amarillo.
+   Uso: background-color: temple(60%)
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN suma(): CANTIDAD LIBRE DE PARÁMETROS
+   Los tres puntos juntan todo lo recibido en la lista $numeros.
+   Uso: suma(3.8, 180, 42) devuelve 225.8
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN porcentaje(): DIVISIÓN
+   Parámetros: $parte y $total.
+   Uso: width: porcentaje(42, 225.8) devuelve 18.6%
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN dia-del-anio(): RECORRER UNA LISTA
+   Parámetro: $fecha, una lista con mes y día. Suma los días de los meses
+   que ya pasaron y después el día.
+   Uso: dia-del-anio((6, 13)) devuelve 164
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN avance(): RESTAR FECHAS
+   Parámetro: $fecha. Devuelve en qué porcentaje de la línea de tiempo cae,
+   entre $inicio y $fin.
+   Uso: left: avance((6, 13))
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIONES pos-x() Y pos-y(): DEL PLANETA A LA PÁGINA
+   Parámetro: la longitud o la latitud de un lugar. Devuelven qué tan lejos
+   queda del borde izquierdo y del borde de arriba del mapa.
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   FUNCIÓN elegido(): FUNCIONES DE TEXTO
+   Parámetros: $nombre, el capítulo, y $parte, lo que se quiere cambiar. Arma
+   el selector que se activa cuando ese capítulo está elegido.
+   Uso: elegido("plan", ".capitulos__panel--plan"), dentro de una interpolación
+   -------------------------------------------------------------------------- */
+/* --------------------------------------------------------------------------
+   REINICIO Y ESTILOS GENERALES
+   -------------------------------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  font-family: "Poppins", Arial, sans-serif;
+  line-height: 1.65;
+  color: white;
+  background-color: #191919;
+}
+
+h1,
+h2,
+h3 {
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+  font-weight: 400;
+  line-height: 1.12;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-size: clamp(36px, 5.2631578947vw, 60px);
+}
+
+h3 {
+  font-size: clamp(30px, 3.8596491228vw, 44px);
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+
+.entrada {
+  max-width: 60ch;
+  margin: 16px 0 40px;
+  color: #b0afae;
+}
+
+/* --------------------------------------------------------------------------
+   SECCIONES
+   El fondo va de lado a lado y el contenido queda al centro.
+   -------------------------------------------------------------------------- */
+.seccion {
+  padding: 64px max(5%, 50% - 570px);
+}
+@media (min-width: 1000px) {
+  .seccion {
+    padding-block: 96px;
+  }
+}
+.seccion--hierro {
+  color: white;
+  background-color: #3e3c3d;
+}
+.seccion--hierro .entrada {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* --------------------------------------------------------------------------
+   BOTONES
+   contraste() elige el color de la letra según el fondo.
+   -------------------------------------------------------------------------- */
+.boton {
+  display: inline-block;
+  padding: 12px 28px;
+  border: 2px solid #f5cd51;
+  border-radius: 999px;
+  font-weight: 600;
+  text-decoration: none;
+  color: #191919;
+  background-color: #f5cd51;
+  transition: background-color 0.2s;
+}
+.boton:hover {
+  background-color: rgba(245, 205, 81, 0.85);
+}
+.boton--negro {
+  border-color: #191919;
+  color: white;
+  background-color: #191919;
+}
+.boton--negro:hover {
+  background-color: rgba(25, 25, 25, 0.85);
+}
+.boton--negro:focus-visible {
+  outline-color: #191919;
+}
+
+/* --------------------------------------------------------------------------
+   PORTADA
+   -------------------------------------------------------------------------- */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 20px max(5%, 50% - 570px);
+  font-weight: 500;
+}
+
+.portada {
+  padding-top: 48px;
+}
+.portada h1 {
+  font-size: clamp(58px, 14.7368421053vw, 168px);
+  line-height: 1.05;
+  color: #f5cd51;
+}
+.portada__texto {
+  display: grid;
+  gap: 32px;
+  margin: 24px 0 64px;
+}
+.portada__texto p {
+  max-width: 46ch;
+  font-size: 1.25rem;
+}
+.portada__texto .boton {
+  justify-self: start;
+}
+@media (min-width: 680px) {
+  .portada__texto {
+    grid-template-columns: 1fr auto;
+    align-items: end;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   DISTANCIAS DE UN IRONMAN
+   suma() da el total y porcentaje() el ancho de cada tramo, así que la barra
+   respeta la proporción real entre nadar, pedalear y correr.
+   -------------------------------------------------------------------------- */
+.distancias__barra {
+  display: flex;
+  height: 56px;
+  margin-bottom: 24px;
+}
+.distancias__tramo {
+  border-right: 3px solid #191919;
+}
+.distancias__tramo:last-child {
+  border-right: 0;
+}
+.distancias__tramo--natacion {
+  width: 1.6829052259%;
+}
+.distancias__tramo--ciclismo {
+  width: 79.7165633304%;
+}
+.distancias__tramo--carrera {
+  width: 18.6005314438%;
+}
+.distancias__tramo--natacion, .distancias__dato--natacion::before {
+  background-color: white;
+}
+.distancias__tramo--ciclismo, .distancias__dato--ciclismo::before {
+  background-color: #787878;
+}
+.distancias__tramo--carrera, .distancias__dato--carrera::before {
+  background-color: #f5cd51;
+}
+.distancias ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 48px;
+}
+.distancias li::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 6px;
+  margin-bottom: 8px;
+}
+.distancias strong {
+  display: block;
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+  font-size: 2.44140625rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+/* --------------------------------------------------------------------------
+   CAPÍTULOS DEL LIBRO
+   Un botón redondeado por capítulo. Al elegirlo aparecen mis apuntes. En
+   escritorio los botones quedan fijos a la izquierda, como un índice.
+   -------------------------------------------------------------------------- */
+.capitulos > input {
+  position: absolute;
+  opacity: 0;
+  scroll-margin-bottom: 70vh;
+}
+.capitulos__opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 40px;
+}
+.capitulos label {
+  padding: 10px 20px;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-radius: 999px;
+  font-weight: 500;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.capitulos label:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+.capitulos__panel {
+  display: none;
+}
+.capitulos__panel h3 {
+  color: #f5cd51;
+}
+.capitulos__panel p,
+.capitulos__panel blockquote {
+  max-width: 66ch;
+  margin-top: 20px;
+}
+.capitulos__panel h3 + p {
+  font-size: 1.25rem;
+}
+.capitulos__panel blockquote {
+  max-width: none;
+  padding: 24px;
+  font-weight: 500;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-vida:checked ~ .capitulos__panel--vida {
+  display: block;
+}
+.capitulos #ver-vida:checked ~ .capitulos__opciones label[for=ver-vida] {
+  border-color: #f5cd51;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-vida:focus-visible ~ .capitulos__opciones label[for=ver-vida] {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.capitulos #ver-algo:checked ~ .capitulos__panel--algo {
+  display: block;
+}
+.capitulos #ver-algo:checked ~ .capitulos__opciones label[for=ver-algo] {
+  border-color: #f5cd51;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-algo:focus-visible ~ .capitulos__opciones label[for=ver-algo] {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.capitulos #ver-ironman:checked ~ .capitulos__panel--ironman {
+  display: block;
+}
+.capitulos #ver-ironman:checked ~ .capitulos__opciones label[for=ver-ironman] {
+  border-color: #f5cd51;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-ironman:focus-visible ~ .capitulos__opciones label[for=ver-ironman] {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.capitulos #ver-cima:checked ~ .capitulos__panel--cima {
+  display: block;
+}
+.capitulos #ver-cima:checked ~ .capitulos__opciones label[for=ver-cima] {
+  border-color: #f5cd51;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-cima:focus-visible ~ .capitulos__opciones label[for=ver-cima] {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.capitulos #ver-mision:checked ~ .capitulos__panel--mision {
+  display: block;
+}
+.capitulos #ver-mision:checked ~ .capitulos__opciones label[for=ver-mision] {
+  border-color: #f5cd51;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-mision:focus-visible ~ .capitulos__opciones label[for=ver-mision] {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.capitulos #ver-escribir:checked ~ .capitulos__panel--escribir {
+  display: block;
+}
+.capitulos #ver-escribir:checked ~ .capitulos__opciones label[for=ver-escribir] {
+  border-color: #f5cd51;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-escribir:focus-visible ~ .capitulos__opciones label[for=ver-escribir] {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.capitulos #ver-hospital:checked ~ .capitulos__panel--hospital {
+  display: block;
+}
+.capitulos #ver-hospital:checked ~ .capitulos__opciones label[for=ver-hospital] {
+  border-color: #f5cd51;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-hospital:focus-visible ~ .capitulos__opciones label[for=ver-hospital] {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.capitulos #ver-llegada:checked ~ .capitulos__panel--llegada {
+  display: block;
+}
+.capitulos #ver-llegada:checked ~ .capitulos__opciones label[for=ver-llegada] {
+  border-color: #f5cd51;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-llegada:focus-visible ~ .capitulos__opciones label[for=ver-llegada] {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.capitulos #ver-vuelta:checked ~ .capitulos__panel--vuelta {
+  display: block;
+}
+.capitulos #ver-vuelta:checked ~ .capitulos__opciones label[for=ver-vuelta] {
+  border-color: #f5cd51;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-vuelta:focus-visible ~ .capitulos__opciones label[for=ver-vuelta] {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.capitulos #ver-cierre:checked ~ .capitulos__panel--cierre {
+  display: block;
+}
+.capitulos #ver-cierre:checked ~ .capitulos__opciones label[for=ver-cierre] {
+  border-color: #f5cd51;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-cierre:focus-visible ~ .capitulos__opciones label[for=ver-cierre] {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+.capitulos #ver-plan:checked ~ .capitulos__panel--plan {
+  display: block;
+}
+.capitulos #ver-plan:checked ~ .capitulos__opciones label[for=ver-plan] {
+  border-color: #f5cd51;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.capitulos #ver-plan:focus-visible ~ .capitulos__opciones label[for=ver-plan] {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+@media (min-width: 1000px) {
+  .capitulos {
+    display: grid;
+    grid-template-columns: 270px minmax(0, 1fr);
+    column-gap: 72px;
+  }
+  .capitulos > h2,
+  .capitulos > .entrada {
+    grid-column: 1 / -1;
+  }
+  .capitulos__opciones {
+    position: sticky;
+    top: 24px;
+    flex-direction: column;
+    align-self: start;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PLAN DE ACCIÓN
+   El número lo pone un contador de CSS. Con temple(), cada consejo está más
+   caliente que el anterior: del gris al amarillo.
+   -------------------------------------------------------------------------- */
+.plan {
+  margin-top: 24px;
+  counter-reset: consejo;
+}
+.plan li {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  padding: 16px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  counter-increment: consejo;
+}
+.plan li::before {
+  content: counter(consejo);
+  font-family: "Anton", "Arial Narrow", Impact, sans-serif;
+  font-size: 3.0517578125rem;
+  line-height: 1.2;
+}
+.plan li:nth-child(1)::before {
+  color: rgb(72.8851540616%, 70.3081232493%, 63.025210084%);
+}
+.plan li:nth-child(2)::before {
+  color: rgb(76.7507002801%, 71.9887955182%, 57.8151260504%);
+}
+.plan li:nth-child(3)::before {
+  color: rgb(80.6162464986%, 73.6694677871%, 52.6050420168%);
+}
+.plan li:nth-child(4)::before {
+  color: rgb(84.4817927171%, 75.350140056%, 47.3949579832%);
+}
+.plan li:nth-child(5)::before {
+  color: rgb(88.3473389356%, 77.0308123249%, 42.1848739496%);
+}
+.plan li:nth-child(6)::before {
+  color: rgb(92.2128851541%, 78.7114845938%, 36.974789916%);
+}
+.plan li:nth-child(7)::before {
+  color: #f5cd51;
+}
+
+/* --------------------------------------------------------------------------
+   LÍNEA DE TIEMPO
+   avance() convierte cada fecha en una posición. Los meses se dibujan con la
+   misma función, por eso siempre coinciden.
+   -------------------------------------------------------------------------- */
+.tiempo__meses {
+  position: relative;
+  height: 32px;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+.tiempo__meses span {
+  position: absolute;
+  padding-left: 6px;
+}
+@media (min-width: 680px) {
+  .tiempo__meses {
+    margin-left: 280px;
+  }
+}
+.tiempo__mes--6 {
+  left: 6.7039106145%;
+}
+.tiempo__mes--7 {
+  left: 23.4636871508%;
+}
+.tiempo__mes--8 {
+  left: 40.782122905%;
+}
+.tiempo__mes--9 {
+  left: 58.1005586592%;
+}
+.tiempo__mes--10 {
+  left: 74.8603351955%;
+}
+.tiempo__mes--11 {
+  left: 92.1787709497%;
+}
+
+.etapa {
+  padding: 12px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+@media (min-width: 680px) {
+  .etapa {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    align-items: center;
+    padding: 0;
+  }
+}
+.etapa strong {
+  display: block;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.etapa__nombre {
+  font-size: 0.95rem;
+}
+@media (min-width: 680px) {
+  .etapa__nombre {
+    padding: 10px 16px 10px 0;
+  }
+}
+.etapa__linea {
+  position: relative;
+  height: 40px;
+  background-image: linear-gradient(90deg, transparent 6.7039106145%, rgba(255, 255, 255, 0.2) 6.7039106145% calc(6.7039106145% + 1px), transparent calc(6.7039106145% + 1px)), linear-gradient(90deg, transparent 23.4636871508%, rgba(255, 255, 255, 0.2) 23.4636871508% calc(23.4636871508% + 1px), transparent calc(23.4636871508% + 1px)), linear-gradient(90deg, transparent 40.782122905%, rgba(255, 255, 255, 0.2) 40.782122905% calc(40.782122905% + 1px), transparent calc(40.782122905% + 1px)), linear-gradient(90deg, transparent 58.1005586592%, rgba(255, 255, 255, 0.2) 58.1005586592% calc(58.1005586592% + 1px), transparent calc(58.1005586592% + 1px)), linear-gradient(90deg, transparent 74.8603351955%, rgba(255, 255, 255, 0.2) 74.8603351955% calc(74.8603351955% + 1px), transparent calc(74.8603351955% + 1px)), linear-gradient(90deg, transparent 92.1787709497%, rgba(255, 255, 255, 0.2) 92.1787709497% calc(92.1787709497% + 1px), transparent calc(92.1787709497% + 1px));
+}
+@media (min-width: 680px) {
+  .etapa__linea {
+    height: 100%;
+  }
+}
+.etapa__marca {
+  position: absolute;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  transform: translate(-50%, -50%);
+}
+.etapa--ironman .etapa__marca {
+  left: 3.9106145251%;
+  background-color: rgb(70.0777741264%, 69.0875232775%, 66.8090699967%);
+}
+.etapa--diagnostico .etapa__marca {
+  left: 13.4078212291%;
+  background-color: rgb(72.6476065286%, 70.2048417132%, 63.3453828459%);
+}
+.etapa--ciclo-1 .etapa__marca {
+  left: 17.3184357542%;
+  background-color: rgb(73.7057728119%, 70.6649140103%, 61.9191587249%);
+}
+.etapa--ciclo-2 .etapa__marca {
+  left: 29.0502793296%;
+  background-color: rgb(76.8802716617%, 72.0451309015%, 57.6404863621%);
+}
+.etapa--ciclo-3 .etapa__marca {
+  left: 40.782122905%;
+  background-color: rgb(80.0547705116%, 73.4253477927%, 53.3618139993%);
+}
+.etapa--ciclo-4 .etapa__marca {
+  left: 52.5139664804%;
+  background-color: rgb(83.2292693614%, 74.805564684%, 49.0831416365%);
+}
+.etapa--ciclo-5 .etapa__marca {
+  left: 64.2458100559%;
+  background-color: rgb(86.4037682112%, 76.1857815752%, 44.8044692737%);
+}
+.etapa--celulas .etapa__marca {
+  left: 81.5642458101%;
+  background-color: rgb(91.08993318%, 78.2232446051%, 38.488333881%);
+}
+.etapa--trasplante .etapa__marca {
+  left: 86.5921787709%;
+  background-color: rgb(92.450432687%, 78.8147661299%, 36.6546171541%);
+  width: 10.0558659218%;
+  background-color: #f5cd51;
+  transform: translateY(-50%);
+}
+
+/* --------------------------------------------------------------------------
+   MAPA DE LOS LUGARES
+   Cada número se coloca con pos-x() y pos-y() a partir de sus coordenadas.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1000px) {
+  .lugares {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+}
+.lugares__mapa {
+  position: relative;
+  margin-bottom: 40px;
+}
+.lugares__mapa svg {
+  display: block;
+  width: 100%;
+  fill: #434343;
+  stroke: #191919;
+  stroke-width: 1;
+}
+.lugares__numero {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  font-weight: 600;
+  line-height: 1;
+  color: #191919;
+  background-color: #f5cd51;
+}
+.lugares__mapa .lugares__numero {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px #191919;
+}
+@media (max-width: 680px) {
+  .lugares__mapa .lugares__numero {
+    width: 24px;
+    height: 24px;
+    font-size: 0.875rem;
+  }
+}
+.lugares__numero--florida {
+  left: 61.7777777778%;
+  top: 34.296875%;
+}
+.lugares__numero--florianopolis {
+  left: 86.2962962963%;
+  top: 77.8125%;
+}
+.lugares__numero--hawai {
+  left: 6.7407407407%;
+  top: 40.9375%;
+}
+.lugares__numero--argentina {
+  left: 74.8148148148%;
+  top: 82.8125%;
+}
+.lugares__numero--maryland {
+  left: 65.8518518519%;
+  top: 26.09375%;
+}
+.lugares li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid #434343;
+}
+.lugares strong {
+  display: block;
+  font-weight: 600;
+}
+.lugares__fuente {
+  margin-top: 24px;
+  font-size: 0.875rem;
+  color: #b0afae;
+}
+
+/* --------------------------------------------------------------------------
+   TARJETA CON MI FOTO
+   La foto no tiene fondo, así que se ve el amarillo de la tarjeta.
+   -------------------------------------------------------------------------- */
+.ficha {
+  display: grid;
+  gap: 24px;
+  margin-top: 40px;
+  color: #191919;
+  background-color: #f5cd51;
+}
+@media (min-width: 680px) {
+  .ficha {
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+  }
+}
+.ficha__foto {
+  display: block;
+  align-self: end;
+  width: 100%;
+  height: auto;
+  padding-top: 24px;
+}
+.ficha__datos {
+  align-self: center;
+  padding: 0 24px 32px;
+}
+@media (min-width: 680px) {
+  .ficha__datos {
+    padding: 40px 40px 40px 0;
+  }
+}
+.ficha__puesto {
+  margin: 8px 0 16px;
+  font-weight: 600;
+}
+.ficha__acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 24px 0 16px;
+}
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+  display: grid;
+  gap: 8px;
+  padding: 32px max(5%, 50% - 570px) 40px;
+  font-size: 0.875rem;
+  color: #b0afae;
+}
+
+/*# sourceMappingURL=main.css.map */

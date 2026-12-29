@@ -1,0 +1,27 @@
+/* --------------------------------------------------------------------------
+   VARIABLES GLOBALES
+   Los colores salen de las dos portadas del libro. Se piden con
+   color(amarillo).
+   -------------------------------------------------------------------------- */
+$colores: (
+  amarillo: #f5cd51,   // letras de la portada
+  hierro: #3e3c3d,     // fondo de la primera portada
+  negro: #191919,      // fondo de la segunda portada
+  yunque: #434343,     // cuerpo del yunque
+  acero: #787878,      // parte clara del yunque
+  humo: #b0afae,       // texto secundario
+  blanco: #ffffff
+);
+
+// Tipografía: títulos altos y pesados, texto redondo
+$fuente-titulos: "Anton", "Arial Narrow", Impact, sans-serif;
+$fuente-texto: "Poppins", Arial, sans-serif;
+
+// Medidas
+$ancho: 1140px;
+$espacio: 8px;
+$proporcion: 1.25;     // cuánto crece la letra en cada nivel
+
+// Tamaños de pantalla
+$tablet: 680px;
+$escritorio: 1000px;

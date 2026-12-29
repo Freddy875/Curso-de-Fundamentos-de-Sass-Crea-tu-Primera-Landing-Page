@@ -1,0 +1,58 @@
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   TARJETA CON MI FOTO
+   La foto no tiene fondo, así que se ve el amarillo de la tarjeta.
+   -------------------------------------------------------------------------- */
+.ficha {
+  display: grid;
+  gap: espacio(3);
+  margin-top: espacio(5);
+  color: contraste(amarillo);
+  background-color: color(amarillo);
+
+  @media (min-width: $tablet) {
+    grid-template-columns: 1fr 1.5fr;
+    gap: espacio(5);
+  }
+
+  &__foto {
+    display: block;
+    align-self: end;
+    width: 100%;
+    height: auto;
+    padding-top: espacio(3);
+  }
+
+  &__datos {
+    align-self: center;
+    padding: 0 espacio(3) espacio(4);
+
+    @media (min-width: $tablet) {
+      padding: espacio(5) espacio(5) espacio(5) 0;
+    }
+  }
+
+  &__puesto {
+    margin: espacio(1) 0 espacio(2);
+    font-weight: 600;
+  }
+
+  &__acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: espacio(1.5);
+    margin: espacio(3) 0 espacio(2);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   PIE DE PÁGINA
+   -------------------------------------------------------------------------- */
+.pie {
+  display: grid;
+  gap: espacio(1);
+  padding: espacio(4) max(5%, calc(50% - #{$ancho * 0.5})) espacio(5);
+  font-size: 0.875rem;
+  color: color(humo);
+}

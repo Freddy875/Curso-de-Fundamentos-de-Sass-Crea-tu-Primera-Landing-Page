@@ -1,0 +1,78 @@
+@use "sass:list";
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   MAPA DE LOS LUGARES
+   Cada número se coloca con pos-x() y pos-y() a partir de sus coordenadas.
+   -------------------------------------------------------------------------- */
+.lugares {
+  @media (min-width: $escritorio) {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: espacio(8);
+    align-items: center;
+  }
+
+  &__mapa {
+    position: relative;
+    margin-bottom: espacio(5);
+
+    svg {
+      display: block;
+      width: 100%;
+      fill: color(yunque);
+      stroke: color(negro);
+      stroke-width: 1;
+    }
+  }
+
+  &__numero {
+    display: grid;
+    place-items: center;
+    width: espacio(4);
+    height: espacio(4);
+    border-radius: 999px;
+    font-weight: 600;
+    line-height: 1;
+    color: contraste(amarillo);
+    background-color: color(amarillo);
+  }
+
+  &__mapa &__numero {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    box-shadow: 0 0 0 2px color(negro);
+
+    @media (max-width: $tablet) {
+      width: espacio(3);
+      height: espacio(3);
+      font-size: 0.875rem;
+    }
+  }
+
+  @each $lugar, $coordenadas in $lugares {
+    &__numero--#{$lugar} {
+      left: pos-x(list.nth($coordenadas, 1));
+      top: pos-y(list.nth($coordenadas, 2));
+    }
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: espacio(4) 1fr;
+    gap: espacio(2);
+    padding: espacio(2) 0;
+    border-bottom: 1px solid color(yunque);
+  }
+
+  strong {
+    display: block;
+    font-weight: 600;
+  }
+
+  &__fuente {
+    margin-top: espacio(3);
+    font-size: 0.875rem;
+    color: color(humo);
+  }
+}

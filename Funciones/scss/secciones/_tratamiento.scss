@@ -1,0 +1,112 @@
+@use "sass:list";
+@use "../abstracts" as *;
+
+/* --------------------------------------------------------------------------
+   LÍNEA DE TIEMPO
+   avance() convierte cada fecha en una posición. Los meses se dibujan con la
+   misma función, por eso siempre coinciden.
+   -------------------------------------------------------------------------- */
+$ancho-nombre: 280px;
+
+.tiempo {
+  &__meses {
+    position: relative;
+    height: espacio(4);
+    font-size: 0.875rem;
+    color: color(blanco, 0.8);
+
+    span {
+      position: absolute;
+      padding-left: espacio(0.75);
+    }
+
+    @media (min-width: $tablet) {
+      margin-left: $ancho-nombre;
+    }
+  }
+
+  @for $mes from 6 through 11 {
+    &__mes--#{$mes} {
+      left: avance(($mes, 1));
+    }
+  }
+}
+
+.etapa {
+  padding: espacio(1.5) 0;
+  border-top: 1px solid color(blanco, 0.2);
+
+  @media (min-width: $tablet) {
+    display: grid;
+    grid-template-columns: $ancho-nombre 1fr;
+    align-items: center;
+    padding: 0;
+  }
+
+  strong {
+    display: block;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  &__nombre {
+    font-size: 0.95rem;
+
+    @media (min-width: $tablet) {
+      padding: espacio(1.25) espacio(2) espacio(1.25) 0;
+    }
+  }
+
+  // Una línea delgada al empezar cada mes
+  &__linea {
+    $rayas: ();
+
+    @for $mes from 6 through 11 {
+      $lugar: avance(($mes, 1));
+      $rayas: list.append(
+        $rayas,
+        linear-gradient(
+          90deg,
+          transparent $lugar,
+          color(blanco, 0.2) $lugar calc(#{$lugar} + 1px),
+          transparent calc(#{$lugar} + 1px)
+        ),
+        comma
+      );
+    }
+
+    position: relative;
+    height: espacio(5);
+    background-image: $rayas;
+
+    @media (min-width: $tablet) {
+      height: 100%;
+    }
+  }
+
+  &__marca {
+    position: absolute;
+    top: 50%;
+    width: espacio(2.25);
+    height: espacio(2.25);
+    border-radius: 999px;
+    transform: translate(-50%, -50%);
+  }
+
+  // $fechas trae dos datos: cuándo empieza y, si se sabe, cuándo termina
+  @each $nombre, $fechas in $etapas {
+    $empieza: list.nth($fechas, 1);
+    $termina: list.nth($fechas, 2);
+
+    &--#{$nombre} &__marca {
+      left: avance($empieza);
+      background-color: temple(avance($empieza));
+
+      @if $termina {
+        width: avance($termina) - avance($empieza);
+        background-color: color(amarillo);
+        transform: translateY(-50%);
+      }
+    }
+  }
+}

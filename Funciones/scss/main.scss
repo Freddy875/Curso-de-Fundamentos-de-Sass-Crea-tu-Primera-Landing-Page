@@ -1,0 +1,31 @@
+/* ==========================================================================
+   PRÁCTICA: RUTINA DE HIERRO, FUNCIONES EN SASS
+   Objetivo: mostrar mis apuntes del libro de David Grinberg en una página
+   web y dejar que las funciones calculen colores, tamaños y posiciones.
+   Este es el archivo de entrada: solo une los archivos parciales.
+   ========================================================================== */
+
+// QUÉ ENSEÑA CADA FUNCIÓN (todas están en abstracts/_funciones)
+//   potencia() ....... un ciclo @for, como en el curso
+//   escala() ......... una función que usa otra función
+//   espacio() ........ una multiplicación con unidades
+//   fluido() ......... dividir y devolver texto de CSS
+//   color() .......... funciones de opacidad y mensaje con @error
+//   contraste() ...... funciones RGB y decisión con @if
+//   temple() ......... mezclar dos colores
+//   suma() ........... cantidad libre de parámetros, con ...
+//   porcentaje() ..... división
+//   dia-del-anio() ... recorrer una lista
+//   avance() ......... restar fechas
+//   pos-x(), pos-y() . pasar coordenadas del planeta a la página
+//   elegido() ........ funciones de texto
+
+/* --------------------------------------------------------------------------
+   UNIÓN DE PARCIALES
+   -------------------------------------------------------------------------- */
+@use "base/base";
+@use "secciones/portada";
+@use "secciones/capitulos";
+@use "secciones/tratamiento";
+@use "secciones/lugares";
+@use "secciones/contacto";

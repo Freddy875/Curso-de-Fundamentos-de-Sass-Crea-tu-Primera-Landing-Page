@@ -1,0 +1,198 @@
+@use "sass:color" as tono;
+@use "sass:list";
+@use "sass:map";
+@use "sass:math";
+@use "sass:meta";
+@use "sass:string";
+@use "variables" as *;
+@use "datos" as *;
+
+/* --------------------------------------------------------------------------
+   ¿QUÉ ES UNA FUNCIÓN?
+   Recibe datos, hace una operación y devuelve un valor con @return. Se crea
+   con @function y se usa como cualquier función de CSS, sin @include.
+   A diferencia de un mixin, no escribe propiedades: solo entrega el valor.
+   -------------------------------------------------------------------------- */
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN potencia(): UN CICLO @for
+   Parámetros: $base y $exponente. Es el ejemplo del curso: multiplica la
+   base por sí misma tantas veces como diga el exponente.
+   Uso: potencia(4, 3) devuelve 64
+   -------------------------------------------------------------------------- */
+@function potencia($base, $exponente) {
+  $resultado: 1;
+
+  // $_ es la vuelta actual; no se usa, por eso lleva guion bajo
+  @for $_ from 1 through $exponente {
+    $resultado: $resultado * $base;
+  }
+
+  @return $resultado;
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN escala(): UNA FUNCIÓN QUE USA OTRA
+   Parámetro: $nivel. Cada nivel es 1.25 veces más grande que el anterior.
+   Uso: font-size: escala(3) devuelve 1.953125rem
+   -------------------------------------------------------------------------- */
+@function escala($nivel) {
+  @return potencia($proporcion, $nivel) * 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN espacio(): MULTIPLICAR CON UNIDADES
+   Parámetro: $veces, cuántas veces se repite la medida base de 8px.
+   Uso: padding: espacio(3) devuelve 24px
+   -------------------------------------------------------------------------- */
+@function espacio($veces) {
+  @return $espacio * $veces;
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN fluido(): UN TAMAÑO QUE CAMBIA CON LA PANTALLA
+   Parámetros: $minimo y $maximo, en px. Calcula qué parte de la pantalla
+   ocupa el tamaño máximo cuando esta mide lo mismo que $ancho.
+   Uso: font-size: fluido(40px, 80px)
+   -------------------------------------------------------------------------- */
+@function fluido($minimo, $maximo) {
+  // px entre px da un número sin unidad; por 100vw queda en vw
+  $crecimiento: math.div($maximo, $ancho) * 100vw;
+
+  @return clamp(#{$minimo}, #{$crecimiento}, #{$maximo});
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN color(): OPACIDAD Y AVISO DE ERROR
+   Parámetros: $nombre, un color de la paleta, y $opacidad, que por defecto
+   es 1. Si el nombre no existe, @error detiene la compilación y lo dice.
+   Uso: color(amarillo)  o  color(blanco, 0.2)
+   -------------------------------------------------------------------------- */
+@function color($nombre, $opacidad: 1) {
+  @if not map.has-key($colores, $nombre) {
+    @error "El color '#{$nombre}' no está en la paleta.";
+  }
+
+  @return tono.change(map.get($colores, $nombre), $alpha: $opacidad);
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN contraste(): FUNCIONES RGB Y UNA DECISIÓN
+   Parámetro: $fondo, un nombre de la paleta. Mide qué tan claro es y
+   devuelve la letra que se lee mejor. El ojo nota más el verde que el rojo
+   o el azul, por eso cada uno pesa distinto.
+   Uso: color: contraste(amarillo) devuelve el negro
+   -------------------------------------------------------------------------- */
+@function contraste($fondo) {
+  $base: color($fondo);
+  $rojo: tono.channel($base, "red", $space: rgb);
+  $verde: tono.channel($base, "green", $space: rgb);
+  $azul: tono.channel($base, "blue", $space: rgb);
+
+  // 0 es negro y 255 es blanco
+  $brillo: $rojo * 0.299 + $verde * 0.587 + $azul * 0.114;
+
+  @if $brillo > 128 {
+    @return color(negro);
+  } @else {
+    @return color(blanco);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN temple(): MEZCLAR DOS COLORES
+   Parámetro: $calor, de 0% a 100%. Como el hierro en la fragua: en 0% es
+   gris y en 100% es amarillo.
+   Uso: background-color: temple(60%)
+   -------------------------------------------------------------------------- */
+@function temple($calor) {
+  @return tono.mix(color(amarillo), color(humo), $calor);
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN suma(): CANTIDAD LIBRE DE PARÁMETROS
+   Los tres puntos juntan todo lo recibido en la lista $numeros.
+   Uso: suma(3.8, 180, 42) devuelve 225.8
+   -------------------------------------------------------------------------- */
+@function suma($numeros...) {
+  $total: 0;
+
+  @each $numero in $numeros {
+    $total: $total + $numero;
+  }
+
+  @return $total;
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN porcentaje(): DIVISIÓN
+   Parámetros: $parte y $total.
+   Uso: width: porcentaje(42, 225.8) devuelve 18.6%
+   -------------------------------------------------------------------------- */
+@function porcentaje($parte, $total) {
+  @return math.div($parte, $total) * 100%;
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN dia-del-anio(): RECORRER UNA LISTA
+   Parámetro: $fecha, una lista con mes y día. Suma los días de los meses
+   que ya pasaron y después el día.
+   Uso: dia-del-anio((6, 13)) devuelve 164
+   -------------------------------------------------------------------------- */
+@function dia-del-anio($fecha) {
+  $mes: list.nth($fecha, 1);
+  $dia: list.nth($fecha, 2);
+  $total: $dia;
+
+  @if $mes > 1 {
+    @for $numero from 1 to $mes {
+      $total: $total + list.nth($dias-por-mes, $numero);
+    }
+  }
+
+  @return $total;
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN avance(): RESTAR FECHAS
+   Parámetro: $fecha. Devuelve en qué porcentaje de la línea de tiempo cae,
+   entre $inicio y $fin.
+   Uso: left: avance((6, 13))
+   -------------------------------------------------------------------------- */
+@function avance($fecha) {
+  $transcurridos: dia-del-anio($fecha) - dia-del-anio($inicio);
+  $duracion: dia-del-anio($fin) - dia-del-anio($inicio);
+
+  @return porcentaje($transcurridos, $duracion);
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIONES pos-x() Y pos-y(): DEL PLANETA A LA PÁGINA
+   Parámetro: la longitud o la latitud de un lugar. Devuelven qué tan lejos
+   queda del borde izquierdo y del borde de arriba del mapa.
+   -------------------------------------------------------------------------- */
+@function pos-x($longitud) {
+  $oeste: map.get($mapa, oeste);
+
+  @return porcentaje($longitud - $oeste, map.get($mapa, este) - $oeste);
+}
+
+@function pos-y($latitud) {
+  $norte: map.get($mapa, norte);
+
+  @return porcentaje($norte - $latitud, $norte - map.get($mapa, sur));
+}
+
+/* --------------------------------------------------------------------------
+   FUNCIÓN elegido(): FUNCIONES DE TEXTO
+   Parámetros: $nombre, el capítulo, y $parte, lo que se quiere cambiar. Arma
+   el selector que se activa cuando ese capítulo está elegido.
+   Uso: elegido("plan", ".capitulos__panel--plan"), dentro de una interpolación
+   -------------------------------------------------------------------------- */
+@function elegido($nombre, $parte) {
+  @if meta.type-of($nombre) != "string" or string.length($nombre) == 0 {
+    @error "elegido() necesita el nombre de un capítulo.";
+  }
+
+  @return string.unquote("#ver-" + $nombre + ":checked ~ " + $parte);
+}

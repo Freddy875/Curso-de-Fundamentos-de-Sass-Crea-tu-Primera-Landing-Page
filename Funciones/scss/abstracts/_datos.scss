@@ -1,0 +1,40 @@
+/* --------------------------------------------------------------------------
+   DATOS DE LA HISTORIA
+   Todo viene de mis apuntes, menos las coordenadas de los lugares.
+   -------------------------------------------------------------------------- */
+
+// Kilómetros de un Ironman completo
+$distancias: (natacion: 3.8, ciclismo: 180, carrera: 42);
+
+// Etapas de 2018. Cada fecha es una lista: mes y día. Cuando la etapa
+// tiene dos fechas, la segunda es el final.
+$etapas: (
+  "ironman": ((5, 27), null),
+  "diagnostico": ((6, 13), null),
+  "ciclo-1": ((6, 20), null),
+  "ciclo-2": ((7, 11), null),
+  "ciclo-3": ((8, 1), null),
+  "ciclo-4": ((8, 22), null),
+  "ciclo-5": ((9, 12), null),
+  "celulas": ((10, 13), null),
+  "trasplante": ((10, 22), (11, 9))
+);
+
+// Inicio y final de la línea de tiempo
+$inicio: (5, 20);
+$fin: (11, 15);
+
+// Días de cada mes en un año normal, de enero a diciembre
+$dias-por-mes: (31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31);
+
+// Lugares: longitud y latitud, en grados
+$lugares: (
+  "florida": (-81.6, 28.1),
+  "florianopolis": (-48.5, -27.6),
+  "hawai": (-155.9, 19.6),
+  "argentina": (-64, -34),
+  "maryland": (-76.1, 38.6)
+);
+
+// Grados que abarca el dibujo del mapa
+$mapa: (oeste: -165, este: -30, norte: 72, sur: -56);
